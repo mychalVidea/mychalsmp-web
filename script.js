@@ -5622,6 +5622,31 @@ window.closeArchiveModal = function () { };
 window.closeArchiveModalOutside = function () { };
 window.handleArchiveDownload = function () { };
 
+// ─── SMP RUNNING DAYS COUNTER (Od 23. 7. 2026 do uživatelova času) ──
+(function () {
+  const daysEl = document.getElementById('smp-running-days');
+  if (!daysEl) return;
+
+  const SMP_START_UTC = Date.UTC(2026, 6, 23); // 23. 7. 2026
+  const MS_PER_DAY = 86400000;
+
+  function formatCzechDays(days) {
+    if (days === 1) return '1 den';
+    if (days >= 2 && days <= 4) return `${days} dny`;
+    return `${days} dní`;
+  }
+
+  function updateSmpRunningDays() {
+    const now = new Date();
+    const userLocalTodayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const diffDays = Math.max(0, Math.round((userLocalTodayUtc - SMP_START_UTC) / MS_PER_DAY));
+    daysEl.textContent = formatCzechDays(diffDays);
+  }
+
+  updateSmpRunningDays();
+  setInterval(updateSmpRunningDays, 60000);
+})();
+
 // ─── PERMAFROST LAUNCH COUNTDOWN (10. 10. 2026 V 20:00) ──────────────
 (function () {
   // Oct 10, 2026 20:00:00 CEST (18:00:00 UTC)

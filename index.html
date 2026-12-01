@@ -17,7 +17,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261128_no_plugins_sec_v1" />
+  <link rel="stylesheet" href="style.css?v=20261201_rules_legal_v1" />
 </head>
 
 <body>
@@ -1068,7 +1068,7 @@
           </div>
           <div class="rules-pillar-info">
             <span class="rules-pillar-title">Světy podle tebe</span>
-            <span class="rules-pillar-desc">SMP = volný boj a ničení, Survival = klid a bezpečí.</span>
+            <span class="rules-pillar-desc">SMP = volný boj a ničení, Permafrost = mrazivé přežití v tundře.</span>
           </div>
         </div>
 
@@ -1230,8 +1230,8 @@
                   </svg>
                 </div>
                 <div class="rules-compare-item-body">
-                  <strong>Ničení staveb na Survivalu</strong>
-                  <p>Na klasickém Survivalu je griefing a krádež v claimu zakázána.</p>
+                  <strong>Lag machiny a přetěžování serveru</strong>
+                  <p>Úmyslné shazování TPS přes extrémní redstone hodiny či hromadné množení mobů je zakázáno.</p>
                 </div>
               </li>
 
@@ -1453,7 +1453,7 @@
             <ul class="rule-bullet-list">
               <li>Zákaz duplikování předmětů, coinů a využívání chyb v pluginech či generaci světa.</li>
               <li><strong>Odměna za poctivost:</strong> Našel jsi bug? Nahlas ho přes Discord ticket nebo
-                <code>/report</code> — ověřená hlášení odměňujeme diamantovými bloky.</li>
+                <code>/report</code> — ověřená hlášení odměňujeme diamantovými bloky a kritické exploity Netherite bloky.</li>
               <li>Krytí duperů, braní dupovaných itemů a zamlčování chyb se trestá úplným wipem.</li>
             </ul>
           </div>
@@ -1477,22 +1477,19 @@
           </div>
         </article>
 
-        <!-- Rule 5: Pravidla světů - Survival -->
-        <article class="rule-card rule-card--warning" data-category="worlds">
+        <!-- Rule 5: Pravidla světů - Permafrost -->
+        <article class="rule-card rule-card--allowed-world" data-category="worlds">
           <div class="rule-card-header">
-            <span class="rule-penalty-badge rule-penalty-badge--ban">SURVIVAL: ZÁKAZ GRIEFU</span>
+            <span class="rule-penalty-badge rule-penalty-badge--allowed">PERMAFROST: MRAZIVÉ PŘEŽITÍ</span>
             <span class="rule-category-chip">Světy & Ničení</span>
           </div>
-          <h3 class="rule-title">Klasický Survival: Klid a stavění</h3>
-          <p class="rule-summary">Na klasickém Survivalu je ničení cizích staveb, krádeže a neoprávněné zasahování
-            zakázáno.</p>
+          <h3 class="rule-title">Permafrost: Oddělený zimní svět</h3>
+          <p class="rule-summary">Hardcore přežití v arktické tundře s odděleným inventářem, teplotou těla a nočními bestiemi.</p>
           <div class="rule-details">
             <ul class="rule-bullet-list">
-              <li>Chraň své stavby zlatou lopatou nebo příkazem <code>/claim</code>. Důvěru kamarádům udělíš přes <code>/trust</code>.
-              </li>
-              <li>Ničení v těsné blízkosti cizích pozemků a krádeže nechráněných truhel se trestá banem a rollbackem.
-              </li>
-              <li>Chceme mít místo, kde můžeš v klidu stavět své projekty.</li>
+              <li>Do světa vstoupíš přes <code>/permafrost</code> s čistým inventářem. Teleportační a ekonomické příkazy (<code>/tpa</code>, <code>/home</code>, <code>/shop</code>, <code>/bazar</code>, <code>/ah</code>) jsou zde vypnuté.</li>
+              <li>Základnu chrání táborák, který musíš přikládat palivem. Rozebrat cizí táborák nelze — základnu může zrušit pouze její zakladatel v GUI táboráku.</li>
+              <li>Zákaz cheatů, X-Ray, lag machin i nočního vidění v modifikacích platí i v tomto světě.</li>
             </ul>
           </div>
         </article>
@@ -1859,7 +1856,7 @@
                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                <span><strong>10 nabídek</strong> v aukci (/ah) &amp; 4 zakázky (/orders)</span>
+                <span><strong>10 slotů</strong> v aukcích (/ah) &amp; bazaru (/bazar)</span>
               </li>
               <li>
                 <svg class="ui-icon-svg perk-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1945,7 +1942,7 @@
                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                <span><strong>10 nabídek</strong> v aukci (/ah) &amp; 4 zakázky (/orders)</span>
+                <span><strong>10 slotů</strong> v aukcích (/ah) &amp; bazaru (/bazar)</span>
               </li>
               <li>
                 <svg class="ui-icon-svg perk-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -2018,7 +2015,7 @@
                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                <span><strong>15 nabídek</strong> v aukci (/ah – maximum)</span>
+                <span><strong>15 slotů v aukcích (/ah)</strong> &amp; 2× výdrž v bazaru</span>
               </li>
               <li>
                 <svg class="ui-icon-svg perk-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -2448,7 +2445,32 @@
                 <td class="col-tier col-smp_ppp col-hero-tier active-tier-col"><strong>Volný pohyb</strong></td>
               </tr>
 
-              <!-- 7. Nabídky v aukci (/ah) -->
+              <!-- 7. Aukční síň (/ah) – aukce s příhozy -->
+              <tr>
+                <td class="col-feature">
+                  <div class="feat-name">
+                    <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m14.5 12.5-8 8a2.12 2.12 0 1 1-3-3l8-8" />
+                      <path d="m16 16 6-6" />
+                      <path d="m8 8 6-6" />
+                      <path d="m9 7 8 8" />
+                      <path d="m21 11-8-8" />
+                    </svg>
+                    <span>Aukční síň s příhozy (/ah)</span>
+                  </div>
+                  <div class="feat-desc">Počet souběžných aukcí s přihazováním a anti-snipe ochranou</div>
+                </td>
+                <td class="col-free">5 aukcí</td>
+                <td class="col-tier col-media">5 aukcí</td>
+                <td class="col-tier col-smp_plus"><strong class="text-blue">10 aukcí</strong> <span
+                    class="text-sub text-cyan">Od SMP+</span></td>
+                <td class="col-tier col-smp_pp"><strong>10 aukcí</strong></td>
+                <td class="col-tier col-smp_ppp col-hero-tier active-tier-col"><strong class="text-gold">15 aukcí</strong> <span
+                    class="text-sub text-gold">Exkluzivně SMP+++</span></td>
+              </tr>
+
+              <!-- 7b. Hráčský bazar (/bazar) – pevné ceny & expirace -->
               <tr>
                 <td class="col-feature">
                   <div class="feat-name">
@@ -2458,17 +2480,18 @@
                       <path d="M3 6h18" />
                       <path d="M16 10a4 4 0 0 1-8 0" />
                     </svg>
-                    <span>Nabídky v aukci (/ah)</span>
+                    <span>Hráčský bazar (/bazar)</span>
                   </div>
-                  <div class="feat-desc">Počet předmětů prodávaných současně na trhu</div>
+                  <div class="feat-desc">Přímý prodej za pevné ceny a doba vystavení nabídky</div>
                 </td>
-                <td class="col-free">5 nabídek</td>
-                <td class="col-tier col-media"><strong class="text-media">10 nabídek</strong></td>
+                <td class="col-free">5 nabídek <span class="text-sub">72 hodin</span></td>
+                <td class="col-tier col-media"><strong class="text-media">10 nabídek</strong> <span
+                    class="text-sub">72 hodin</span></td>
                 <td class="col-tier col-smp_plus"><strong class="text-blue">10 nabídek</strong> <span
-                    class="text-sub text-cyan">Od SMP+</span></td>
-                <td class="col-tier col-smp_pp"><strong>10 nabídek</strong></td>
-                <td class="col-tier col-smp_ppp col-hero-tier active-tier-col"><strong class="text-gold">15 nabídek</strong> <span
-                    class="text-sub text-gold">Exkluzivně SMP+++</span></td>
+                    class="text-sub"><span class="text-cyan">Od SMP+</span> · 72 hodin</span></td>
+                <td class="col-tier col-smp_pp"><strong>10 nabídek</strong> <span class="text-sub">72 hodin</span></td>
+                <td class="col-tier col-smp_ppp col-hero-tier active-tier-col"><strong class="text-gold">15 nabídek · 144h</strong> <span
+                    class="text-sub text-gold">2× delší výdrž (6 dní)</span></td>
               </tr>
 
               <!-- 8. Barva jména v chatu a tabu (/cc) -->
@@ -2522,9 +2545,9 @@
                 <td class="col-tier col-media">—</td>
                 <td class="col-tier col-smp_plus">— <span class="text-sub">pouze 1 barva</span></td>
                 <td class="col-tier col-smp_pp"><strong class="text-pp">Aktivní (2 barvy)</strong> <span
-                    class="text-sub"><span class="text-pp">Od SMP++</span> · 8 presetů + mix</span></td>
+                    class="text-sub"><span class="text-pp">Od SMP++</span> · 7 presetů + mix</span></td>
                 <td class="col-tier col-smp_ppp col-hero-tier active-tier-col"><strong>Aktivní (2 barvy)</strong> <span
-                    class="text-sub">8 presetů + mix</span></td>
+                    class="text-sub">7 presetů + mix</span></td>
               </tr>
 
               <!-- 10. Hromadný výkup ze spawneru -->
@@ -2711,7 +2734,28 @@
                 <td class="col-tier col-smp_ppp col-hero-tier active-tier-col"><strong>Volba barvy plusek</strong></td>
               </tr>
 
-              <!-- 18. Výjimka pro Replay Mod -->
+              <!-- 18. Okamžitý /home z mobilní aplikace myDeck -->
+              <tr>
+                <td class="col-feature">
+                  <div class="feat-name">
+                    <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                      <line x1="12" y1="18" x2="12.01" y2="18" />
+                    </svg>
+                    <span>Rychlý teleport přes myDeck</span>
+                  </div>
+                  <div class="feat-desc">Teleport na domovy přímo z mobilní aplikace bez čekání</div>
+                </td>
+                <td class="col-free">3s cooldown</td>
+                <td class="col-tier col-media">3s cooldown</td>
+                <td class="col-tier col-smp_plus"><strong class="text-blue">Okamžitý (0s)</strong> <span
+                    class="text-sub text-cyan">Od SMP+</span></td>
+                <td class="col-tier col-smp_pp"><strong>Okamžitý (0s)</strong></td>
+                <td class="col-tier col-smp_ppp col-hero-tier active-tier-col"><strong>Okamžitý (0s)</strong></td>
+              </tr>
+
+              <!-- 19. Výjimka pro Replay Mod -->
               <tr>
                 <td class="col-feature">
                   <div class="feat-name">
@@ -2935,7 +2979,7 @@
           </div>
           <h3>Trezor pro tvé itemy</h3>
           <p>Když ti členství někdy vyprší, itemy z druhé půlky Ender truhly nezmizí. Automaticky se přesunou do
-            tvého osobního Trezoru v <code>/ah</code>, odkud si je můžeš kdykoliv vyzvednout.</p>
+            tvého osobního Trezoru (<code>/trezor</code>, dostupný i z <code>/ah</code> a <code>/bazar</code>), odkud si je můžeš kdykoliv vyzvednout.</p>
         </div>
 
         <div class="smp-guar-card">
@@ -4260,7 +4304,7 @@
         <aside class="legal-sidebar">
           <div class="legal-sidebar-sticky">
             <h1 class="legal-sidebar-title">Zásady ochrany osobních údajů</h1>
-            <p class="legal-sidebar-meta">Platnost od: <strong>14. října 2026</strong> · Doba čtení: <strong>~4
+            <p class="legal-sidebar-meta">Aktualizováno: <strong>1. prosince 2026</strong> · Doba čtení: <strong>~4
                 min</strong></p>
 
             <div class="legal-nav-switch">
@@ -4388,17 +4432,14 @@
             </p>
 
             <p class="legal-text" style="margin-top: 14px;">
-              <strong>Síťová architektura a směrovací brána (Reverse Proxy Tunel):</strong>
+              <strong>Síťová architektura a směrovací brány (WireGuard &amp; Reverse Proxy):</strong>
               Pro zajištění stabilního veřejného spojení hráčů a ochranu privátní domácí infrastruktury serveru
-              využíváme
-              zabezpečenou vstupní síťovou bránu (reverse proxy tunel) provozovanou na infrastruktuře Oracle Cloud
-              Infrastructure
-              (v datacentru v rámci EU – Frankfurt). Tento cloudový uzel funguje výhradně jako tranzitní směrovač
-              síťových TCP
-              paketů hry Minecraft a webových spojení. <strong>Na této cloudové síťové bráně se neukládají žádné herní
-                databáze, inventáře, stavby, hesla ani trvalá data hráčů</strong> – veškerý síťový provoz pouze
-              zabezpečeně
-              protéká tunelem na lokální hardware majitele, kde jsou data zpracovávána a chráněna.
+              využíváme zabezpečené vstupní síťové uzly provozované na infrastruktuře Oracle Cloud Infrastructure
+              (v datacentru v rámci EU – Frankfurt). Tyto cloudové uzly fungují výhradně jako tranzitní směrovače
+              síťových TCP/UDP paketů hry Minecraft, hlasové komunikace a monitoringu přes šifrované WireGuard tunely.
+              <strong>Na těchto cloudových uzlech se neukládají žádné herní databáze, inventáře, stavby, hesla ani
+                trvalá data hráčů</strong> – veškerý síťový provoz pouze zabezpečeně protéká na lokální hardware
+              majitele, kde jsou data zpracovávána a chráněna.
             </p>
           </article>
 
@@ -4430,9 +4471,8 @@
                 <br><em>Účel:</em> Prevence hromadného zakládání botovacích účtů (multi-accounting) a obrana proti
                 nájezdům botnetů.
                 <br><em>Doba uchování a mazání:</em> Maximálně <strong>30 dní</strong> od okamžiku registrace. Po
-                uplynutí 30 dní je hodnota automatickým retenčním procesem v databázi nevratně přepsána na
-                <code>NULL</code> s přemazáním buněk v databázových stránkách nulami
-                (<code>PRAGMA secure_delete = ON</code>).
+                uplynutí 30 dní je hodnota automatickým retenčním procesem v databázi MariaDB nevratně přepsána na
+                <code>NULL</code> (se záznamem času vymazání v <code>reg_ip_cleared_at</code>).
                 <br><br>
                 • <strong>Poslední přihlašovací IP adresa účtu (MychalAuth / IronGolem):</strong>
                 Při každém úspěšném ověřeném přihlášení do hry (zadáním hesla přes <code>/login</code>, automatickým
@@ -4447,10 +4487,10 @@
                 přezkumu nezbytnosti.
                 <br><em>Neaktivní hráči (30denní lhůta zapomnění):</em> Retenční proces vyhodnocuje výhradně
                 <code>last_ip_updated_at</code>. Pokud se hráč nepřihlásí po dobu delší než <strong>30 dní</strong>,
-                jeho <code>last_ip</code> je automatickým procesem trvale nastavena na <code>NULL</code> (s přemazáním
-                databázových stránek nulami přes <code>PRAGMA secure_delete = ON</code>). Herní účet, inventář, claimy a
-                statistiky zůstávají nedotčeny. Pro starší účty existuje 30denní ochranná přechodná lhůta od nasazení
-                migrace, která brání předčasnému smazání aktivních hráčů.
+                jeho <code>last_ip</code> je automatickým procesem v databázi MariaDB trvale nastavena na
+                <code>NULL</code> (se záznamem času vymazání v <code>last_ip_cleared_at</code>). Herní účet, inventář,
+                domovy a statistiky zůstávají nedotčeny. Pro starší účty existuje 30denní ochranná přechodná lhůta od
+                nasazení migrace, která brání předčasnému smazání aktivních hráčů.
                 <br><br>
                 • <strong>Dočasné přihlašovací relace (Sessions):</strong>
                 V případě volitelného zapnutí funkce automatického přihlášení bez zadávání hesla (IP session) se do
@@ -4476,29 +4516,29 @@
                 aktivního filtru.
                 <br><br>
                 • <strong>Kryptografické propojení účtu Discord a Minecraft (/dlink):</strong>
-                Při zadání příkazu <code>/dlink</code> ve hře se vygeneruje jednorázový 16bajtový kryptografický token s
-                platností <strong>pouhých 10 minut</strong>. V tabulce <code>dlink_tokens</code> se dočasně eviduje
-                token, UUID a IP adresa hráče pro ověření, že webový odkaz otevírá tentýž uživatel jako ve hře. Po
-                dokončení propojení nebo po uplynutí 10 minut je záznam <strong>fyzicky a trvale odstraněn</strong>
-                (čistící interval běží každých 5 minut).
+                Při zadání příkazu <code>/dlink</code> ve hře se vygeneruje jednorázový 20bajtový kryptografický token s
+                platností <strong>pouhých 10 minut</strong>. V databázi Discord bota (<code>dlink_tokens</code>) se
+                dočasně eviduje token, UUID, nick a IP adresa hráče pro bezpečné dokončení propojení. Okamžitě po
+                dokončení propojení nebo při pokusu o použití po uplynutí 10 minut je záznam <strong>fyzicky a trvale
+                  odstraněn</strong>.
                 <br><br>
                 • <strong>Evidence stažení launcheru (launcher_downloads):</strong>
-                Při stažení aplikace SMPClient z webu se do tabulky <code>launcher_downloads</code> ukládá IP adresa pro
-                zamezení umělého navyšování počítadla stažení. Záznamy jsou automatickým retenčním procesem <strong>po
-                  30 dnech fyzicky mazány</strong>. Celkový veřejný počet stažení je agregován v počitadle a zůstává
-                zachován.
+                Při stažení aplikace SMPClient z webu se do tabulky <code>launcher_downloads</code> v databázi Discord
+                bota ukládá IP adresa a cílový operační systém pro zamezení umělého navyšování počítadla stažení
+                (agregovaný součet se uchovává v tabulce <code>launcher_download_stats</code>).
                 <br><br>
                 • <strong>Bezpečnostní prověřování AntiVPN a zjištění země (GeoIP):</strong>
                 Pro ochranu herního světa před boty a obcházením trestů (a pro zobrazení vlaječky státu v TAB listu)
-                prověřujeme IP adresu v reálném čase <strong>výhradně přes šifrované HTTPS rozhraní
-                  <code>https://ipwho.is/</code></strong>. Nešifrovaný HTTP přenos je striktně vyloučen.
+                prověřujeme IP adresu v reálném čase primárně přes šifrované HTTPS rozhraní
+                (<code>https://ipwho.is/</code>) a pouze v případě jeho nedostupnosti přes záložní rozhraní
+                <code>ip-api.com</code>.
                 <br><em>Rozsah předávaných dat:</em> Do externího rozhraní se odesílá <strong>výhradně samotná technická
                   IP adresa v parametru dotazu</strong>. Nikdy se nepředávají žádné doplňující identifikační údaje
                 (žádný herní nick, heslo, UUID ani e-mail).
                 <br><em>Doba uchování výsledku:</em> Výsledek bezpečnostního testu (informace o AS čísle sítě a příznaky
-                proxy/VPN/hosting) je uchováván <strong>výhradně v operační paměti RAM po dobu maximálně 24
-                  hodin</strong>, po které automaticky vyprší. Do trvalých databází se neukládá. V konzolových zprávách
-                serveru jsou IP adresy maskovány pro zamezení úniku do systémových výpisů.
+                proxy/VPN/hosting) je uchováván <strong>výhradně v operační paměti RAM</strong> (in-memory cache po
+                dobu běhu procesu). Do trvalých databází se neukládá. V konzolových zprávách serveru jsou IP adresy
+                maskovány pro zamezení úniku do systémových výpisů.
                 <br><br>
                 • <strong>Serverové diagnostické logy a archivace:</strong>
                 Archivované systémové logy serveru (komprimované soubory <code>.log.gz</code>) a výpisy systémových pádů
@@ -4506,27 +4546,27 @@
                   dní</strong>. Aktivní soubor <code>latest.log</code> slouží pro aktuální běh serveru a není v průběhu
                 provozu cyklicky mazán.
                 <br><br>
-                • <strong>Tranzitní infrastruktura, reverzní proxy a databázová hygiena:</strong>
-                <br>– <em>Oracle Cloud Infrastructure (Frankfurt, EU):</em> Tranzitní reverzní proxy tunel (FRP) směruje
-                TCP pakety hry s využitím PROXY v2 protokolu pro doručení reálné IP adresy na lokální server. Na
-                cloudovém uzlu se neukládají žádné herní databáze ani profily hráčů. Systémové systémové záznamy OS
-                Linux (<code>systemd-journald</code>) podléhají standardní správě operačního systému:
+                • <strong>Tranzitní infrastruktura, reverzní proxy a databázová architektura:</strong>
+                <br>– <em>Oracle Cloud Infrastructure (Frankfurt, EU):</em> Tranzitní reverzní proxy uzly (WireGuard a
+                Nginx stream proxy s PROXY v2 protokolem) směrují herní a hlasový provoz pro doručení reálné IP adresy
+                na lokální server. Na cloudových uzlech se neukládají žádné herní databáze ani profily hráčů. Systémové
+                záznamy OS Linux (<code>systemd-journald</code>) podléhají standardní správě operačního systému:
                 <strong>NEOVĚŘENO</strong> z pohledu externího auditu.
                 <br>– <em>Cloudflare Anycast:</em> Webový provoz využívá ochranu Cloudflare (Free tier). Na hranových
                 uzlech Cloudflare se neukládají trvalé HTTP access logy. V případě detekce síťového útoku či překročení
                 bezpečnostních limitů WAF uchovává Cloudflare bezpečnostní záznam incidentu (Security Events) po dobu
                 <strong>24 až 72 hodin</strong>.
-                <br>– <em>Bezpečné mazání v SQLite a správa kopií:</em> Veškeré databázové soubory s IP adresami mají
-                aktivován režim <code>PRAGMA secure_delete = ON</code>, který zajišťuje, že smazané záznamy a přepsaná
-                data jsou v databázových stránkách SQLite přepsána nulami a nezůstávají ve volných stránkách
-                databázového souboru. Pravidelný <code>wal_checkpoint(TRUNCATE)</code> zajišťuje promítnutí změn do
-                hlavních souborů a zkrácení transakčních žurnálů. Případné zálohy a provozní kopie databází podléhají
-                samostatnému retenčnímu a skartačnímu cyklu (30 dnů).
+                <br>– <em>Databázové úložiště (MariaDB &amp; SQLite) a správa kopií:</em> Autentizační systém
+                (MychalAuth / IronGolem) i hlavní herní moduly (Beacon, Stray) využívají lokální databázový server
+                <strong>MariaDB</strong>. Discord bot a webové statistiky využívají lokální SQLite databáze
+                (<code>users.sqlite</code> v režimu <code>WAL</code>, <code>server_stats.sqlite</code>), kde jsou
+                záznamy o aktivitě API (<code>api_activity</code>) automaticky mazány po 30 dnech. Případné zálohy a
+                provozní kopie databází jsou uloženy na lokálním hardwaru majitele.
               </li>
               <li>
                 <strong>Herní identita – Přezdívka a UUID (Plnění smlouvy dle čl. 6 odst. 1 písm. b) GDPR):</strong>
                 Váš herní Minecraft nick a unikátní UUID slouží k vedení vašeho účtu, ukládání inventáře, herní měny,
-                postavených domovů, chráněných území (claimů GriefPrevention) a statistik odehraného času.
+                aukcí a bazaru, postavených domovů, táborů ve světě Permafrost a statistik odehraného času.
               </li>
               <li>
                 <strong>Hesla k hernímu účtu (Kryptografický standard Argon2id):</strong>
@@ -4552,8 +4592,8 @@
               <li>
                 <strong>YouTube kanál, vysílání a členové (/cleniyt):</strong>
                 Server využívá rozhraní Google YouTube Data API v3 k detekci nově spuštěných streamů a premiér kanálu
-                mychalVidea (s automatickým odesláním interaktivního odkazu do hry přes RCON) a k načítání veřejného
-                seznamu členů kanálu pro příkaz <code>/cleniyt</code> a herní výhody.
+                mychalVidea (s automatickým odesláním interaktivního odkazu do hry přes interní herní bránu MycoWay) a k
+                načítání veřejného seznamu členů kanálu pro příkaz <code>/cleniyt</code> a herní výhody.
               </li>
               <li>
                 <strong>Webové Push notifikace (OneSignal a Web Push):</strong>
@@ -4590,12 +4630,12 @@
               </li>
               <li>
                 <strong>Kryptografické propojení účtů Discord a Minecraft (/dlink):</strong>
-                Při zadání příkazu <code>/dlink</code> ve hře vygeneruje server bezpečný jednorázový 16bajtový
-                kryptografický token s platností <strong>pouhých 10 minut</strong>. V databázi se po tuto dobu dočasně
-                eviduje token, Minecraft UUID, nick a IP adresa hráče pro ověření relace. Jakmile je propojení přes
-                Discord OAuth dokončeno (nebo uplyne 10 minut), <strong>token je z databáze trvale smazán</strong>.
-                Dlouhodobě se eviduje pouze samotná vazba Discord ID ↔ Minecraft UUID a nick pro synchronizaci herních
-                rolí.
+                Při zadání příkazu <code>/dlink</code> ve hře vygeneruje server bezpečný jednorázový 20bajtový
+                kryptografický token s platností <strong>pouhých 10 minut</strong>. V databázi Discord bota se po tuto
+                dobu dočasně eviduje token, Minecraft UUID, nick a IP adresa hráče. Jakmile je propojení přes Discord
+                OAuth dokončeno (nebo je po uplynutí 10 minut otevřeno), <strong>token je z databáze trvale
+                  smazán</strong>. Dlouhodobě se eviduje pouze samotná vazba Discord ID ↔ Minecraft UUID a nick pro
+                synchronizaci herních rolí.
               </li>
               <li>
                 <strong>E-maily a platby při nákupu výhod SMP+, SMP++, SMP+++ (Tebex Merchant of Record):</strong>
@@ -4622,16 +4662,16 @@
               </li>
               <li>
                 <strong>SMPClient launcher – lokální data a GitHub Releases:</strong>
-                SMPClient je open-source desktopová aplikace (Electron) distribuovaná výhradně prostřednictvím platformy
-                GitHub Releases (GitHub, Inc., USA). Launcher zpracovává a ukládá data <strong>výhradně lokálně na
-                  disku hráče</strong> – zejména herní profily, konfiguraci RAM a grafiky, stažené soubory hry a módů a
-                nastavení uživatele. <strong>Launcher neodesílá žádná telemetrická data ani identifikující informace
-                  o hráči provozovateli serveru.</strong> Jediným přenosem dat z launcheru je standardní Minecraft
-                autentizační handshake vůči Mojang Studios (pro originální účty) a přímé stahování herních souborů
-                z infrastruktury Mojang. Ke kontrole dostupnosti nových verzí launcheru dotazuje GitHub Releases API
-                (veřejná anonymní žádost bez přenosu osobních údajů). Pro Microsoft/Xbox přihlášení využívá launcher
-                standardní Microsoft OAuth 2.0 tok; přihlašovací tokeny jsou uchovávány lokálně v šifrovaném
-                systémovém úložišti operačního systému hráče.
+                SMPClient je open-source desktopová aplikace postavená na jádru <strong>Tauri v2 (Rust)</strong> a
+                distribuovaná výhradně prostřednictvím platformy GitHub Releases (GitHub, Inc., USA). Launcher zpracovává
+                a ukládá data <strong>výhradně lokálně na disku hráče</strong> – zejména herní profily, konfiguraci RAM
+                a grafiky, stažené soubory hry a módů a nastavení uživatele. <strong>Launcher neodesílá žádná
+                  telemetrická data ani identifikující informace o hráči provozovateli serveru.</strong> Jediným
+                přenosem dat z launcheru je standardní Minecraft autentizační handshake vůči Mojang Studios (pro
+                originální účty) a přímé stahování herních souborů z infrastruktury Mojang. Ke kontrole dostupnosti
+                nových verzí se launcher dotazuje GitHub Releases API (veřejná anonymní žádost bez přenosu osobních
+                údajů). Pro Microsoft/Xbox přihlášení využívá launcher standardní Microsoft OAuth 2.0 tok v izolovaném
+                okně Tauri; přihlašovací tokeny jsou uchovávány lokálně v šifrovaném úložišti (AES-256-GCM + PBKDF2).
               </li>
             </ul>
           </article>
@@ -4654,17 +4694,17 @@
               lhůtami:</p>
             <ul class="legal-list">
               <li><strong>Registrační IP adresy (accounts.registered_ip):</strong> uchováváme maximálně <strong>30
-                  dní</strong> od registrace účtu; poté jsou automaticky přepsány na NULL s přemazáním buněk v
-                databázových stránkách nulami (secure_delete).</li>
+                  dní</strong> od registrace účtu; poté jsou automaticky v databázi MariaDB trvale nastaveny na
+                <code>NULL</code> (s uložením času vymazání v <code>reg_ip_cleared_at</code>).</li>
               <li><strong>Poslední přihlašovací IP (accounts.last_ip):</strong> u aktivních hráčů uchováváme výhradně
                 jedinou poslední IP adresu (aktualizovanou při každém ověřeném přihlášení spolu s
-                <code>last_ip_updated_at</code> bez ukládání historie); u neaktivních hráčů (> 30 dní od
-                <code>last_ip_updated_at</code>) je automaticky přepsána na NULL (s 30denní ochrannou přechodnou lhůtou
-                pro stávající účty).
+                <code>last_ip_updated_at</code> bez ukládání historie); u neaktivních hráčů (&gt; 30 dní od
+                <code>last_ip_updated_at</code>) je automaticky přepsána na <code>NULL</code> (s 30denní ochrannou
+                přechodnou lhůtou pro stávající účty).
               </li>
               <li><strong>Přihlašovací relace (sessions.ip_address):</strong> uchováváme maximálně <strong>24
-                  hodin</strong> (při zapnutí); expirované relace jsou fyzicky mazány z databáze každých <strong>15
-                  minut</strong>.</li>
+                  hodin</strong> (při zapnutí); expirované relace jsou fyzicky mazány z databáze MariaDB automatickým
+                retenčním procesem.</li>
               <li><strong>Dočasné IP bany (TEMP_IP_BAN):</strong> uchováváme po dobu trvání trestu a maximálně
                 <strong>30 dní</strong> po jeho skončení pro účely odvolacího řízení; poté je IP smazána na NULL.
               </li>
@@ -4673,20 +4713,20 @@
                 klíčem. Při unbanu je záznam zneplatněn a otisk odstraněn. Běžné bany na UUID, mute, kick a varování IP
                 adresu vůbec neukládají.
               </li>
-              <li><strong>Evidence stažení launcheru (launcher_downloads):</strong> uchováváme IP adresu maximálně
-                <strong>30 dní</strong> k zamezení umělého navyšování počítadla; poté je IP automaticky smazána a
-                agregovaný celkový počet stažení zůstává zachován.
+              <li><strong>Evidence stažení launcheru (launcher_downloads):</strong> IP adresa a cílový operační systém
+                jsou uchovávány v databázi Discord bota za účelem zamezení duplicitního započítání stažení; celkový
+                agregovaný součet je evidován v <code>launcher_download_stats</code>.
               </li>
               <li><strong>Archivované serverové logy a crash reporty:</strong> komprimované archivy <code>.log.gz</code>
                 a výpisy pádů <code>crash-reports</code> jsou automaticky skartovány po <strong>30 dnech</strong>. Běžný
                 <code>latest.log</code> slouží pro aktuální běh serveru s maskováním IP v bezpečnostních výpisech.
               </li>
               <li><strong>Dlink ověřovací tokeny (dlink_tokens):</strong> uchováváme maximálně <strong>10
-                  minut</strong>; po dokončení propojení či vypršení platnosti jsou token i IP fyzicky smazány (čistící
-                interval každých 5 minut).</li>
-              <li><strong>AntiVPN prověření a GeoIP cache:</strong> prováděno výhradně přes šifrované HTTPS
-                (<code>ipwho.is</code>); výsledek uchováváme maximálně <strong>24 hodin</strong> výhradně v dočasné
-                paměti RAM; do databáze se neukládá.</li>
+                  minut</strong>; ihned po dokončení propojení či pokusu o použití po vypršení platnosti jsou token i
+                související IP fyzicky smazány.</li>
+              <li><strong>AntiVPN prověření a GeoIP cache:</strong> prováděno primárně přes šifrované HTTPS
+                (<code>ipwho.is</code>) se záložním rozhraním <code>ip-api.com</code>; výsledek uchováváme výhradně v
+                dočasné operační paměti RAM (in-memory cache po dobu běhu serveru); do databáze se neukládá.</li>
               <li><strong>Bezpečnostní incidenty Cloudflare WAF:</strong> v případě zachycení útoku či botnetu uchovává
                 Cloudflare metadata incidentu po dobu <strong>24 až 72 hodin</strong>.</li>
               <li><strong>Herní účet a herní data:</strong> uchováváme po dobu aktivního hraní na serveru nebo do
@@ -4721,12 +4761,12 @@
                 herního účtu (/dlink). Zpracování probíhá v rámci EU-U.S. Data Privacy Framework.</li>
               <li><strong>OneSignal Inc. (USA):</strong> Technická infrastruktura pro bezpečné doručování webových push
                 notifikací (EU-U.S. Data Privacy Framework).</li>
-              <li><strong>ipwho.is (IPWHOIS.io):</strong> Poskytovatel technického bezpečnostního prověřování IP adres
-                přes šifrované rozhraní HTTPS (API). Zpracování probíhá na základě oprávněného zájmu správce dle čl. 6
+              <li><strong>ipwho.is (IPWHOIS.io) / ip-api.com:</strong> Poskytovatel technického bezpečnostního
+                prověřování IP adres primárně přes šifrované rozhraní HTTPS (<code>ipwho.is</code>), se záložním
+                rozhraním <code>ip-api.com</code>. Zpracování probíhá na základě oprávněného zájmu správce dle čl. 6
                 odst. 1 písm. f) GDPR za účelem detekce anonymizérů, proxy, VPN sítí a obrany proti robotickým útokům a
-                obcházení banů. Předávána je výhradně technická IP adresa v parametru HTTPS dotazu bez jakýchkoliv
-                identifikačních údajů hráče. Přenos je šifrován (TLS) a výsledek je na našem serveru držen pouze dočasně
-                v operační paměti RAM po dobu 24 hodin.
+                obcházení banů. Předávána je výhradně technická IP adresa v parametru dotazu bez jakýchkoliv
+                identifikačních údajů hráče a výsledek je na našem serveru držen pouze v operační paměti RAM.
               </li>
               <li><strong>GitHub, Inc. (USA):</strong> Distribuce a hostování veřejných release balíčků
                 SMPClient launcheru prostřednictvím platformy GitHub Releases. Stahování probíhá přes veřejné HTTPS
@@ -4827,14 +4867,14 @@
                 přístup k žádným údajům
                 o vašem hardwaru, procesech v operačním systému ani chování v aplikaci.</li>
               <li><strong>Autentizace a kryptografické zabezpečení tokenů:</strong> Při přihlašování originálním účtem
-                Microsoft/Mojang komunikuje
-                launcher přímo se servery společnosti Microsoft (OAuth 2.0 PKCE v izolovaném Electron okně). Vaše heslo
-                ani 2FA kód se launcheru nikdy nepředávají.
-                Přístupový i obnovovací token jsou na vašem disku uloženy výhradně v šifrovaném formátu: na Windows
-                prostřednictvím systémového <strong>DPAPI</strong> a na Linuxu (Ubuntu, Arch Linux, CachyOS, Fedora
-                atd.) v hardwarově a uživatelsky svázaném trezoru <strong>AES-256-GCM</strong> (PBKDF2 100&nbsp;000
-                iterací z <code>/etc/machine-id</code>). Tokeny se nepředávají do UI rozhraní a nelze je rozšifrovat na
-                jiném počítači.</li>
+                Microsoft/Mojang komunikuje launcher přímo se servery společnosti Microsoft (Microsoft OAuth 2.0 v
+                izolovaném okně nativního jádra <strong>Tauri v2 (Rust)</strong>). Vaše heslo ani 2FA kód se launcheru
+                nikdy nepředávají. Přístupový i obnovovací token jsou na vašem disku uloženy výhradně v šifrovaném
+                formátu v modulu <code>vault.rs</code> napříč platformami Windows i Linux pomocí šifrování
+                <strong>AES-256-GCM</strong> (náhodný 12bajtový IV) s klíčem odvozeným přes
+                <strong>PBKDF2-HMAC-SHA256 (100&nbsp;000 iterací)</strong> z lokálních atributů zařízení a profilu
+                uživatele (název hostitele, uživatelské jméno, platforma, architektura a domovský adresář). Surové
+                tokeny se nepředávají do UI rozhraní a nelze je rozšifrovat na jiném počítači.</li>
               <li><strong>Herní módy a konfigurace:</strong> Launcher stahuje oficiální balíčky módů a nastavení
                 zabezpečeným HTTPS přenosem z oficiálních distribučních sítí (Modrinth / GitHub). Launcher nekontroluje
                 ani nečte žádné soubory mimo své vyhrazené datové
@@ -4847,8 +4887,8 @@
           </article>
 
           <div class="legal-footer-note">
-            Poslední revize zásad: 31. října 2026 &nbsp;·&nbsp; Tyto zásady jsou platné pro herní server mychalsmp.xyz,
-            desktopový launcher SMPClient i webové rozhraní.
+            Poslední revize zásad: 1. prosince 2026 &nbsp;·&nbsp; Tyto zásady jsou platné pro herní server mychalsmp.xyz,
+            desktopový launcher SMPClient i webové rozhraní join.mychalsmp.xyz.
           </div>
         </main>
       </div>
@@ -4863,7 +4903,7 @@
         <aside class="legal-sidebar">
           <div class="legal-sidebar-sticky">
             <h1 class="legal-sidebar-title">Podmínky služby a nákupu</h1>
-            <p class="legal-sidebar-meta">Platnost od: <strong>14. října 2026</strong> · Doba čtení: <strong>~5
+            <p class="legal-sidebar-meta">Aktualizováno: <strong>1. prosince 2026</strong> · Doba čtení: <strong>~5
                 min</strong></p>
 
             <div class="legal-nav-switch">
@@ -4986,14 +5026,15 @@
                 provozovatele. Informace o pravidlech nejsou nikde skryté – hráč je s nimi prokazatelně seznámen přímo
                 ve hře:
                 <br>• <strong>Při přihlášení:</strong> Server zobrazuje v Action Baru i chatu zprávu s odkazem na
-                pravidla komunity.
+                pravidla komunity a vyžaduje aktivní potvrzení pravidel (periodicky každých 30 dnů).
                 <br>• <strong>Příkaz <code>/rules</code> / <code>/pravidla</code>:</strong> Kdykoliv dostupný herní
                 příkaz, který otevře interaktivní inventář s přehledem všech pravidel, knihou pravidel a přímým odkazem
                 na web.
                 <br>• <strong>Nativní Server Links v menu pauzy (ESC):</strong> Přímo v oficiálním klientu Minecraftu je
                 k dispozici tlačítko odkazující na pravidla serveru.
-                <br>Hráč, který na serveru setrvává a hraje, bere tato pravidla na vědomí a zavazuje se je respektovat.
-                Pokud hráč s pravidly nesouhlasí, může hru kdykoliv bez jakýchkoliv sankcí opustit.
+                <br>Hráč, který pravidla ve hře potvrdí a pokračuje ve hře, bere tato pravidla na vědomí a zavazuje se je
+                respektovat. Pokud hráč s pravidly nesouhlasí, může je odmítnout (<code>/rules deny</code>) a hru
+                kdykoliv bez jakýchkoliv sankcí opustit.
               </li>
               <li><strong>Absolutní oddělení herního přístupu od nákupů:</strong> Pouhým připojením na server ani hraním
                 nevzniká žádná kupní smlouva ani finanční závazek. Veškeré nákupy výhod (balíčky <code>SMP+</code>,
@@ -5023,9 +5064,9 @@
                 kontrolu aktivity na kanálech tvůrce. V případě neplnění požadované frekvence či dlouhodobé neaktivity
                 a vyčerpání ochranné lhůty (streak protection) je Media rank navržen k odebrání.</li>
               <li><strong>Zákaz zneužívání chyb:</strong> Nalezené technické chyby v mapě nebo pluginech je hráč povinen
-                neprodleně nahlásit do ticketu na Discordu, do hlášení chyb na webu SMP (https://mychalsmp.xyz/#bugs)
-                nebo pomocí příkazu /report přímo ve hře. Záměrné zneužití, šíření či přechovávání nelegálně získaných
-                předmětů pro vlastní obohacení se trestá trvalým banem a smazáním inventáře.</li>
+                neprodleně nahlásit do ticketu na Discordu, do hlášení chyb na webu (https://join.mychalsmp.xyz/#bugs)
+                nebo pomocí příkazu <code>/report</code> přímo ve hře. Záměrné zneužití, šíření či přechovávání
+                nelegálně získaných předmětů pro vlastní obohacení se trestá trvalým banem a smazáním inventáře.</li>
               <li><strong>Zákaz IRL obchodování:</strong> Je zakázán jakýkoliv prodej herních předmětů, měny či účtů za
                 reálné peníze mimo oficiální herní obchod.</li>
               <li><strong>Transparentní moderace obsahu a asistence AI (Digital Services Act a EU AI Act):</strong>
@@ -5206,7 +5247,8 @@
                 <strong>Přičitatelnost jednání a výmluvy na třetí osoby:</strong>
                 Veškerá herní aktivita provedená pod přihlášeným účtem hráče se z pohledu serverových pravidel a
                 anticheat systémů považuje za jednání samotného majitele účtu. Pokud pod daným účtem dojde k porušení
-                pravidel (např. cheatování, toxicita, griefing na chráněném území), bude trest (ban) udělen bez ohledu
+                pravidel (např. cheatování, toxicita, poškozování cizích staveb mimo povolené režimy), bude trest (ban)
+                udělen bez ohledu
                 na to, kdo fyzicky seděl u počítače. Argumenty typu „hrál na tom kamarád“, „bratr mi sedl k počítači“
                 nebo „byl jsem hacknut kvůli jednoduchému heslu“ nejsou důvodem ke zrušení banu ani k vrácení peněz.
               </li>
@@ -5305,29 +5347,25 @@
                 kód a
                 modifikovat jej v mezích této licence.</li>
               <li><strong>Distribuce a bezpečné stažení:</strong> Oficiální verze launcheru jsou distribuovány výhradně
-                prostřednictvím platformy GitHub Releases a oficiálního webu <a href="https://mychalsmp.xyz"
-                  class="legal-link">mychalsmp.xyz</a>. Provozovatel nenese odpovědnost za modifikace či verze stažené z
+                prostřednictvím platformy GitHub Releases a oficiálního webu <a href="https://join.mychalsmp.xyz"
+                  class="legal-link">join.mychalsmp.xyz</a>. Provozovatel nenese odpovědnost za modifikace či verze stažené z
                 neoficiálních a neověřených zdrojů třetích stran.</li>
               <li><strong>Bezpečnost Microsoft OAuth 2.0 & Garance nulového úniku tokenů (Zero-Stealer
                   Guarantee):</strong>
-                Při přihlášení originálním Microsoft účtem probíhá veškerá autentizace v přísně izolovaném okně
-                Electronu
-                (<code>contextIsolation: true</code>, <code>nodeIntegration: false</code>) přímo na zabezpečené doméně
-                společnosti Microsoft (<code>login.live.com</code>). Uživatelská hesla ani vícefázové ověření (2FA)
-                launcher
-                nikdy nezpracovává, neukládá ani k nim nemá přístup. Získaný herní token a obnovovací klíče jsou na
-                lokálním
-                disku chráněny kryptografickým trezorem:
-                <br>• <strong>Windows:</strong> Nativní šifrování systémovým rozhraním <strong>DPAPI
-                  (CryptProtectData)</strong> vázané na lokální uživatelský účet (stejný standard, jaký používá Google
-                Chrome pro hesla).
-                <br>• <strong>Linux (Ubuntu, Arch Linux, CachyOS, Fedora, Debian...):</strong> Nativní hardwarově vázané
-                šifrování <strong>AES-256-GCM</strong> s klíčem odvozeným přes <strong>PBKDF2 (100&nbsp;000 iterací
-                  SHA-256)</strong> z unikátního systémového identifikátoru <code>/etc/machine-id</code> a uživatelského
-                UID.
+                Při přihlášení originálním Microsoft účtem probíhá veškerá autentizace v izolovaném okně nativního
+                návrhového jádra <strong>Tauri v2 (Rust)</strong> přímo na zabezpečené doméně společnosti Microsoft
+                (<code>login.live.com</code>). Uživatelská hesla ani vícefázové ověření (2FA) launcher nikdy
+                nezpracovává, neukládá ani k nim nemá přístup a surové tokeny nejsou předávány do UI vrstvy. Získaný
+                herní token a obnovovací klíče jsou na lokálním disku uloženy výhradně v kryptografickém trezoru
+                (<code>vault.rs</code>):
+                <br>• <strong>Windows &amp; Linux (Multiplatformní šifrování):</strong> Veškeré tokeny na obou
+                platformách jsou šifrovány algoritmem <strong>AES-256-GCM</strong> (náhodný 12bajtový IV pro každý
+                zápis) s šifrovacím klíčem odvozeným přes <strong>PBKDF2-HMAC-SHA256 (100&nbsp;000 iterací)</strong> z
+                unikátní kombinace atributů místního zařízení a profilu uživatele (název hostitele, uživatelské jméno,
+                platforma, architektura a domovský adresář).
                 <br>Data z disku nelze zneužít na jiném zařízení. Launcher neobsahuje žádné Discord webhooky, telemetrii
                 ani sledovací skripty a data nikam neodesílá. Každý uživatel si toto může nezávisle ověřit analýzou
-                odchozích paketů (Wireshark) či inspekcí otevřeného kódu.
+                odchozích paketů (Wireshark) či inspekcí otevřeného kódu na GitHubu.
               </li>
               <li><strong>Vztah k Mojang Studios a Microsoft:</strong> SMPClient je nezávislá klientská aplikace třetí
                 strany a není schválena společností Mojang Studios ani Microsoft Corporation, ani s nimi není nijak
@@ -5344,8 +5382,8 @@
           </article>
 
           <div class="legal-footer-note">
-            Poslední revize podmínek: 31. října 2026 &nbsp;·&nbsp; Tyto podmínky nabývají platnosti a účinnosti dnem
-            jejich zveřejnění na webu mychalsmp.xyz.
+            Poslední revize podmínek: 1. prosince 2026 &nbsp;·&nbsp; Tyto podmínky nabývají platnosti a účinnosti dnem
+            jejich zveřejnění na webu join.mychalsmp.xyz.
           </div>
         </main>
       </div>
@@ -5364,7 +5402,7 @@
         <div class="launcher-meta-badge-row">
           <div class="launcher-release-pill">
             <span class="pill-dot"></span>
-            <span id="launcher-version-tag">Verze 1.5.8</span>
+            <span id="launcher-version-tag">Verze 1.8.11</span>
           </div>
           <span class="join-spec-divider" aria-hidden="true"></span>
           <div class="launcher-auto-pill">
@@ -5885,7 +5923,7 @@
 
   <script src="nav-liquid-glass.js?v=20261126_switcher_glass_v1"></script>
   <script src="switcher-liquid-glass.js?v=20261126_switcher_glass_v14"></script>
-  <script src="script.js?v=20261129_smp_days_v1"></script>
+  <script src="script.js?v=20261201_rules_quiz_v1"></script>
 </body>
 
 </html>

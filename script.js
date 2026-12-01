@@ -1528,13 +1528,13 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('auth_token', token);
     if (window.location.protocol !== 'file:') {
       try {
-        window.history.replaceState({}, document.title, window.location.pathname);
+        window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
       } catch (e) {
         // Ignorováno pro restriktivní lokální prostředí
       }
     }
     const cleanPath = window.location.pathname.replace(/\/+$/, '').toLowerCase();
-    if (cleanPath && cleanPath !== '/index.html') {
+    if ((cleanPath && cleanPath !== '/index.html') || window.location.hash) {
       handleUrlRouting();
     } else {
       showTab('media');
@@ -3237,11 +3237,6 @@ async function voteIdea(ideaId, type, event) {
   if (event) event.stopPropagation();
   const box = document.getElementById(`idea-vote-box-${ideaId}`);
 
-  if (!currentIdeasData || !currentIdeasData.isLoggedIn) {
-    showInlineFeedback(getIdeasFeedbackAnchor(box), 'Pro hlasování o nápadech se přihlas přes Discord.', 'warning');
-    return;
-  }
-
   if (box) box.classList.add('voting-busy');
 
   try {
@@ -3255,7 +3250,7 @@ async function voteIdea(ideaId, type, event) {
     }, 8000);
 
     const data = await parseJsonSafe(res);
-    if (res.status === 401) {
+    if (res.status === 401 && localStorage.getItem('auth_token')) {
       handleNapadyAuthExpired(getIdeasFeedbackAnchor(box));
       return;
     }
@@ -4754,7 +4749,7 @@ const RULES_QUIZ_SCENARIOS = [
         isCorrect: true
       },
       {
-        text: 'Věci si uložím do soukromého claimu a počkám, zda kamarád dostane ban; pokud systém nic nezachytí, suroviny si ponechám pro stavbu.',
+        text: 'Věci si uložím do tajné skrýše v základně a počkám, zda kamarád dostane ban; pokud systém nic nezachytí, suroviny si ponechám pro stavbu.',
         isCorrect: false
       }
     ],
@@ -4779,29 +4774,29 @@ const RULES_QUIZ_SCENARIOS = [
         isCorrect: false
       }
     ],
-    explanation: 'Přesně tak. SMP svět je určený pro volný boj, přepady klanů a ničení bází. Pokud preferuješ klid a ochranu staveb, přepni se na klasický Survival.',
-    wrongFeedback: 'Na SMP světě je ničení staveb a boj výslovně povoleno. Pro klidné stavění bez griefingu slouží svět /survival s ochranou pozemků.'
+    explanation: 'Přesně tak. SMP svět je určený pro volný boj, přepady klanů a ničení bází bez claimů. Pokud chceš výzvu proti mrazu a přírodě, vyzkoušej oddělený svět /permafrost.',
+    wrongFeedback: 'Na SMP světě je ničení staveb a boj výslovně povoleno a claimy zde neexistují.'
   },
   {
-    id: 'survival-chest',
-    tag: 'Survival Svět (/survival)',
-    question: 'Na Survival světě (/survival) prozkoumáváš krajinu a narazíš na cizí rozestavěný dům. Truhly nejsou v claimu a nejsou uzamčené. Smíš je vybrat a suroviny si odnést?',
+    id: 'permafrost-rules',
+    tag: 'Svět Permafrost (/permafrost)',
+    question: 'Vstoupil jsi do světa /permafrost a chceš si přesunout suroviny z SMP pomocí /shopu nebo se portnout ke kamarádovi přes /tpa. Proč tyto příkazy nefungují?',
     options: [
       {
-        text: 'Ano, pokud majitel neochránil své území claimem ani truhlu nezamkl, jedná se o volně ležící kořist, kterou si může kdokoliv vzít.',
+        text: 'Jde o chybu serveru – stačí se odpojit a znovu připojit, aby se ti zpřístupnily všechny příkazy z hlavního SMP světa.',
         isCorrect: false
       },
       {
-        text: 'Ne, na Survival světě je krádež i ničení cizích staveb zakázáno bez ohledu na to, zda má hráč vytvořený claim. Všechny akce logujeme.',
+        text: 'Permafrost má oddělený inventář a úmyslně vypnuté příkazy /tpa, /home, /shop, /bazar i /trade, aby zůstalo zachováno čisté zimní přežití.',
         isCorrect: true
       },
       {
-        text: 'Smím si vzít pouze část surovin potřebných pro přežití a stavební bloky musím na místě nechat, aby stavba nebyla kompletně vybrána.',
+        text: 'Příkazy v Permafrostu fungují pouze s balíčkem SMP+++, běžní hráči se musí ke kamarádům vždy dostat pěšky.',
         isCorrect: false
       }
     ],
-    explanation: 'Správně. Na klasickém Survivalu platí zákaz krádeží a griefingu. Serverové logy evidují každý otevřený kontejner i zásah do bloků.',
-    wrongFeedback: 'Na Survivalu je vybírání cizích truhel i ničení staveb bez svolení majitele přísně zakázáno i mimo claim.'
+    explanation: 'Správně. Permafrost je izolovaný survival režim bez teleportů, obchodu a s vlastním inventářem, kde musíš hlídat teplotu a palivo táboráku.',
+    wrongFeedback: 'Ve světě /permafrost jsou teleportační a ekonomické příkazy (/tpa, /home, /shop, /bazar, /pay, /trade) úmyslně vypnuté pro všechny hráče.'
   },
   {
     id: 'irl-trade-psc',
@@ -4964,7 +4959,7 @@ const RULES_QUIZ_SCENARIOS = [
         isCorrect: true
       },
       {
-        text: 'Minimapa je povolená pouze v těžebním světě pro snazší návrat k portálu, na hlavním SMP a Survival světě však musí být vypnutá.',
+        text: 'Minimapa je povolená pouze pro orientaci v Permafrostu, na hlavním SMP světě však musí být vypnutá.',
         isCorrect: false
       }
     ],

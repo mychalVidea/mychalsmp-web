@@ -19,7 +19,7 @@
 
 ## Hlasování a serverlisty
 Hráči mohou podporovat server každé 2 hodiny přes oficiální CZ/SK portály:
-- Minecraft-List.cz: https://www.minecraft-list.cz/server/mychal-smp/vote
+- Minecraft-List.cz: https://www.minecraft-list.cz/server/mychalsmp/vote
 - Craftlist.cz: https://craftlist.cz/mychalsmp
 - MinecraftServery.eu: https://minecraftservery.eu/server/mychal-smp/vote
 - Czech-Craft.eu: https://czech-craft.eu/server/mychal-smp/vote
@@ -30,3 +30,4 @@ Hráči mohou podporovat server každé 2 hodiny přes oficiální CZ/SK portál
 - Stažení SMPClient launcheru: https://join.mychalsmp.xyz/launcher
 - Živé statistiky serveru: https://join.mychalsmp.xyz/statistiky
 - Pravidla serveru: https://join.mychalsmp.xyz/rules
+- VIP (SMP+): https://join.mychalsmp.xyz/smpplus

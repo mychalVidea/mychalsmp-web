@@ -36,7 +36,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261204_seo_geo_v1" />
+  <link rel="stylesheet" href="style.css?v=20261205_rules_clean_v1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,11 +57,12 @@
         "logo": "https://join.mychalsmp.xyz/imgs/logo.webp",
         "founder": {
           "@type": "Person",
-          "name": "mychalVidea"
+          "name": "mychalVidea",
+          "sameAs": "https://www.youtube.com/@mychalVidea"
         },
         "sameAs": [
           "https://discord.gg/HwZUGWGVD9",
-          "https://www.minecraft-list.cz/server/mychal-smp/vote",
+          "https://www.minecraft-list.cz/server/mychalsmp",
           "https://craftlist.cz/mychalsmp",
           "https://minecraftservery.eu/server/mychal-smp/vote",
           "https://czech-craft.eu/server/mychal-smp/vote"
@@ -451,7 +452,7 @@
 
           <div class="vote-portals-shell">
             <div class="vote-portals-grid">
-              <a class="vote-portal-btn" href="https://www.minecraft-list.cz/server/mychal-smp/vote" target="_blank" rel="noopener noreferrer" aria-label="Hlasovat na Minecraft-List.cz">
+              <a class="vote-portal-btn" href="https://www.minecraft-list.cz/server/mychalsmp/vote" target="_blank" rel="noopener noreferrer" aria-label="Hlasovat na Minecraft-List.cz">
                 <span class="vote-portal-logo-wrap">
                   <img src="imgs/vote/minecraft-list.svg" alt="Minecraft-List.cz logo" class="vote-portal-logo" width="24" height="24" loading="lazy" decoding="async" />
                 </span>
@@ -1208,223 +1209,162 @@
   <section id="tab-rules" class="tab-section rules-section-ambient">
     <div class="container rules-container">
 
-      <!-- 3 spacious value pillars (Direct Start as in Screenshot) -->
-      <div class="rules-pillars-grid">
-        <div class="rules-pillar-card">
-          <div class="rules-pillar-icon rules-pillar-icon--blue">
-            <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <path d="m9 12 2 2 4-4" />
-            </svg>
-          </div>
-          <div class="rules-pillar-info">
-            <span class="rules-pillar-title">Fair-Play</span>
-            <span class="rules-pillar-desc">Nulová tolerance pro cheaty, hacky a X-Ray modifikace.</span>
-          </div>
+      <!-- CLEAN HEADER + INLINE SPEC BAR -->
+      <header class="rules-page-head">
+        <div class="rules-page-head-main">
+          <h1 class="rules-page-title">Pravidla serveru</h1>
+          <p class="rules-page-sub">Férová hra bez cheatů, volný SMP survival bez claimů a slušné chování.</p>
         </div>
-
-        <div class="rules-pillar-card">
-          <div class="rules-pillar-icon rules-pillar-icon--orange">
-            <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" />
-              <line x1="13" y1="19" x2="19" y2="13" />
-              <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5" />
+        <div class="rules-spec-bar" aria-label="Základní přehled">
+          <span class="rules-spec-item">
+            <svg class="ui-icon-svg ui-icon-svg--xs" viewBox="0 0 24 24" fill="none" stroke="#0a67e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" y1="19" x2="20" y2="19" />
             </svg>
-          </div>
-          <div class="rules-pillar-info">
-            <span class="rules-pillar-title">Světy podle tebe</span>
-            <span class="rules-pillar-desc">SMP = volný boj a ničení, Permafrost = mrazivé přežití v tundře.</span>
-          </div>
-        </div>
-
-        <div class="rules-pillar-card">
-          <div class="rules-pillar-icon rules-pillar-icon--green">
-            <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon
-                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            <span>Ve hře: <code>/rules</code></span>
+          </span>
+          <span class="rules-spec-sep" aria-hidden="true"></span>
+          <span class="rules-spec-item">
+            <svg class="ui-icon-svg ui-icon-svg--xs" viewBox="0 0 24 24" fill="none" stroke="#21DE00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
             </svg>
-          </div>
-          <div class="rules-pillar-info">
-            <span class="rules-pillar-title">Odměny za bugy</span>
-            <span class="rules-pillar-desc">Nahlášené chyby odměňujeme diamantovými bloky, kritické exploity Netherite bloky.</span>
-          </div>
+            <span>Odměny za nahlášení bugu</span>
+          </span>
+          <span class="rules-spec-sep" aria-hidden="true"></span>
+          <span class="rules-spec-item">
+            <svg class="ui-icon-svg ui-icon-svg--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span>Odvolání přes Discord ticket</span>
+          </span>
         </div>
-      </div>
+      </header>
 
-      <!-- VISUAL SIDE-BY-SIDE BATTLE CARD: CO SMÍŠ vs. CO NESMÍŠ -->
-      <div class="rules-compare-section">
-        <div class="rules-compare-grid">
-          <!-- ALLOWED (DOs) -->
-          <div class="rules-compare-card rules-compare-card--allowed">
-            <div class="rules-compare-card-head">
-              <div class="rules-compare-badge rules-compare-badge--allowed">
-                <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="#21DE00" stroke-width="2.5">
+      <!-- HAIRLINE MATRIX: POVOLENO vs ZAKÁZÁNO -->
+      <div class="rules-matrix-shell">
+        <div class="rules-matrix-grid">
+          <!-- LEFT: POVOLENO -->
+          <div class="rules-matrix-col rules-matrix-col--allowed">
+            <div class="rules-matrix-col-head">
+              <div>
+                <span class="rules-matrix-kicker rules-matrix-kicker--allowed">POVOLENO</span>
+                <h2 class="rules-matrix-title">Co na serveru funguje volně</h2>
+              </div>
+            </div>
+            <ul class="rules-matrix-list">
+              <li class="rules-matrix-row">
+                <svg class="rules-matrix-icon rules-matrix-icon--allowed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                <span>CO JE POVOLENO & VÍTÁNO</span>
-              </div>
-              <h3 class="rules-compare-title">Povolené mody a herní mechaniky</h3>
-            </div>
-
-            <ul class="rules-compare-items">
-              <li class="rules-compare-item">
-                <div class="rules-compare-icon-wrap rules-compare-icon-wrap--allowed">
-                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="#21DE00"
-                    stroke-width="2.5">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </div>
-                <div class="rules-compare-item-body">
-                  <strong>Výkonnostní a grafické mody</strong>
-                  <p>Sodium, Iris Shaders, Lithium, FerriteCore i OptiFine pro plynulý běh hry.</p>
+                <div class="rules-matrix-text">
+                  <strong>Výkonnostní a grafické úpravy</strong>
+                  <span>Vizuální a FPS vylepšení, která nemění hratelnost ani nedávají výhodu nad ostatními.</span>
                 </div>
               </li>
-
-              <li class="rules-compare-item">
-                <div class="rules-compare-icon-wrap rules-compare-icon-wrap--allowed">
-                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="#21DE00"
-                    stroke-width="2.5">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </div>
-                <div class="rules-compare-item-body">
-                  <strong>Informační a HUD doplňky</strong>
-                  <p>Ukazatel FPS, pingu, stavu zbroje a souřadnic na klávese F3.</p>
+              <li class="rules-matrix-row">
+                <svg class="rules-matrix-icon rules-matrix-icon--allowed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <div class="rules-matrix-text">
+                  <strong>Informační ukazatele a F3</strong>
+                  <span>Zobrazení výkonu, stavu výbavy a základních souřadnic přímo ve hře.</span>
                 </div>
               </li>
-
-              <li class="rules-compare-item">
-                <div class="rules-compare-icon-wrap rules-compare-icon-wrap--allowed">
-                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="#21DE00"
-                    stroke-width="2.5">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </div>
-                <div class="rules-compare-item-body">
-                  <strong>Boj, pasti a ničení na SMP světě</strong>
-                  <p>Na SMP světě jsou přepady, pasti a ničení běžnou herní mechanikou.</p>
+              <li class="rules-matrix-row">
+                <svg class="rules-matrix-icon rules-matrix-icon--allowed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <div class="rules-matrix-text">
+                  <strong>Boj, pasti a ničení na SMP</strong>
+                  <span>Přepady základen, loupení a války klanů jsou v hlavním světě běžná součást hry.</span>
                 </div>
               </li>
-
-              <li class="rules-compare-item">
-                <div class="rules-compare-icon-wrap rules-compare-icon-wrap--allowed">
-                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="#21DE00"
-                    stroke-width="2.5">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </div>
-                <div class="rules-compare-item-body">
-                  <strong>Automatické farmy a stavitelské projekty</strong>
-                  <p>Stavět můžeš libovolně, pokud stroje nesnižují výkon serveru.</p>
+              <li class="rules-matrix-row">
+                <svg class="rules-matrix-icon rules-matrix-icon--allowed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <div class="rules-matrix-text">
+                  <strong>Férové duely a ohleduplné farmy</strong>
+                  <span>Bezpečné souboje přes <code>/duel</code> a stavby, které nezatěžují výkon serveru.</span>
                 </div>
               </li>
-
-              <li class="rules-compare-item">
-                <div class="rules-compare-icon-wrap rules-compare-icon-wrap--allowed">
-                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="#21DE00"
-                    stroke-width="2.5">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </div>
-                <div class="rules-compare-item-body">
-                  <strong>Replay Mod pro ověřené tvůrce</strong>
-                  <p>Hráči s Media rankem mohou točit filmové záběry pro svá videa a streamy.</p>
+              <li class="rules-matrix-row">
+                <svg class="rules-matrix-icon rules-matrix-icon--allowed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <div class="rules-matrix-text">
+                  <strong>Natáčení videí s Media rankem</strong>
+                  <span>Volná záznamová kamera je povolena výhradně ověřeným tvůrcům.</span>
                 </div>
               </li>
             </ul>
           </div>
 
-          <!-- FORBIDDEN (DON'Ts) -->
-          <div class="rules-compare-card rules-compare-card--forbidden">
-            <div class="rules-compare-card-head">
-              <div class="rules-compare-badge rules-compare-badge--forbidden">
-                <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="#f51515" stroke-width="2.5">
+          <!-- RIGHT: ZAKÁZÁNO -->
+          <div class="rules-matrix-col rules-matrix-col--forbidden">
+            <div class="rules-matrix-col-head">
+              <div>
+                <span class="rules-matrix-kicker rules-matrix-kicker--forbidden">ZAKÁZÁNO</span>
+                <h2 class="rules-matrix-title">Co vede k trestu nebo banu</h2>
+              </div>
+              <button type="button" class="rules-banner-banned-btn"
+                onclick="filterRules('banned', document.getElementById('btn-toggle-banned-board'))">
+                <span>Seznam banů</span>
+                <svg class="ui-icon-svg ui-icon-svg--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </button>
+            </div>
+            <ul class="rules-matrix-list">
+              <li class="rules-matrix-row">
+                <svg class="rules-matrix-icon rules-matrix-icon--forbidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="18" y1="6" x2="6" y2="18" />
                   <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
-                <span>CO JE PŘÍSNĚ ZAKÁZÁNO</span>
-              </div>
-              <h3 class="rules-compare-title">Nulová tolerance pro podvádění</h3>
-              <button type="button" class="rules-banner-banned-btn"
-                onclick="filterRules('banned', document.getElementById('btn-toggle-banned-board'))">
-                <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  <line x1="8" y1="12" x2="16" y2="12" />
+                <div class="rules-matrix-text">
+                  <strong>Cheaty, makra a automatizovaní boti</strong>
+                  <span>Jakékoliv bojové výhody, neférový pohyb, automatické klikání nebo boti.</span>
+                </div>
+              </li>
+              <li class="rules-matrix-row">
+                <svg class="rules-matrix-icon rules-matrix-icon--forbidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
-                <span>Zobrazit zabanované hráče</span>
-              </button>
-            </div>
-
-            <ul class="rules-compare-items">
-              <li class="rules-compare-item">
-                <div class="rules-compare-icon-wrap rules-compare-icon-wrap--forbidden">
-                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="#f51515"
-                    stroke-width="2.5">
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                </div>
-                <div class="rules-compare-item-body">
-                  <strong>Cheaty, Hack klienti a veškeré Minimapy</strong>
-                  <p>Killaura, Fly, Speed, Auto-totem, Baritone, Xaero's Minimap, JourneyMap a všechny mody s minimapou
-                    či waypointy.</p>
+                <div class="rules-matrix-text">
+                  <strong>X-Ray, radary a veškeré minimapy</strong>
+                  <span>Odhalování rud a jeskyní, sledování hráčů přes zdi i mapy s waypointy.</span>
                 </div>
               </li>
-
-              <li class="rules-compare-item">
-                <div class="rules-compare-icon-wrap rules-compare-icon-wrap--forbidden">
-                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="#f51515"
-                    stroke-width="2.5">
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                </div>
-                <div class="rules-compare-item-body">
-                  <strong>X-Ray ve všech podobách</strong>
-                  <p>X-Ray mody, průhledné texture packy, cave findery i vyhledávače dungeonů.</p>
+              <li class="rules-matrix-row">
+                <svg class="rules-matrix-icon rules-matrix-icon--forbidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+                <div class="rules-matrix-text">
+                  <strong>Obcházení banu, mute a VPN</strong>
+                  <span>Připojení z jiného účtu či sítě po trestu, obcházení ztišení a použití VPN nebo proxy.</span>
                 </div>
               </li>
-
-              <li class="rules-compare-item">
-                <div class="rules-compare-icon-wrap rules-compare-icon-wrap--forbidden">
-                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="#f51515"
-                    stroke-width="2.5">
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                </div>
-                <div class="rules-compare-item-body">
-                  <strong>Lag machiny a přetěžování serveru</strong>
-                  <p>Úmyslné shazování TPS přes extrémní redstone hodiny či hromadné množení mobů je zakázáno.</p>
+              <li class="rules-matrix-row">
+                <svg class="rules-matrix-icon rules-matrix-icon--forbidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+                <div class="rules-matrix-text">
+                  <strong>Duplikace a zneužívání chyb</strong>
+                  <span>Bugy se vždy hlásí týmu, nikdy nevyužívají ani nepřechovávají.</span>
                 </div>
               </li>
-
-              <li class="rules-compare-item">
-                <div class="rules-compare-icon-wrap rules-compare-icon-wrap--forbidden">
-                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="#f51515"
-                    stroke-width="2.5">
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                </div>
-                <div class="rules-compare-item-body">
-                  <strong>Duplikace itemů a bug abuse</strong>
-                  <p>Zneužití chyb vede k okamžitému banu a smazání inventáře. Chyby nahlas.</p>
-                </div>
-              </li>
-
-              <li class="rules-compare-item">
-                <div class="rules-compare-icon-wrap rules-compare-icon-wrap--forbidden">
-                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="#f51515"
-                    stroke-width="2.5">
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                </div>
-                <div class="rules-compare-item-body">
-                  <strong>IRL Trade – prodej za reálné peníze</strong>
-                  <p>Přísný zákaz prodeje herních věcí, měny či účtů za koruny nebo eura.</p>
+              <li class="rules-matrix-row">
+                <svg class="rules-matrix-icon rules-matrix-icon--forbidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+                <div class="rules-matrix-text">
+                  <strong>Lagování serveru a IRL obchod</strong>
+                  <span>Úmyslné snižování výkonu serveru a prodej herních věcí za reálné peníze.</span>
                 </div>
               </li>
             </ul>
@@ -1560,159 +1500,127 @@
         </div>
       </div>
 
-      <!-- DETAILED RULES GRID -->
-      <div class="rules-grid" id="rules-card-grid">
+      <!-- DETAILED RULES HAIRLINE GRID (12 BALANCED RULES) -->
+      <div class="rules-grid rules-grid--hairline" id="rules-card-grid">
 
-        <!-- Rule 1: Cheaty, Minimapy a Hacky -->
-        <article class="rule-card rule-card--ban" data-category="fairplay">
+        <!-- 01: Cheaty, makra a boti -->
+        <article class="rule-card" data-category="fairplay">
           <div class="rule-card-header">
+            <span class="rule-category-chip">01 · Fair-Play</span>
             <span class="rule-penalty-badge rule-penalty-badge--ban">PERMANENTNÍ BAN</span>
-            <span class="rule-category-chip">Fair-Play</span>
           </div>
-          <h3 class="rule-title">Zákaz cheatů, minimap a nepovolených modů</h3>
-          <p class="rule-summary">Cheaty, hack klienti, minimapy a makra poskytující herní výhodu jsou zakázány.</p>
-          <div class="rule-details">
-            <ul class="rule-bullet-list">
-              <li>Zakázány jsou hack klienti (Meteor, Wurst apod.), Killaura, Fly, Speed, Jesus, Reach, Auto-totem a
-                Baritone.</li>
-              <li><strong>Zákaz všech minimap:</strong> Xaero's Minimap, JourneyMap i veškeré modifikace zobrazující
-                minimapu či vestavěné waypointy jsou zakázány.</li>
-              <li>Cheaty ani minimapy nesmějí být ve složce s mody ani v paměti klienta, i když jsou momentálně vypnuté.
-              </li>
-              <li><strong>Spoluúčast se trestá:</strong> Pomoc cheaterům, krytí viníků a přechovávání nelegálních věcí
-                se trestá banem.</li>
-              <li><strong>Replay Mod:</strong> Je povolen výhradně pro schválené tvůrce s Media rankem.</li>
-            </ul>
-          </div>
+          <h3 class="rule-title">Cheaty, makra a automatizovaní boti</h3>
+          <p class="rule-summary">Jakékoliv neférové úpravy klienta, bojové výhody, externí makra, autoclickery i AFK boti jsou zakázáni. Nepovolené úpravy nesmíš mít v klientu ani vypnuté; výjimku pro natáčení má pouze ověřený Media rank.</p>
         </article>
 
-        <!-- Rule 2: X-Ray a ESP -->
-        <article class="rule-card rule-card--ban" data-category="fairplay">
+        <!-- 02: X-Ray, radary a minimapy -->
+        <article class="rule-card" data-category="fairplay">
           <div class="rule-card-header">
+            <span class="rule-category-chip">02 · Fair-Play</span>
             <span class="rule-penalty-badge rule-penalty-badge--ban">PERMANENTNÍ BAN</span>
-            <span class="rule-category-chip">Fair-Play</span>
           </div>
-          <h3 class="rule-title">Zákaz X-Ray, cave finderů a ESP</h3>
-          <p class="rule-summary">Využívání rentgenových modů nebo průhledných texture packů pro hledání rud je
-            zakázáno.</p>
-          <div class="rule-details">
-            <ul class="rule-bullet-list">
-              <li>X-Ray modifikace i průhledné texture packy pro odhalování diamantů, netheritu či jiných rud.</li>
-              <li>Cave findery, vyhledávače dungeonů a vyhledávače pevných struktur.</li>
-              <li>Entity ESP, tracery a neférové zaměřování hráčů přes stěny.</li>
-              <li>Ochranný systém serveru hlídá dodržování pravidel férové hry.</li>
-            </ul>
-          </div>
+          <h3 class="rule-title">X-Ray, radary a minimapy</h3>
+          <p class="rule-summary">Průhledné textury na rudy, vyhledávače jeskyní či struktur, zobrazování hráčů přes stěny i všechny minimapy s waypointy jsou zakázány. Ve hře se orientuj výhradně podle souřadnic na <code>F3</code>.</p>
         </article>
 
-        <!-- Rule 3: Duplikace a bugy -->
-        <article class="rule-card rule-card--ban" data-category="fairplay">
+        <!-- 03: Duplikace a zneužívání chyb -->
+        <article class="rule-card" data-category="fairplay">
           <div class="rule-card-header">
+            <span class="rule-category-chip">03 · Fair-Play</span>
             <span class="rule-penalty-badge rule-penalty-badge--wipe">BAN + RESET DAT</span>
-            <span class="rule-category-chip">Fair-Play</span>
           </div>
-          <h3 class="rule-title">Zákaz duplikace a zneužívání chyb</h3>
-          <p class="rule-summary">Záměrné zneužití chyby pro získání itemů vede k okamžitému banu a kompletnímu smazání
-            inventáře.</p>
-          <div class="rule-details">
-            <ul class="rule-bullet-list">
-              <li>Zákaz duplikování předmětů, coinů a využívání chyb v pluginech či generaci světa.</li>
-              <li><strong>Odměna za poctivost:</strong> Našel jsi bug? Nahlas ho přes Discord ticket nebo
-                <code>/report</code> — ověřená hlášení odměňujeme diamantovými bloky a kritické exploity Netherite bloky.</li>
-              <li>Krytí duperů, braní dupovaných itemů a zamlčování chyb se trestá úplným wipem.</li>
-            </ul>
-          </div>
+          <h3 class="rule-title">Duplikace a zneužívání chyb</h3>
+          <p class="rule-summary">Využívání herních chyb nebo duplikování předmětů a měny vede k banu a smazání inventáře. Stejně se trestá spoluúčast i přechovávání nelegálních věcí. Nahlášené chyby odměňujeme diamantovými nebo Netherite bloky.</p>
         </article>
 
-        <!-- Rule 4: Pravidla světů - SMP -->
-        <article class="rule-card rule-card--allowed-world" data-category="worlds">
+        <!-- 04: Obcházení banu, mute a VPN -->
+        <article class="rule-card" data-category="fairplay">
           <div class="rule-card-header">
-            <span class="rule-penalty-badge rule-penalty-badge--allowed">SMP: POVOLENO</span>
-            <span class="rule-category-chip">Světy & Ničení</span>
+            <span class="rule-category-chip">04 · Fair-Play</span>
+            <span class="rule-penalty-badge rule-penalty-badge--ban">BAN VŠECH ÚČTŮ</span>
           </div>
-          <h3 class="rule-title">SMP Svět: Boj a griefing je legální</h3>
-          <p class="rule-summary">Na SMP světě jsou přepady, pasti a ničení základen plnohodnotnou herní
-            mechanikou.</p>
-          <div class="rule-details">
-            <ul class="rule-bullet-list">
-              <li>Můžeš ničit základny, stavět pasti, loupit suroviny a vést války s ostatními hráči.</li>
-              <li>Žádné bezpečné claimy ani ochrana truhel – musíš si postavit tajnou a nedobytnou bázi.</li>
-              <li>Stále však platí zákaz cheatů, lag machin a IRL obchodu.</li>
-            </ul>
-          </div>
+          <h3 class="rule-title">Obcházení banu, mute a použití VPN</h3>
+          <p class="rule-summary">Připojení přes jiný účet nebo změnu sítě po udělení banu prodlužuje trest na všechny související účty. Ztišení nesmíš obcházet přes cedulky, knihy či přejmenované itemy; připojení přes VPN nebo proxy je zakázáno.</p>
         </article>
 
-        <!-- Rule 5: Pravidla světů - Permafrost -->
-        <article class="rule-card rule-card--allowed-world" data-category="worlds">
+        <!-- 05: SMP Svět -->
+        <article class="rule-card" data-category="worlds">
           <div class="rule-card-header">
-            <span class="rule-penalty-badge rule-penalty-badge--allowed">PERMAFROST: MRAZIVÉ PŘEŽITÍ</span>
-            <span class="rule-category-chip">Světy & Ničení</span>
+            <span class="rule-category-chip">05 · Světy &amp; Boj</span>
+            <span class="rule-penalty-badge rule-penalty-badge--allowed">POVOLENO</span>
+          </div>
+          <h3 class="rule-title">SMP: Volné přepady a ničení základen</h3>
+          <p class="rule-summary">Hlavní svět nemá claimy ani residence. Přepady základen, pasti a krádeže jsou součástí hry — svou základnu si musíš ukrýt a zabezpečit. I při boji stále platí zákaz cheatů a nevhodných staveb.</p>
+        </article>
+
+        <!-- 06: Permafrost -->
+        <article class="rule-card" data-category="worlds">
+          <div class="rule-card-header">
+            <span class="rule-category-chip">06 · Světy &amp; Boj</span>
+            <span class="rule-penalty-badge rule-penalty-badge--allowed">ZIMNÍ REŽIM</span>
           </div>
           <h3 class="rule-title">Permafrost: Oddělený zimní svět</h3>
-          <p class="rule-summary">Hardcore přežití v arktické tundře s odděleným inventářem, teplotou těla a nočními bestiemi.</p>
-          <div class="rule-details">
-            <ul class="rule-bullet-list">
-              <li>Do světa vstoupíš přes <code>/permafrost</code> s čistým inventářem. Teleportační a ekonomické příkazy (<code>/tpa</code>, <code>/home</code>, <code>/shop</code>, <code>/bazar</code>, <code>/ah</code>) jsou zde vypnuté.</li>
-              <li>Základnu chrání táborák, který musíš přikládat palivem. Rozebrat cizí táborák nelze — základnu může zrušit pouze její zakladatel v GUI táboráku.</li>
-              <li>Zákaz cheatů, X-Ray, lag machin i nočního vidění v modifikacích platí i v tomto světě.</li>
-            </ul>
-          </div>
+          <p class="rule-summary">Do <code>/permafrost</code> vstupuješ s čistým inventářem a vypnutými příkazy pro teleporty i obchod. Základnu chrání táborák, který udržuješ palivem a může jej zrušit pouze jeho zakladatel.</p>
         </article>
 
-        <!-- Rule 6: Lag machiny a přetěžování -->
-        <article class="rule-card rule-card--warning" data-category="worlds">
+        <!-- 07: Combat Log a duely -->
+        <article class="rule-card" data-category="worlds">
           <div class="rule-card-header">
-            <span class="rule-penalty-badge rule-penalty-badge--ban">SMAZÁNÍ STROJE + BAN</span>
-            <span class="rule-category-chip">Světy & Ničení</span>
+            <span class="rule-category-chip">07 · Světy &amp; Boj</span>
+            <span class="rule-penalty-badge rule-penalty-badge--mute">HERNÍ PRAVIDLO</span>
           </div>
-          <h3 class="rule-title">Zákaz lag machin a přetěžování serveru</h3>
-          <p class="rule-summary">Stavění mechanismů, které úmyslně snižují TPS serveru nebo shazují spojení, je přísně
-            zakázáno.</p>
-          <div class="rule-details">
-            <ul class="rule-bullet-list">
-              <li>Extrémní redstone hodiny bez vypínače, hromadné odpalování stovek TNT a spawner spam.</li>
-              <li>Neomezené množení mobů a zvířat na jednom bloku.</li>
-              <li>Automatické farmy stavěj ohleduplně a při odchodu od stroje jej vždy vypni.</li>
-            </ul>
-          </div>
+          <h3 class="rule-title">Combat Log, <code>/duel</code> a <code>/bounty</code></h3>
+          <p class="rule-summary">Odpojení během probíhajícího boje vede k okamžité smrti postavy a ztrátě výbavy včetně totemu. Pro bezpečné 1v1 souboje bez rizika ztráty věcí slouží <code>/duel</code>; v hlavním světě můžeš vypisovat <code>/bounty</code>.</p>
         </article>
 
-        <!-- Rule 7: Chat a slušné chování -->
-        <article class="rule-card rule-card--warning" data-category="community">
+        <!-- 08: Lag machiny -->
+        <article class="rule-card" data-category="worlds">
           <div class="rule-card-header">
-            <span class="rule-penalty-badge rule-penalty-badge--mute">VAROVÁNÍ / ZTIŠENÍ</span>
-            <span class="rule-category-chip">Chat & Komunita</span>
+            <span class="rule-category-chip">08 · Světy &amp; Boj</span>
+            <span class="rule-penalty-badge rule-penalty-badge--ban">SMAZÁNÍ + BAN</span>
           </div>
-          <h3 class="rule-title">Slušné chování, žádné vulgarity a šikana</h3>
-          <p class="rule-summary">Respektuj ostatní hráče. Udržujeme přátelskou atmosféru, kde se každý může cítit
-            bezpečně.</p>
-          <div class="rule-details">
-            <ul class="rule-bullet-list">
-              <li>Zákaz hrubých vulgarismů, osobních útoků, šikany a provokací v herním chatu i na Discordu.</li>
-              <li>Zákaz spamu, psaní velkými písmeny a nevhodného obsahu.</li>
-              <li><strong>Zákaz reklamy:</strong> Propagace cizích Minecraft serverů, Discordů či webů znamená okamžitý
-                mute.</li>
-              <li>Žádosti o unban/unmute se řeší výhradně přes tickety na Discordu, ne v herním chatu.</li>
-            </ul>
-          </div>
+          <h3 class="rule-title">Výkon serveru a automatické farmy</h3>
+          <p class="rule-summary">Stavění mechanismů, které shazují výkon serveru (rychlé redstone smyčky bez vypínače, hromadné TNT nebo přemnožení mobů na jednom bloku), je zakázáno. Automatické farmy při odchodu vždy vypni.</p>
         </article>
 
-        <!-- Rule 8: Zákaz IRL Trade & Účty -->
-        <article class="rule-card rule-card--ban" data-category="economy">
+        <!-- 09: Chování, nicky, skiny a Voice Chat -->
+        <article class="rule-card" data-category="community">
           <div class="rule-card-header">
-            <span class="rule-penalty-badge rule-penalty-badge--ban">TRVALÝ BAN OBOU STRAN</span>
-            <span class="rule-category-chip">Ekonomika & Účty</span>
+            <span class="rule-category-chip">09 · Komunita</span>
+            <span class="rule-penalty-badge rule-penalty-badge--mute">MUTE / BAN</span>
           </div>
-          <h3 class="rule-title">Zákaz IRL Trade & Zabezpečení účtu</h3>
-          <p class="rule-summary">Přísný zákaz prodeje herních předmětů, měny či účtů za reálné koruny nebo eura.</p>
-          <div class="rule-details">
-            <ul class="rule-bullet-list">
-              <li>Jakákoliv nabídka prodeje věcí za peníze (převod na účet, Paysafecard, krypto) je trestána trvalým
-                banem.</li>
-              <li>Za bezpečnost svého herního účtu a hesla odpovídá každý hráč sám. Výmluvy na kamaráda neplatí.</li>
-              <li>Sdílení přihlašovacích údajů s cizími lidmi je riskantní – chraň si svůj postup a inventář.</li>
-            </ul>
+          <h3 class="rule-title">Chování, nicky, skiny a stavby</h3>
+          <p class="rule-summary">V chatu, <code>/msg</code>, Voice Chatu i na Discordu platí zákaz urážek, šikany a spamu; aktivní mute automaticky ztlumí i mikrofon. Vulgární, rasistické či extremistické nicky, skiny, názvy týmů a stavby se mažou a trestají banem.</p>
+        </article>
+
+        <!-- 10: Reklama, admin tým a odvolání -->
+        <article class="rule-card" data-category="community">
+          <div class="rule-card-header">
+            <span class="rule-category-chip">10 · Komunita</span>
+            <span class="rule-penalty-badge rule-penalty-badge--mute">VAROVÁNÍ / BAN</span>
           </div>
+          <h3 class="rule-title">Reklama, respekt k týmu a unbany</h3>
+          <p class="rule-summary">Propagace cizích serverů, Discordů a sociálních sítí v chatu, <code>/msg</code> či na cedulkách je zakázána mimo ověřený Media rank. Pokyny moderátorů jsou závazné; falešné reporty se trestají a žádosti o unban patří do ticketu nebo formuláře.</p>
+        </article>
+
+        <!-- 11: IRL Trade -->
+        <article class="rule-card" data-category="economy">
+          <div class="rule-card-header">
+            <span class="rule-category-chip">11 · Ekonomika &amp; Účty</span>
+            <span class="rule-penalty-badge rule-penalty-badge--ban">TRVALÝ BAN</span>
+          </div>
+          <h3 class="rule-title">Zákaz IRL Trade (prodej za peníze)</h3>
+          <p class="rule-summary">Jakákoliv nabídka či poptávka prodeje itemů, herní měny, bází nebo účtů za reálné peníze, kupóny či krypto vede k trvalému banu obou stran. Dobrovolné balíčky podpory se kupují výhradně na oficiálním webu.</p>
+        </article>
+
+        <!-- 12: Bezpečnost účtu a týmy -->
+        <article class="rule-card" data-category="economy">
+          <div class="rule-card-header">
+            <span class="rule-category-chip">12 · Ekonomika &amp; Účty</span>
+            <span class="rule-penalty-badge rule-penalty-badge--mute">ODPOVĚDNOST HRÁČE</span>
+          </div>
+          <h3 class="rule-title">Zabezpečení účtu a týmy</h3>
+          <p class="rule-summary">Za přestupky ze svého účtu odpovídáš sám bez výmluv na sdílení účtu; u Warez přístupu používej silné heslo. Po vstupu do týmu (<code>/team</code>) platí 24hodinový zámek před jeho opuštěním.</p>
         </article>
       </div>
 
@@ -6088,7 +5996,7 @@
 
   <script src="nav-liquid-glass.js?v=20261126_switcher_glass_v1"></script>
   <script src="switcher-liquid-glass.js?v=20261126_switcher_glass_v14"></script>
-  <script src="script.js?v=20261204_seo_geo_v1"></script>
+  <script src="script.js?v=20261205_edge_seo_v1"></script>
 </body>
 
 </html>

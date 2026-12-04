@@ -371,22 +371,76 @@ function executeTabSwitch(name, updateUrl = true) {
 
   // Dynamické SEO titulky a canonical URL pro jednotlivé SPA pohledy
   const routeSeo = {
-    home: { title: 'MYCHAL SMP — Český a slovenský Minecraft SMP server (mychalsmp.xyz)', path: '/' },
-    join: { title: 'Jak se připojit na MYCHAL SMP | mychalsmp.xyz', path: '/howto' },
-    launcher: { title: 'SMPClient Launcher — Stažení pro Windows & Linux | MYCHAL SMP', path: '/launcher' },
-    rules: { title: 'Pravidla serveru | MYCHAL SMP', path: '/rules' },
-    stats: { title: 'Živé statistiky serveru | MYCHAL SMP', path: '/statistiky' },
-    'smp-plus': { title: 'Výhody SMP+ | MYCHAL SMP', path: '/smpplus' },
-    media: { title: 'Media & Tvůrci | MYCHAL SMP', path: '/media' },
-    bugs: { title: 'Nahlášení chyby | MYCHAL SMP', path: '/bug' },
-    napady: { title: 'Nápady komunity | MYCHAL SMP', path: '/napady' },
-    modtest: { title: 'Nábor moderátorů | MYCHAL SMP', path: '/modtest' }
+    home: {
+      title: 'MYCHAL SMP — Český a slovenský Minecraft SMP server (mychalsmp.xyz)',
+      path: '/',
+      desc: 'MYCHAL SMP (mychalsmp.xyz) je československý Vanilla SMP server pro Minecraft Java 26.3 bez módů, claimů a pay-to-win. Auto-login pro originálky i podpora Warez, zimní svět Permafrost a volitelný SMPClient.'
+    },
+    join: {
+      title: 'Jak se připojit na MYCHAL SMP | mychalsmp.xyz',
+      path: '/howto',
+      desc: 'Návod k připojení na český a slovenský Minecraft Java SMP server mychalsmp.xyz (verze 26.3, podpora 26.1–26.3) bez whitelistu a bez módů.'
+    },
+    launcher: {
+      title: 'SMPClient Launcher — Stažení pro Windows & Linux | MYCHAL SMP',
+      path: '/launcher',
+      desc: 'Oficiální multiplatformní launcher SMPClient pro Windows a Linux s automatickou správou Javy, optimalizačních modů a voice chatu.'
+    },
+    rules: {
+      title: 'Pravidla serveru | MYCHAL SMP',
+      path: '/rules',
+      desc: 'Pravidla Minecraft serveru MYCHAL SMP: fair-play bez cheatů a minimap, zákaz obcházení banů a VPN, volný SMP svět bez claimů a slušné chování.'
+    },
+    stats: {
+      title: 'Živé statistiky serveru | MYCHAL SMP',
+      path: '/statistiky',
+      desc: 'Aktuální statistiky hráčů, odehraného času, ekonomiky a měsíčního hlasování na československém serveru MYCHAL SMP.'
+    },
+    'smp-plus': {
+      title: 'Výhody SMP+ | MYCHAL SMP',
+      path: '/smpplus',
+      desc: 'Dobrovolné balíčky podpory SMP+ pro server MYCHAL SMP s kosmetickými a komfortními doplňky bez pay-to-win výhod.'
+    },
+    media: {
+      title: 'Media & Tvůrci | MYCHAL SMP',
+      path: '/media',
+      desc: 'Program Media ranku pro YouTubery a streamery tvořící obsah z československého serveru MYCHAL SMP.'
+    },
+    bugs: {
+      title: 'Nahlášení chyby | MYCHAL SMP',
+      path: '/bug',
+      desc: 'Formulář pro nahlášení herních chyb s odměnou v diamantových a Netherite blocích i pro podání žádosti o unban.'
+    },
+    napady: {
+      title: 'Nápady komunity | MYCHAL SMP',
+      path: '/napady',
+      desc: 'Návrhy a nápady hráčů na vylepšení Minecraft Java SMP serveru MYCHAL SMP.'
+    },
+    privacy: {
+      title: 'Ochrana soukromí a osobních údajů | MYCHAL SMP',
+      path: '/privacy',
+      desc: 'Zásady zpracování osobních údajů, zabezpečení účtů a ochrany dat v síti MYCHAL SMP.'
+    },
+    terms: {
+      title: 'Podmínky služby a herní řád | MYCHAL SMP',
+      path: '/terms',
+      desc: 'Podmínky užívání herní sítě MYCHAL SMP, pravidla moderace a reklamační řád.'
+    },
+    modtest: {
+      title: 'Nábor moderátorů | MYCHAL SMP',
+      path: '/modtest',
+      desc: 'Zkouška a přihláška do moderátorského týmu serveru MYCHAL SMP.'
+    }
   };
   const seoInfo = routeSeo[name] || routeSeo.home;
   document.title = seoInfo.title;
   const canonicalEl = document.getElementById('canonical-link');
   if (canonicalEl) {
     canonicalEl.setAttribute('href', 'https://join.mychalsmp.xyz' + seoInfo.path);
+  }
+  const metaDescEl = document.querySelector('meta[name="description"]');
+  if (metaDescEl && seoInfo.desc) {
+    metaDescEl.setAttribute('content', seoInfo.desc);
   }
 
   // Trigger scroll calculations (like timeline progress) after tab transition
@@ -5049,14 +5103,14 @@ const RULES_QUIZ_SCENARIOS = [
   {
     id: 'minimap-ban',
     tag: 'Klient & Minimapy',
-    question: 'Můžeš na serveru používat Xaero\'s Minimap nebo JourneyMap, pokud si v nastavení modu vypneš radar na jeskyně, rudy a ostatní hráče?',
+    question: 'Můžeš na serveru používat minimapu, pokud si v nastavení vypneš radar na jeskyně, rudy a ostatní hráče?',
     options: [
       {
-        text: 'Ano, pokud v konfiguračním souboru deaktivuješ zobrazení entit a jeskynního systému, čistá povrchová mapa je plně povolená.',
+        text: 'Ano, pokud deaktivuješ zobrazení entit a jeskynního systému, čistá povrchová mapa je plně povolená.',
         isCorrect: false
       },
       {
-        text: 'Ne, veškeré minimapy i vestavěné waypoint mody jsou na MYCHAL SMP přísně zakázány bez výjimky. Hráči se orientují dle F3 souřadnic.',
+        text: 'Ne, veškeré minimapy i mody s waypointy jsou na MYCHAL SMP zakázány bez výjimky. Hráči se orientují dle F3 souřadnic.',
         isCorrect: true
       },
       {
@@ -5064,8 +5118,50 @@ const RULES_QUIZ_SCENARIOS = [
         isCorrect: false
       }
     ],
-    explanation: 'Přesně tak. Pravidlo 1 serveru v /rules výslovně zakazuje veškeré minimapy a waypoint mody bez výjimky.',
-    wrongFeedback: 'Pravidlo 1 v /rules výslovně zakazuje všechny minimapy i waypointy bez ohledu na jejich nastavení v klientovi.'
+    explanation: 'Přesně tak. Pravidla serveru výslovně zakazují veškeré minimapy i waypointy bez výjimky.',
+    wrongFeedback: 'Pravidla serveru výslovně zakazují všechny minimapy i waypointy bez ohledu na jejich nastavení v klientovi.'
+  },
+  {
+    id: 'ban-evasion',
+    tag: 'Fair-Play & Obcházení trestu',
+    question: 'Dostal jsi ban na svůj hlavní účet. Můžeš se připojit přes druhý účet (alt) nebo přes VPN, dokud si trest nevyřešíš?',
+    options: [
+      {
+        text: 'Ano, trest je vázaný jen na přezdívku původního účtu, takže na jiném jméně či s novou IP adresou mohu hrát dál.',
+        isCorrect: false
+      },
+      {
+        text: 'Ne, jde o obcházení banu (Ban Evasion), které je stejně jako používání VPN přísně zakázáno. Vede k banu všech souvisejících účtů.',
+        isCorrect: true
+      },
+      {
+        text: 'Přes druhý účet se smíš připojit pouze v případě, že nechceš hrát SMP a jdeš jen napsat moderátorovi do herního chatu.',
+        isCorrect: false
+      }
+    ],
+    explanation: 'Správně. Obcházení banu přes alt účty nebo VPN vede k zablokování všech účtů. Odvolání patří výhradně do Discord ticketu nebo formuláře na webu.',
+    wrongFeedback: 'Obcházení trestu přes alternativní účty nebo VPN je zakázáno. Proti banu se odvolávej výhradně přes Discord ticket nebo webový formulář.'
+  },
+  {
+    id: 'combat-log',
+    tag: 'SMP Svět & Combat Log',
+    question: 'Na hlavním SMP světě tě přepadl nepřátelský hráč a ubírá ti srdíčka. Pokud v průběhu souboje rychle vypneš hru (Alt+F4), zachráníš si věci v inventáři?',
+    options: [
+      {
+        text: 'Ano, postava hned zmizí ze světa a po opětovném přihlášení zůstaneš s věcmi v bezpečí.',
+        isCorrect: false
+      },
+      {
+        text: 'Ne, server odpojení v boji (Combat Log) trestá okamžitou smrtí postavy a ztrátou celého inventáře — ani totem tě nezachrání.',
+        isCorrect: true
+      },
+      {
+        text: 'Věci si zachráníš jen tehdy, když máš v druhé ruce Totem of Undying.',
+        isCorrect: false
+      }
+    ],
+    explanation: 'Správně. Odpojení během boje znamená okamžitou smrt a pád výbavy na zem. Pro souboje bez rizika ztráty věcí slouží příkaz /duel.',
+    wrongFeedback: 'Combat Log během probíhajícího boje vede k okamžité smrti postavy a ztrátě inventáře včetně aktivního totemu.'
   }
 ];
 

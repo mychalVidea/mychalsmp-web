@@ -18772,6 +18772,309 @@ body {
   }
 }
 
+/* =============================================
+   RULES REDESIGN: HAIRLINE APPLE/LINEAR ARCHITECTURE
+   ============================================= */
+
+.rules-page-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.rules-page-head-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rules-page-title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.rules-page-sub {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 62ch;
+  line-height: 1.5;
+}
+
+.rules-spec-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.rules-spec-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #cbd5e1;
+}
+
+.rules-spec-item .ui-icon-svg,
+.rules-matrix-col-head .rules-banner-banned-btn .ui-icon-svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.rules-spec-item code {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: #ffffff;
+}
+
+.rules-spec-sep {
+  width: 1px;
+  height: 13px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Hairline Comparison Matrix (POVOLENO vs ZAKÁZÁNO) */
+.rules-matrix-shell {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 36px;
+}
+
+.rules-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+}
+
+.rules-matrix-col {
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.rules-matrix-col-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 24px 16px 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rules-matrix-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.rules-matrix-kicker--allowed {
+  color: #21DE00;
+}
+
+.rules-matrix-kicker--forbidden {
+  color: #f51515;
+}
+
+.rules-matrix-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.rules-matrix-col-head .rules-banner-banned-btn {
+  margin-top: 0;
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--surface2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+
+.rules-matrix-col-head .rules-banner-banned-btn:hover {
+  background: #202026;
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  transform: none;
+}
+
+.rules-matrix-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rules-matrix-row {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  align-items: start;
+  gap: 12px;
+  padding: 13px 24px;
+  border-top: 1px solid var(--border-subtle);
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rules-matrix-row:first-child {
+  border-top: none;
+}
+
+.rules-matrix-row:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.rules-matrix-icon {
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+}
+
+.rules-matrix-icon--allowed {
+  color: #21DE00;
+}
+
+.rules-matrix-icon--forbidden {
+  color: #f51515;
+}
+
+.rules-matrix-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rules-matrix-text strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f8fafc;
+  line-height: 1.35;
+}
+
+.rules-matrix-text span {
+  font-size: 0.8125rem;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+.rules-matrix-text code {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: #e2e8f0;
+}
+
+/* Filter bar refinement */
+#tab-rules .rules-filter-bar {
+  margin: 0 auto 24px auto;
+}
+
+/* Hairline Detailed Rules Grid (replaces bulky shadowed cards) */
+#rules-card-grid.rules-grid--hairline {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 48px;
+}
+
+#rules-card-grid.rules-grid--hairline .rule-card {
+  background: var(--surface);
+  border: none;
+  border-radius: 0;
+  padding: 22px 24px;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#rules-card-grid.rules-grid--hairline .rule-card:hover {
+  background: var(--surface2);
+  border: none;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+#rules-card-grid.rules-grid--hairline .rule-card-header {
+  margin-bottom: 10px;
+}
+
+#rules-card-grid.rules-grid--hairline .rule-category-chip {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: #94a3b8;
+  letter-spacing: 0.07em;
+}
+
+#rules-card-grid.rules-grid--hairline .rule-penalty-badge {
+  font-size: 11px;
+  letter-spacing: 0.07em;
+}
+
+#rules-card-grid.rules-grid--hairline .rule-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 6px;
+}
+
+#rules-card-grid.rules-grid--hairline .rule-summary {
+  font-size: 0.865rem;
+  color: #94a3b8;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 62ch;
+}
+
+#rules-card-grid.rules-grid--hairline .rule-summary code {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: #e2e8f0;
+}
+
+@media (max-width: 860px) {
+  .rules-matrix-grid,
+  #rules-card-grid.rules-grid--hairline {
+    grid-template-columns: 1fr;
+  }
+
+  .rules-matrix-col-head,
+  .rules-matrix-row,
+  #rules-card-grid.rules-grid--hairline .rule-card {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .rules-spec-sep {
+    display: none;
+  }
+}
+
 /* Bod 104: Respektování prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
 

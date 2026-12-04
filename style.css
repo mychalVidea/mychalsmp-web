@@ -18691,6 +18691,87 @@ body {
   }
 }
 
+/* =============================================
+   HOME FAQ & TECH OVERVIEW (Hairline Spec Table)
+   ============================================= */
+
+.home-faq-block {
+  margin-top: 48px;
+}
+
+.home-faq-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.home-faq-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.home-faq-shell {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.home-faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+}
+
+.home-faq-row {
+  padding: 18px 20px;
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.home-faq-q {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.home-faq-a {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  max-width: 72ch;
+}
+
+.home-faq-a strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.home-faq-a code {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .home-faq-block {
+    margin-top: 32px;
+  }
+
+  .home-faq-row {
+    padding: 16px;
+  }
+}
+
 /* Bod 104: Respektování prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
 

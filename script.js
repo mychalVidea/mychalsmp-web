@@ -369,6 +369,26 @@ function executeTabSwitch(name, updateUrl = true) {
     }
   }
 
+  // Dynamické SEO titulky a canonical URL pro jednotlivé SPA pohledy
+  const routeSeo = {
+    home: { title: 'MYCHAL SMP — Český a slovenský Minecraft SMP server (mychalsmp.xyz)', path: '/' },
+    join: { title: 'Jak se připojit na MYCHAL SMP | mychalsmp.xyz', path: '/howto' },
+    launcher: { title: 'SMPClient Launcher — Stažení pro Windows & Linux | MYCHAL SMP', path: '/launcher' },
+    rules: { title: 'Pravidla serveru | MYCHAL SMP', path: '/rules' },
+    stats: { title: 'Živé statistiky serveru | MYCHAL SMP', path: '/statistiky' },
+    'smp-plus': { title: 'Výhody SMP+ | MYCHAL SMP', path: '/smpplus' },
+    media: { title: 'Media & Tvůrci | MYCHAL SMP', path: '/media' },
+    bugs: { title: 'Nahlášení chyby | MYCHAL SMP', path: '/bug' },
+    napady: { title: 'Nápady komunity | MYCHAL SMP', path: '/napady' },
+    modtest: { title: 'Nábor moderátorů | MYCHAL SMP', path: '/modtest' }
+  };
+  const seoInfo = routeSeo[name] || routeSeo.home;
+  document.title = seoInfo.title;
+  const canonicalEl = document.getElementById('canonical-link');
+  if (canonicalEl) {
+    canonicalEl.setAttribute('href', 'https://join.mychalsmp.xyz' + seoInfo.path);
+  }
+
   // Trigger scroll calculations (like timeline progress) after tab transition
   setTimeout(() => {
     window.dispatchEvent(new Event('scroll'));
@@ -986,7 +1006,7 @@ function formatMonthPeriodLabel(monthKey) {
     month = parseInt(monthKey.slice(5, 7), 10);
   }
   const monthName = monthsCz[Math.max(0, Math.min(11, month - 1))] || '';
-  return `${monthName} ${year} · od 1. ${month}.`;
+  return `${monthName} ${year}`;
 }
 
 function renderMonthlyVoters(voters, monthKey) {

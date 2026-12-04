@@ -1,0 +1,30 @@
+# MYCHAL SMP
+
+> Český a slovenský (CZ/SK) komunitní Minecraft Java Edition SMP server na adrese `mychalsmp.xyz`, provozovaný autorem `mychal` (`mychalVidea`).
+
+## Základní údaje
+- **Název:** MYCHAL SMP
+- **Oficiální herní IP:** `mychalsmp.xyz`
+- **Oficiální web:** https://join.mychalsmp.xyz/
+- **Doporučená verze hry:** Minecraft Java Edition `26.3` (plná multi-version podpora `26.1`–`26.3`)
+- **Jazyk a komunita:** Česko-slovenská komunita (CZ/SK), provoz zahájen 3. 6. 2026, hlavní svět SMP běží od 23. 7. 2026
+- **Discord server:** https://discord.gg/HwZUGWGVD9
+
+## Herní režimy a systémy
+- **SMP (Hlavní svět):** Survival bez claimů s trvalým PvP, hráčskou ekonomikou (`/shop`, `/ah`, `/orders`), systémem týmů a odměn (`/bounty`).
+- **Permafrost (`/permafrost`):** Zimní hardcore režim v arktické tundře s mechanikou tělesné teploty, táborákem základny a nočními bestiemi.
+- **SMPClient (Launcher):** Vlastní multiplatformní launcher pro Windows i Linux s automatickou správou Javy, RAM, modů a integrovanou hlasovou komunikací.
+
+## Hlasování a serverlisty
+Hráči mohou podporovat server každé 2 hodiny přes oficiální CZ/SK portály:
+- Minecraft-List.cz: https://www.minecraft-list.cz/server/mychal-smp/vote
+- Craftlist.cz: https://craftlist.cz/mychalsmp
+- MinecraftServery.eu: https://minecraftservery.eu/server/mychal-smp/vote
+- Czech-Craft.eu: https://czech-craft.eu/server/mychal-smp/vote
+
+## Důležité stránky
+- Domovská stránka a živý žebříček voterů: https://join.mychalsmp.xyz/
+- Návod k připojení: https://join.mychalsmp.xyz/howto
+- Stažení SMPClient launcheru: https://join.mychalsmp.xyz/launcher
+- Živé statistiky serveru: https://join.mychalsmp.xyz/statistiky
+- Pravidla serveru: https://join.mychalsmp.xyz/rules

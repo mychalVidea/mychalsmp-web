@@ -18238,8 +18238,12 @@ body {
    VOTE PORTALS STRIP (Anti-AI Slop Hairline UI)
    ============================================= */
 
+.vote-section {
+  padding: 16px 0 32px;
+}
+
 .vote-portals-block {
-  margin-top: 48px;
+  margin-top: 0;
 }
 
 .vote-portals-header {
@@ -18486,6 +18490,204 @@ body {
 
   .vote-spec-sep {
     display: none;
+  }
+
+  .vote-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vote-top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+/* =============================================
+   TOP 5 MONTHLY VOTERS (Anti-AI Slop Hairline UI)
+   ============================================= */
+
+.vote-top-shell {
+  margin-top: 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.vote-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.vote-top-bar-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+.vote-top-icon {
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.vote-top-heading {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.vote-top-period {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vote-top-tag {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vote-top-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+}
+
+.vote-top-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 68px;
+  padding: 12px 14px;
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  transition: background-color 180ms var(--ease-spring),
+    box-shadow 180ms var(--ease-spring);
+}
+
+.vote-top-item:hover {
+  background: var(--surface2);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+.vote-top-rank {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  min-width: 20px;
+  flex-shrink: 0;
+}
+
+.vote-top-item--first .vote-top-rank {
+  color: var(--blue);
+}
+
+.vote-top-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg2);
+  object-fit: cover;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+  display: block;
+}
+
+.vote-top-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.vote-top-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.vote-top-votes {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.vote-top-item--first .vote-top-votes {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.vote-top-item--empty-slot {
+  opacity: 0.45;
+}
+
+.vote-top-empty-row {
+  grid-column: 1 / -1;
+  padding: 20px 16px;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.vote-top-avatar-skeleton {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.vote-top-skel-line {
+  display: block;
+  width: 72%;
+  height: 11px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.vote-top-skel-sub {
+  display: block;
+  width: 44%;
+  height: 9px;
+  margin-top: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+@media (max-width: 1024px) {
+  .vote-top-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

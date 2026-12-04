@@ -957,10 +957,91 @@ async function loadStats() {
       if (data.total_money !== undefined) {
         updateStat('stat-money', data.total_money);
       }
+      renderMonthlyVoters(data.top_monthly_voters, data.voters_month_key);
+    } else {
+      renderMonthlyVoters([], null);
     }
   } catch (err) {
     console.warn('Failed to load dynamic stats:', err);
+    renderMonthlyVoters([], null);
   }
+}
+
+function formatVotesWord(count) {
+  const n = Math.max(0, Math.round(Number(count) || 0));
+  if (n === 1) return `${n} hlas`;
+  if (n >= 2 && n <= 4) return `${n} hlasy`;
+  return `${n} hlasů`;
+}
+
+function formatMonthPeriodLabel(monthKey) {
+  const monthsCz = [
+    'Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen',
+    'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'
+  ];
+  let year = new Date().getFullYear();
+  let month = new Date().getMonth() + 1;
+  if (typeof monthKey === 'string' && /^\d{4}-\d{2}$/.test(monthKey)) {
+    year = parseInt(monthKey.slice(0, 4), 10);
+    month = parseInt(monthKey.slice(5, 7), 10);
+  }
+  const monthName = monthsCz[Math.max(0, Math.min(11, month - 1))] || '';
+  return `${monthName} ${year} · od 1. ${month}.`;
+}
+
+function renderMonthlyVoters(voters, monthKey) {
+  const periodEl = document.getElementById('vote-top-month-label');
+  if (periodEl) {
+    periodEl.textContent = formatMonthPeriodLabel(monthKey);
+  }
+
+  const listEl = document.getElementById('vote-top-list');
+  if (!listEl) return;
+
+  const clean = Array.isArray(voters)
+    ? voters
+        .filter((v) => v && typeof v.name === 'string' && v.name.trim() && Number(v.votes) > 0)
+        .slice(0, 5)
+    : [];
+
+  if (clean.length === 0) {
+    listEl.innerHTML =
+      '<div class="vote-top-empty-row">V tomto měsíci zatím nikdo nehlasoval — buď první přes jeden z portálů výše.</div>';
+    return;
+  }
+
+  const slots = [];
+  for (let i = 0; i < 5; i++) {
+    const rank = i + 1;
+    const row = clean[i];
+    if (row) {
+      const safeName = escapeHtml(row.name.trim());
+      const encodedName = encodeURIComponent(row.name.trim());
+      const votesCount = Math.max(0, Math.round(Number(row.votes) || 0));
+      const firstClass = rank === 1 ? ' vote-top-item--first' : '';
+      slots.push(
+        `<div class="vote-top-item${firstClass}">` +
+          `<span class="vote-top-rank">#${rank}</span>` +
+          `<img src="https://mc-heads.net/avatar/${encodedName}/28" alt="${safeName}" class="vote-top-avatar" width="28" height="28" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://mc-heads.net/avatar/MHF_Steve/28'" />` +
+          `<span class="vote-top-info">` +
+            `<span class="vote-top-name" title="${safeName}">${safeName}</span>` +
+            `<span class="vote-top-votes">${formatVotesWord(votesCount)}</span>` +
+          `</span>` +
+        `</div>`
+      );
+    } else {
+      slots.push(
+        `<div class="vote-top-item vote-top-item--empty-slot">` +
+          `<span class="vote-top-rank">#${rank}</span>` +
+          `<span class="vote-top-info">` +
+            `<span class="vote-top-name">—</span>` +
+            `<span class="vote-top-votes">Volné místo</span>` +
+          `</span>` +
+        `</div>`
+      );
+    }
+  }
+  listEl.innerHTML = slots.join('');
 }
 
 // Global flag to track if stats scroll animation occurred

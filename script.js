@@ -695,7 +695,13 @@ async function resolveLatestLauncherDownloads() {
 if (typeof window !== 'undefined') {
   window.addEventListener('DOMContentLoaded', () => {
     switchLauncherOS(detectUserOS());
-    resolveLatestLauncherDownloads();
+  });
+  window.addEventListener('load', () => {
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(() => resolveLatestLauncherDownloads(), { timeout: 1500 });
+    } else {
+      setTimeout(resolveLatestLauncherDownloads, 150);
+    }
   });
 }
 
@@ -5887,10 +5893,14 @@ function updateAllSegmentedPills() {
 window.addEventListener('resize', updateAllSegmentedPills, { passive: true });
 window.addEventListener('load', () => {
   setTimeout(updateAllSegmentedPills, 60);
+  if (typeof requestIdleCallback === 'function') {
+    requestIdleCallback(() => initTombstoneCandle(), { timeout: 1500 });
+  } else {
+    setTimeout(initTombstoneCandle, 200);
+  }
 });
 document.addEventListener('DOMContentLoaded', () => {
   setTimeout(updateAllSegmentedPills, 20);
-  initTombstoneCandle();
 });
 
 // ─── TOMBSTONE MEMORIAL CANDLE TRIBUTE (Live API Tracked) ─────────────────

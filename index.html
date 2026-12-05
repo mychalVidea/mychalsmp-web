@@ -30,12 +30,22 @@
   <meta name="twitter:description"
     content="Připoj se na český a slovenský SMP server mychalsmp.xyz (Java 26.3). Survival bez claimů, aukce, Permafrost a SMPClient." />
   <meta name="twitter:image" content="https://join.mychalsmp.xyz/imgs/smp-card.jpg" />
-  <link rel="icon" type="image/webp" href="imgs/logo.webp?v=20261119" />
+  <link rel="icon" type="image/webp" href="imgs/logo.webp?v=20261205_perf" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" />
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap"
-    rel="stylesheet" />
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap"
+      rel="stylesheet" />
+  </noscript>
+  <link rel="preload" as="image" href="imgs/hero-bg-1440.webp"
+    imagesrcset="imgs/hero-bg-960.webp 960w, imgs/hero-bg-1440.webp 1440w, imgs/2026-07-03_00.51.06.webp 1920w"
+    imagesizes="100vw" fetchpriority="high" />
   <link rel="stylesheet" href="style.css?v=20261205_privacy_v1" />
   <script type="application/ld+json">
   {
@@ -109,7 +119,7 @@
   <nav class="navbar" id="navbar">
     <div class="nav-inner">
       <a href="#" class="nav-logo" onclick="showTab('home'); return false;">
-        <img src="imgs/logo.webp?v=20261119" alt="MYCHAL SMP Logo" class="nav-logo-img" width="36" height="36" />
+        <img src="imgs/logo-80.webp?v=20261205_perf" alt="MYCHAL SMP Logo" class="nav-logo-img" width="36" height="36" decoding="async" />
         <span class="nav-logo-text">MYCHAL <span class="nav-logo-accent">SMP</span></span>
       </a>
       <div class="nav-links">
@@ -295,13 +305,18 @@
   <section id="tab-home" class="tab-section active">
     <div class="hero">
       <div class="hero-bg">
-        <img src="imgs/2026-07-03_00.51.06.webp" alt="MYCHAL SMP server" class="hero-bg-img" width="1920"
-          height="1080" />
+        <img src="imgs/hero-bg-1440.webp"
+          srcset="imgs/hero-bg-960.webp 960w, imgs/hero-bg-1440.webp 1440w, imgs/2026-07-03_00.51.06.webp 1920w"
+          sizes="100vw" alt="MYCHAL SMP server" class="hero-bg-img" width="1440" height="810"
+          fetchpriority="high" decoding="sync" />
         <div class="hero-overlay"></div>
       </div>
       <div class="hero-content">
         <h1 class="sr-only">MYCHAL SMP — Český a slovenský Minecraft Java Edition SMP server (IP: mychalsmp.xyz)</h1>
-        <img src="imgs/logo-hero.webp?v=20261119" alt="MYCHAL SMP Logo" class="hero-logo" width="420" height="140" />
+        <img src="imgs/logo-hero.webp?v=20261205_perf"
+          srcset="imgs/logo-hero-280.webp 280w, imgs/logo-hero.webp 560w"
+          sizes="(max-width: 480px) 100px, (max-width: 768px) 120px, 280px"
+          alt="MYCHAL SMP Logo" class="hero-logo" width="280" height="280" fetchpriority="high" decoding="async" />
 
         <!-- Redesigned High-Visibility Interactive IP Bar -->
         <div class="hero-ip-bar" onclick="copyIP(event)" title="Zkopírovat IP adresu">
@@ -370,27 +385,27 @@
       <div class="container">
         <div class="stats-row">
           <div class="stat-card">
-            <img src="imgs/icons/minecraft-world-icon-14.webp" alt="World" class="stat-card-icon" width="32"
-              height="32">
+            <img src="imgs/icons/minecraft-world-icon-14.webp?v=20261205_perf" alt="World" class="stat-card-icon" width="32"
+              height="32" decoding="async">
             <span class="stat-num" id="stat-whitelist" data-target="80">0</span>
             <span class="stat-label">Návštěvníků</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-card">
-            <img src="imgs/icons/Discord2.webp" alt="Discord" class="stat-card-icon stat-card-icon--discord" width="32"
-              height="32">
+            <img src="imgs/icons/Discord2.webp?v=20261205_perf" alt="Discord" class="stat-card-icon stat-card-icon--discord" width="32"
+              height="32" decoding="async">
             <span class="stat-num" id="stat-discord" data-target="300">0</span>
             <span class="stat-label">Discord členů</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-card">
-            <img src="imgs/icons/trophy.webp" alt="Trophy" class="stat-card-icon" width="32" height="32">
+            <img src="imgs/icons/trophy.webp?v=20261205_perf" alt="Trophy" class="stat-card-icon" width="32" height="32" decoding="async">
             <span class="stat-num" id="stat-playtime" data-target="1500">0</span>
             <span class="stat-label">Odehraných hodin</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-card">
-            <img src="imgs/icons/Heart.webp" alt="Heart" class="stat-card-icon" width="32" height="32">
+            <img src="imgs/icons/Heart.webp?v=20261205_perf" alt="Heart" class="stat-card-icon" width="32" height="32" decoding="async">
             <span class="stat-num" id="stat-deaths" data-target="100">0</span>
             <span class="stat-label">Úmrtí</span>
           </div>
@@ -612,8 +627,10 @@
               </div>
             </div>
 
-            <div class="gm-arch-viewport" onclick="openLightbox('imgs/smp-card.jpg')" title="Zvětšit náhled">
-              <img src="imgs/smp-card.jpg" alt="SMP – Hlavní herní svět" class="gm-arch-img" width="640" height="360" />
+            <div class="gm-arch-viewport" onclick="openLightbox('imgs/smp-card.webp')" title="Zvětšit náhled">
+              <img src="imgs/smp-card-720.webp" srcset="imgs/smp-card-720.webp 720w, imgs/smp-card.webp 1376w"
+                sizes="(max-width: 768px) 92vw, 360px" alt="SMP – Hlavní herní svět" class="gm-arch-img"
+                width="640" height="360" loading="lazy" decoding="async" />
               <div class="gm-arch-overlay gm-arch-overlay--smp"></div>
               <div class="gm-arch-status-badge">
                 <span class="badge-live-pulse-blue"></span> Java 26.3 · Od 23. 7. 2026 (<span
@@ -696,9 +713,10 @@
               </div>
             </div>
 
-            <div class="gm-arch-viewport" onclick="openLightbox('imgs/permafrost-card.jpg')" title="Zvětšit náhled">
-              <img src="imgs/permafrost-card.jpg" alt="Permafrost – Arktický survival svět" class="gm-arch-img"
-                width="640" height="360" />
+            <div class="gm-arch-viewport" onclick="openLightbox('imgs/permafrost-card.webp')" title="Zvětšit náhled">
+              <img src="imgs/permafrost-card-720.webp" srcset="imgs/permafrost-card-720.webp 720w, imgs/permafrost-card.webp 1376w"
+                sizes="(max-width: 768px) 92vw, 360px" alt="Permafrost – Arktický survival svět" class="gm-arch-img"
+                width="640" height="360" loading="lazy" decoding="async" />
               <div class="gm-arch-overlay gm-arch-overlay--stray"></div>
               <div class="gm-arch-status-badge">
                 <span class="badge-live-pulse-cyan"></span> Arktická tundra · Noční bestie
@@ -776,9 +794,10 @@
             </div>
 
             <!-- Carved Relic Photo in Stone Frame -->
-            <div class="tombstone-relic-frame" onclick="openLightbox('imgs/survival-card.jpg')" title="Zvětšit náhled">
-              <img src="imgs/survival-card.jpg" alt="Původní Survival – 1. generace" class="tombstone-relic-img"
-                width="640" height="360" />
+            <div class="tombstone-relic-frame" onclick="openLightbox('imgs/survival-card.webp')" title="Zvětšit náhled">
+              <img src="imgs/survival-card-720.webp" srcset="imgs/survival-card-720.webp 720w, imgs/survival-card.webp 1376w"
+                sizes="(max-width: 768px) 92vw, 360px" alt="Původní Survival – 1. generace" class="tombstone-relic-img"
+                width="640" height="360" loading="lazy" decoding="async" />
               <div class="tombstone-relic-overlay"></div>
               <div class="tombstone-dates-badge">
                 <span>3. 6. 2026 — 28. 9. 2026</span>
@@ -1799,8 +1818,8 @@
       <div class="rules-footer-box">
         <div class="rules-footer-left">
           <div class="rules-footer-badge">
-            <img src="imgs/icons/Heart.webp" alt="Minecraft Heart" class="inline-game-icon animate-pulse" width="20"
-              height="20" />
+            <img src="imgs/icons/Heart.webp?v=20261205_perf" alt="Minecraft Heart" class="inline-game-icon animate-pulse" width="20"
+              height="20" loading="lazy" decoding="async" />
             <span>ZLATÉ PRAVIDLO SERVERU</span>
           </div>
           <h3>Chovej se k ostatním tak, jak chceš, aby se oni chovali k tobě</h3>
@@ -6000,7 +6019,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <img src="imgs/logo.webp?v=20261119" alt="Logo" class="footer-logo" width="40" height="40" />
+        <img src="imgs/logo-80.webp?v=20261205_perf" alt="Logo" class="footer-logo" width="40" height="40" loading="lazy" decoding="async" />
         <div>
           <p class="footer-title">MYCHAL SMP</p>
           <p class="footer-ip">mychalsmp.xyz</p>
@@ -6269,9 +6288,9 @@
     </div>
   </div>
 
-  <script src="nav-liquid-glass.js?v=20261126_switcher_glass_v1"></script>
-  <script src="switcher-liquid-glass.js?v=20261126_switcher_glass_v14"></script>
-  <script src="script.js?v=20261205_edge_seo_v1"></script>
+  <script src="nav-liquid-glass.js?v=20261126_switcher_glass_v1" defer></script>
+  <script src="switcher-liquid-glass.js?v=20261126_switcher_glass_v14" defer></script>
+  <script src="script.js?v=20261205_perf_v1" defer></script>
 </body>
 
 </html>

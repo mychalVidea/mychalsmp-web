@@ -2,32 +2,30 @@
 
 > Český a slovenský (CZ/SK) Minecraft Java Edition SMP server (`mychalsmp.xyz`) provozovaný autorem `mychal` (`mychalVidea`). Postavený na čistém Vanilla survivalu bez povinných módů, bez claimů a bez pay-to-win výhod — serverové systémy slouží jen jako praktické ulehčení hry.
 
-## Základní údaje
-- **Název:** MYCHAL SMP
 - **Oficiální herní IP:** `mychalsmp.xyz`
-- **Oficiální web:** https://join.mychalsmp.xyz/
 - **Doporučená verze hry:** Minecraft Java Edition `26.3` (plná multi-version podpora `26.1`–`26.3`)
 - **Přístup:** Originální účty (automatické přihlášení bez hesla) i Warez, zcela bez whitelistu
 - **Požadované módy:** Žádné — připojíš se na čisté Vanille
 - **Jazyk a komunita:** Česko-slovenská komunita (CZ/SK), provoz zahájen 3. 6. 2026, hlavní svět SMP běží od 23. 7. 2026
-- **Discord server:** https://discord.gg/HwZUGWGVD9
-
-## Herní režimy a systémy
-- **SMP (Hlavní svět):** Klasický Vanilla survival bez claimů a residencí, s trvalým PvP a bez pay-to-win prvků. Serverové příkazy hru jen zpříjemňují: rychlý start do divočiny (`/rtp`), obchodování mezi hráči (`/shop`, `/ah`, `/orders`), týmy a `/bounty` nebo duely (`/duel`).
+- **SMP (Hlavní svět):** Klasický Vanilla survival bez claimů a residencí, s trvalým PvP a bez pay-to-win prvků (`/rtp`, `/shop`, `/ah`, `/orders`, `/bounty`, `/duel`).
 - **Permafrost (`/permafrost`):** Oddělený zimní survival režim v arktické tundře s mechanikou tělesné teploty, táborákem základny a nočními bestiemi.
-- **SMPClient (Volitelný launcher):** Multiplatformní launcher pro Windows i Linux s automatickou správou Javy, optimalizačními mody a integrovanou hlasovou komunikací.
-
-## Hlasování a serverlisty
-Hráči mohou podporovat server každé 2 hodiny přes oficiální CZ/SK portály:
-- Minecraft-List.cz: https://www.minecraft-list.cz/server/mychalsmp/vote
-- Craftlist.cz: https://craftlist.cz/mychalsmp
-- MinecraftServery.eu: https://minecraftservery.eu/server/mychal-smp/vote
-- Czech-Craft.eu: https://czech-craft.eu/server/mychal-smp/vote
 
 ## Důležité stránky
-- Domovská stránka a živý žebříček voterů: https://join.mychalsmp.xyz/
-- Návod k připojení: https://join.mychalsmp.xyz/howto
-- Stažení SMPClient launcheru: https://join.mychalsmp.xyz/launcher
-- Živé statistiky serveru: https://join.mychalsmp.xyz/statistiky
-- Pravidla serveru: https://join.mychalsmp.xyz/rules
-- VIP (SMP+): https://join.mychalsmp.xyz/smpplus
+
+- [Domovská stránka MYCHAL SMP](https://join.mychalsmp.xyz/): Přehled serveru, připojovací údaje, herní světy a živý žebříček voterů
+- [Návod k připojení](https://join.mychalsmp.xyz/howto): Jak se připojit do hry na IP `mychalsmp.xyz` (Java 26.3, originální účty i Warez)
+- [SMPClient launcher](https://join.mychalsmp.xyz/launcher): Volitelný multiplatformní launcher pro Windows i Linux s optimalizačními mody a voice chatem
+- [Živé statistiky serveru](https://join.mychalsmp.xyz/statistiky): Online přehled hráčů, odehraných hodin a ekonomiky
+- [Pravidla serveru](https://join.mychalsmp.xyz/rules): Úplná pravidla hry, povolené a zakázané modifikace a zásady ochrany soukromí
+- [Výhody SMP+](https://join.mychalsmp.xyz/smpplus): Kosmetické a QoL výhody podporovatelů bez pay-to-win prvků
+- [Galerie a média](https://join.mychalsmp.xyz/media): Fotky ze světa a komunitní média
+- [Nápady a návrhy](https://join.mychalsmp.xyz/napady): Komunitní návrhy a hlasování o novinkách
+
+## Hlasování a komunita
+
+- [Discord MYCHAL SMP](https://discord.gg/HwZUGWGVD9): Oficiální komunitní Discord server a podpora hráčů
+- [Minecraft-List.cz](https://www.minecraft-list.cz/server/mychalsmp/vote): Hlasování pro MYCHAL SMP každé 2 hodiny
+- [Craftlist.cz](https://craftlist.cz/mychalsmp): Profil a hlasování na portálu Craftlist.cz
+- [MinecraftServery.eu](https://minecraftservery.eu/server/mychal-smp/vote): Profil a hlasování na portálu MinecraftServery.eu
+- [Czech-Craft.eu](https://czech-craft.eu/server/mychal-smp/vote): Profil a hlasování na portálu Czech-Craft.eu
+- [Stav serverů a služeb](https://status.mychalsmp.xyz/): Živá dostupnost SMP, PvP, Voice Chatu a přihlašování

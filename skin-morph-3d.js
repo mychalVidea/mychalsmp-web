@@ -1,18 +1,21 @@
 /* ==========================================================================
-   MYCHAL SMP — 3D Skin Morph, Netherite Sword & Minecraft Fireworks Engine
-   Zero-dependency, 60fps HiDPI 3D voxel renderer triggered after 3s hover
-   on any player head (mc-heads.net/avatar/*).
+   MYCHAL SMP — Native WebGL 3D Minecraft Skin Morph, 3D Vanilla Netherite Sword
+   & Minecraft Fireworks Engine
+   - Real hardware WebGL Z-buffer (zero seams, pixel-perfect NEAREST textures)
+   - Full 64x64 skin + outer layers (Hat, Jacket, Sleeves, Pants) via minotar.net
+   - Real vanilla imgs/netherite_sword.png extruded into a 3D Minecraft item
+   - Network Curve cubic-bezier(.05, 1, 1, .55) 3s charge ring + card lean/hit
+   - Minecraft Firework Rockets & pixel explosions for SMP+ and higher
    ========================================================================== */
 (() => {
   'use strict';
 
   const HOVER_CHARGE_MS = 3000;
-  const MORPH_IN_MS = 650;
-  const LEAN_PHASE_MS = 1200;
+  const MORPH_IN_MS = 620;
+  const LEAN_PHASE_MS = 1150;
   const SHOWCASE_MS = 4500;
-  const MORPH_OUT_MS = 650;
+  const MORPH_OUT_MS = 620;
 
-  // Global SMP+ (and higher) nick set populated from /api/stats
   window.__mychalSmpPlusNicks = window.__mychalSmpPlusNicks || new Set(['mychalvidea']);
 
   function isSmpPlusOrHigher(nick) {
@@ -39,7 +42,7 @@
   }
 
   // ==========================================
-  // 1. INJECT SUBTLE CHARGE RING & IMPACT CSS
+  // 1. INJECT CSS (CHARGE RING + CARD PHYSICS)
   // ==========================================
   const styleEl = document.createElement('style');
   styleEl.textContent = `
@@ -58,7 +61,7 @@
     .mc-morph-ring-track {
       fill: none;
       stroke: rgba(255, 255, 255, 0.14);
-      stroke-width: 2.5;
+      stroke-width: 2.6;
     }
     .mc-morph-ring-fill {
       fill: none;
@@ -75,8 +78,8 @@
       filter: drop-shadow(0 0 6px rgba(33, 222, 0, 0.8));
     }
     .mc-morph-card-active {
-      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 260ms ease, border-color 260ms ease !important;
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), 0 0 0 1px rgba(10, 103, 229, 0.5), 0 12px 30px rgba(10, 103, 229, 0.2) !important;
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 260ms ease !important;
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2), 0 0 0 1px rgba(10, 103, 229, 0.5), 0 12px 30px rgba(10, 103, 229, 0.2) !important;
     }
     .mc-morph-card-active.is-vip {
       box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.24), 0 0 0 1px rgba(33, 222, 0, 0.5), 0 12px 32px rgba(33, 222, 0, 0.18) !important;
@@ -91,7 +94,7 @@
   document.head.appendChild(styleEl);
 
   // ==========================================
-  // 2. CRISP PROCEDURAL MINECRAFT AUDIO SFX
+  // 2. PROCEDURAL WEB AUDIO SFX
   // ==========================================
   let audioCtx = null;
   function getAudioCtx() {
@@ -110,28 +113,21 @@
     if (!ctx) return;
     try {
       const now = ctx.currentTime;
-      const bufSize = Math.floor(ctx.sampleRate * 0.14);
+      const bufSize = Math.floor(ctx.sampleRate * 0.13);
       const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
       const data = buf.getChannelData(0);
-      for (let i = 0; i < bufSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 1.6);
-      }
+      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 1.6);
       const noise = ctx.createBufferSource();
       noise.buffer = buf;
-
       const filter = ctx.createBiquadFilter();
       filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(1600, now);
-      filter.frequency.exponentialRampToValueAtTime(420, now + 0.13);
+      filter.frequency.setValueAtTime(1650, now);
+      filter.frequency.exponentialRampToValueAtTime(420, now + 0.12);
       filter.Q.value = 1.8;
-
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+      noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
       noise.start(now);
     } catch {}
   }
@@ -145,13 +141,11 @@
       const gain = ctx.createGain();
       osc.type = 'sawtooth';
       osc.frequency.setValueAtTime(280, now);
-      osc.frequency.exponentialRampToValueAtTime(920, now + 0.22);
-      gain.gain.setValueAtTime(0.025, now);
+      osc.frequency.exponentialRampToValueAtTime(940, now + 0.22);
+      gain.gain.setValueAtTime(0.024, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.24);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.24);
     } catch {}
   }
 
@@ -163,296 +157,428 @@
       const bufSize = Math.floor(ctx.sampleRate * 0.22);
       const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
       const data = buf.getChannelData(0);
-      for (let i = 0; i < bufSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 2.2);
-      }
+      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 2.2);
       const noise = ctx.createBufferSource();
       noise.buffer = buf;
-
       const filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(950, now);
+      filter.frequency.setValueAtTime(980, now);
       filter.frequency.exponentialRampToValueAtTime(140, now + 0.22);
-
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0.11, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
+      noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
       noise.start(now);
     } catch {}
   }
 
   // ==========================================
-  // 3. PIXEL-ART NETHERITE SWORD TEXTURE (16x16)
+  // 3. IMAGE LOADERS (REAL SKIN + VANILLA SWORD)
   // ==========================================
-  function createNetheriteSwordCanvas() {
-    const c = document.createElement('canvas');
-    c.width = 16;
-    c.height = 16;
-    const g = c.getContext('2d');
-    const P = (x, y, col) => { g.fillStyle = col; g.fillRect(x, y, 1, 1); };
+  const skinImgCache = new Map();
+  let swordImgPromise = null;
 
-    // Authentic high-contrast enchanted Netherite palette (readable on dark obsidian bg)
-    const edge = '#1e1924';
-    const mid = '#595062';
-    const hi = '#9588a4';
-    const glint = '#d8b4fe';
-    const guard = '#3a3142';
-    const guardHi = '#7b6c8a';
-    const wood = '#8c5a2b';
-    const woodDk = '#573619';
-
-    // Diagonal blade from (14,1) down-left to (5,10)
-    P(14, 1, '#f3e8ff'); P(13, 1, hi); P(14, 2, hi); P(12, 1, edge); P(14, 3, edge);
-    for (let i = 0; i < 8; i++) {
-      const bx = 13 - i;
-      const by = 2 + i;
-      P(bx, by, i % 2 === 0 ? glint : hi);
-      P(bx - 1, by, mid);
-      P(bx, by + 1, mid);
-      P(bx - 1, by - 1, edge);
-      P(bx + 1, by + 1, edge);
-      P(bx + 1, by - 1, hi);
-    }
-    // Crossguard
-    P(2, 8, edge); P(3, 9, guardHi); P(4, 9, guardHi); P(5, 10, guard); P(6, 11, guardHi); P(7, 12, edge);
-    P(4, 10, guard); P(5, 11, guard); P(3, 10, edge); P(5, 12, edge);
-    // Handle & pommel
-    P(3, 12, wood); P(2, 13, woodDk); P(3, 11, wood);
-    P(1, 14, guardHi); P(1, 13, edge); P(2, 14, edge); P(0, 15, edge);
-    return c;
-  }
-  const NETHERITE_SWORD_CANVAS = createNetheriteSwordCanvas();
-
-  // ==========================================
-  // 4. SKIN TEXTURE LOADER & FACE SLICER
-  // ==========================================
-  const skinCache = new Map();
-
-  function sliceFace(skinCanvas, sx, sy, sw, sh, flipX = false) {
-    const c = document.createElement('canvas');
-    c.width = sw;
-    c.height = sh;
-    const ctx = c.getContext('2d');
-    ctx.imageSmoothingEnabled = false;
-    if (flipX) {
-      ctx.translate(sw, 0);
-      ctx.scale(-1, 1);
-    }
-    ctx.drawImage(skinCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
-    return c;
-  }
-
-  function hasNonEmptyPixels(faceCanvas) {
-    try {
-      const ctx = faceCanvas.getContext('2d');
-      const d = ctx.getImageData(0, 0, faceCanvas.width, faceCanvas.height).data;
-      for (let i = 3; i < d.length; i += 4) {
-        if (d[i] > 20) return true;
-      }
-    } catch {}
-    return false;
-  }
-
-  function buildSkinAtlas(img) {
-    const c = document.createElement('canvas');
-    c.width = 64;
-    c.height = 64;
-    const ctx = c.getContext('2d');
-    ctx.imageSmoothingEnabled = false;
-    const isLegacy = img.height === 32;
-    ctx.drawImage(img, 0, 0, img.width, img.height, 0, 0, 64, isLegacy ? 32 : 64);
-
-    const makeBoxFaces = (x, y, w, h, d) => ({
-      front: sliceFace(c, x + d, y + d, w, h),
-      back: sliceFace(c, x + d + w + d, y + d, w, h),
-      top: sliceFace(c, x + d, y, w, d),
-      bottom: sliceFace(c, x + d + w, y, w, d),
-      right: sliceFace(c, x, y + d, d, h),
-      left: sliceFace(c, x + d + w, y + d, d, h)
-    });
-
-    const head = makeBoxFaces(0, 0, 8, 8, 8);
-    const hatRaw = makeBoxFaces(32, 0, 8, 8, 8);
-    const hasHat = Object.values(hatRaw).some(hasNonEmptyPixels);
-    const body = makeBoxFaces(16, 16, 8, 12, 4);
-    const rightArm = makeBoxFaces(40, 16, 4, 12, 4);
-    const leftArm = isLegacy ? rightArm : makeBoxFaces(32, 48, 4, 12, 4);
-    const rightLeg = makeBoxFaces(0, 16, 4, 12, 4);
-    const leftLeg = isLegacy ? rightLeg : makeBoxFaces(16, 48, 4, 12, 4);
-
-    return { head, hat: hasHat ? hatRaw : null, body, rightArm, leftArm, rightLeg, leftLeg };
-  }
-
-  function loadPlayerSkinAtlas(nick) {
-    const key = String(nick || 'MHF_Steve').toLowerCase();
-    if (skinCache.has(key)) return Promise.resolve(skinCache.get(key));
-
-    return new Promise((resolve) => {
+  function loadCorsImage(url) {
+    return new Promise((resolve, reject) => {
       const img = new Image();
       img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        try {
-          const atlas = buildSkinAtlas(img);
-          skinCache.set(key, atlas);
-          resolve(atlas);
-        } catch {
-          resolve(null);
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('Image load failed: ' + url));
+      img.src = url;
+    });
+  }
+
+  function loadPlayerSkinImage(nick) {
+    const key = String(nick || 'MHF_Steve').trim().toLowerCase();
+    if (skinImgCache.has(key)) return Promise.resolve(skinImgCache.get(key));
+
+    const enc = encodeURIComponent(nick || 'MHF_Steve');
+    // minotar.net vrací reálný skin hráče (s CORS *), mc-heads jako záloha
+    return loadCorsImage(`https://minotar.net/skin/${enc}`)
+      .catch(() => loadCorsImage(`https://mc-heads.net/skin/${enc}`))
+      .then((img) => {
+        // Normalizovat na 64x64 canvas (podpora i pro 64x32 legacy skiny)
+        const c = document.createElement('canvas');
+        c.width = 64;
+        c.height = 64;
+        const g = c.getContext('2d');
+        g.imageSmoothingEnabled = false;
+        const isLegacy = img.height === 32;
+        g.drawImage(img, 0, 0, img.width, img.height, 0, 0, 64, isLegacy ? 32 : 64);
+        if (isLegacy) {
+          // Kopírovat pravou ruku/nohu do levých slotů pro 64x32 skiny
+          g.drawImage(c, 40, 16, 16, 16, 32, 48, 16, 16);
+          g.drawImage(c, 0, 16, 16, 16, 16, 48, 16, 16);
         }
+        skinImgCache.set(key, c);
+        return c;
+      })
+      .catch(() => null);
+  }
+
+  function loadVanillaSwordImage() {
+    if (!swordImgPromise) {
+      swordImgPromise = loadCorsImage('imgs/netherite_sword.png?v=20261206').catch(() => null);
+    }
+    return swordImgPromise;
+  }
+
+  // ==========================================
+  // 4. MINIMAL 4x4 MATRIX MATH FOR WEBGL
+  // ==========================================
+  const M4 = {
+    identity: () => new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]),
+    multiply(a, b) {
+      const o = new Float32Array(16);
+      for (let c = 0; c < 4; c++) {
+        for (let r = 0; r < 4; r++) {
+          o[c * 4 + r] =
+            a[0 * 4 + r] * b[c * 4 + 0] +
+            a[1 * 4 + r] * b[c * 4 + 1] +
+            a[2 * 4 + r] * b[c * 4 + 2] +
+            a[3 * 4 + r] * b[c * 4 + 3];
+        }
+      }
+      return o;
+    },
+    perspective(fovRad, aspect, near, far) {
+      const f = 1.0 / Math.tan(fovRad / 2);
+      const nf = 1 / (near - far);
+      return new Float32Array([
+        f / aspect, 0, 0, 0,
+        0, f, 0, 0,
+        0, 0, (far + near) * nf, -1,
+        0, 0, 2 * far * near * nf, 0
+      ]);
+    },
+    translate(x, y, z) {
+      return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]);
+    },
+    scale(x, y, z) {
+      return new Float32Array([x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1]);
+    },
+    rotX(a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]);
+    },
+    rotY(a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]);
+    },
+    rotZ(a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]);
+    }
+  };
+
+  // ==========================================
+  // 5. WEBGL GEOMETRY BUILDERS (MINECRAFT BOX + 3D EXTRUDED VANILLA SWORD)
+  // ==========================================
+  function pushQuad(pos, norm, uv, p0, p1, p2, p3, n, u0, v0, u1, v1) {
+    // Two triangles: (p0, p1, p2) and (p0, p2, p3)
+    const verts = [
+      [p0, u0, v0], [p1, u1, v0], [p2, u1, v1],
+      [p0, u0, v0], [p2, u1, v1], [p3, u0, v1]
+    ];
+    for (const [p, u, v] of verts) {
+      pos.push(p[0], p[1], p[2]);
+      norm.push(n[0], n[1], n[2]);
+      uv.push(u, v);
+    }
+  }
+
+  function createMinecraftBoxGeometry(w, h, d, texX, texY, ox = 0, oy = 0, oz = 0, inflate = 0) {
+    const pos = [], norm = [], uv = [];
+    const tw = 64, th = 64;
+    const hw = w / 2 + inflate, hh = h / 2 + inflate, hd = d / 2 + inflate;
+
+    const x0 = ox - hw, x1 = ox + hw;
+    const y0 = oy - hh, y1 = oy + hh; // +Y is UP in WebGL!
+    const z0 = oz - hd, z1 = oz + hd; // +Z is FRONT (facing camera)
+
+    // UV helper (Minecraft skin Y=0 is top)
+    const faceUV = (ux, uy, uw, uh) => [ux / tw, uy / th, (ux + uw) / tw, (uy + uh) / th];
+
+    // Front (+Z): (texX + d, texY + d, w, h)
+    let [u0, v0, u1, v1] = faceUV(texX + d, texY + d, w, h);
+    pushQuad(pos, norm, uv, [x0,y1,z1], [x1,y1,z1], [x1,y0,z1], [x0,y0,z1], [0,0,1], u0, v0, u1, v1);
+
+    // Back (-Z): (texX + d + w + d, texY + d, w, h)
+    [u0, v0, u1, v1] = faceUV(texX + d + w + d, texY + d, w, h);
+    pushQuad(pos, norm, uv, [x1,y1,z0], [x0,y1,z0], [x0,y0,z0], [x1,y0,z0], [0,0,-1], u0, v0, u1, v1);
+
+    // Top (+Y): (texX + d, texY, w, d)
+    [u0, v0, u1, v1] = faceUV(texX + d, texY, w, d);
+    pushQuad(pos, norm, uv, [x0,y1,z0], [x1,y1,z0], [x1,y1,z1], [x0,y1,z1], [0,1,0], u0, v0, u1, v1);
+
+    // Bottom (-Y): (texX + d + w, texY, w, d)
+    [u0, v0, u1, v1] = faceUV(texX + d + w, texY, w, d);
+    pushQuad(pos, norm, uv, [x0,y0,z1], [x1,y0,z1], [x1,y0,z0], [x0,y0,z0], [0,-1,0], u0, v0, u1, v1);
+
+    // Right (-X from viewer's perspective): (texX, texY + d, d, h)
+    [u0, v0, u1, v1] = faceUV(texX, texY + d, d, h);
+    pushQuad(pos, norm, uv, [x0,y1,z0], [x0,y1,z1], [x0,y0,z1], [x0,y0,z0], [-1,0,0], u0, v0, u1, v1);
+
+    // Left (+X from viewer's perspective): (texX + d + w, texY + d, d, h)
+    [u0, v0, u1, v1] = faceUV(texX + d + w, texY + d, d, h);
+    pushQuad(pos, norm, uv, [x1,y1,z1], [x1,y1,z0], [x1,y0,z0], [x1,y0,z1], [1,0,0], u0, v0, u1, v1);
+
+    return { pos: new Float32Array(pos), norm: new Float32Array(norm), uv: new Float32Array(uv), count: pos.length / 3 };
+  }
+
+  // Extrudes the real 16x16 vanilla netherite_sword.png into a genuine 3D thick Minecraft item!
+  function createExtrudedItemGeometry(img, itemSize = 14.5, thickness = 1.0) {
+    const pos = [], norm = [], uv = [];
+    const c = document.createElement('canvas');
+    c.width = 16; c.height = 16;
+    const g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.drawImage(img, 0, 0, 16, 16);
+    const data = g.getImageData(0, 0, 16, 16).data;
+    const solid = (x, y) => x >= 0 && x < 16 && y >= 0 && y < 16 && data[(y * 16 + x) * 4 + 3] > 20;
+
+    const px = itemSize / 16;
+    const ht = thickness / 2;
+    // Place sword in the YZ plane extending forward (+Z) and up (+Y) from handle at (0, 0, 0)
+    // Texture: (0, 15) = hilt bottom-left -> (z=0, y=0); (15, 0) = tip top-right -> (z=+itemSize, y=+itemSize)
+    for (let y = 0; y < 16; y++) {
+      for (let x = 0; x < 16; x++) {
+        if (!solid(x, y)) continue;
+        const z0 = x * px;
+        const z1 = (x + 1) * px;
+        const y1 = (16 - y) * px;
+        const y0 = (15 - y) * px;
+        const u0 = x / 16, u1 = (x + 1) / 16;
+        const v0 = y / 16, v1 = (y + 1) / 16;
+
+        // Right side (+X) & Left side (-X) of the blade
+        pushQuad(pos, norm, uv, [ht,y1,z0], [ht,y1,z1], [ht,y0,z1], [ht,y0,z0], [1,0,0], u0, v0, u1, v1);
+        pushQuad(pos, norm, uv, [-ht,y1,z1], [-ht,y1,z0], [-ht,y0,z0], [-ht,y0,z1], [-1,0,0], u1, v0, u0, v1);
+
+        // Extruded rim walls where neighbor pixel is transparent!
+        if (!solid(x, y - 1)) pushQuad(pos, norm, uv, [-ht,y1,z0], [ht,y1,z0], [ht,y1,z1], [-ht,y1,z1], [0,1,0], u0, v0, u1, v1);
+        if (!solid(x, y + 1)) pushQuad(pos, norm, uv, [-ht,y0,z1], [ht,y0,z1], [ht,y0,z0], [-ht,y0,z0], [0,-1,0], u0, v0, u1, v1);
+        if (!solid(x + 1, y)) pushQuad(pos, norm, uv, [ht,y1,z1], [-ht,y1,z1], [-ht,y0,z1], [ht,y0,z1], [0,0,1], u0, v0, u1, v1);
+        if (!solid(x - 1, y)) pushQuad(pos, norm, uv, [-ht,y1,z0], [ht,y1,z0], [ht,y0,z0], [-ht,y0,z0], [0,0,-1], u0, v0, u1, v1);
+      }
+    }
+    return { pos: new Float32Array(pos), norm: new Float32Array(norm), uv: new Float32Array(uv), count: pos.length / 3 };
+  }
+
+  // ==========================================
+  // 6. WEBGL RENDERER CLASS
+  // ==========================================
+  class MinecraftWebGLRenderer {
+    constructor(canvas, skinCanvas, swordImg) {
+      this.canvas = canvas;
+      const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
+      if (!gl) throw new Error('WebGL unavailable');
+      this.gl = gl;
+
+      const vsSrc = `
+        attribute vec3 aPos;
+        attribute vec3 aNorm;
+        attribute vec2 aUv;
+        uniform mat4 uMvp;
+        uniform mat4 uModel;
+        varying vec2 vUv;
+        varying vec3 vNorm;
+        void main() {
+          gl_Position = uMvp * vec4(aPos, 1.0);
+          vUv = aUv;
+          vNorm = normalize(mat3(uModel) * aNorm);
+        }
+      `;
+      const fsSrc = `
+        precision mediump float;
+        uniform sampler2D uTex;
+        uniform float uGlintTime;
+        varying vec2 vUv;
+        varying vec3 vNorm;
+        void main() {
+          vec4 tex = texture2D(uTex, vUv);
+          if (tex.a < 0.1) discard;
+          vec3 lightDir = normalize(vec3(0.45, 0.75, 0.65));
+          float diff = max(dot(normalize(vNorm), lightDir), 0.0);
+          float shade = 0.68 + 0.36 * diff;
+          vec3 col = tex.rgb * shade;
+          if (uGlintTime > 0.0) {
+            float wave = sin((vUv.x + vUv.y) * 14.0 - uGlintTime * 5.0);
+            float glint = smoothstep(0.65, 1.0, wave) * 0.28;
+            col += vec3(0.68, 0.35, 0.98) * glint;
+          }
+          gl_FragColor = vec4(col, tex.a);
+        }
+      `;
+
+      const compile = (type, src) => {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        return sh;
       };
-      img.onerror = () => resolve(null);
-      img.src = `https://mc-heads.net/skin/${encodeURIComponent(nick || 'MHF_Steve')}`;
-    });
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+      this.prog = prog;
+
+      this.locPos = gl.getAttribLocation(prog, 'aPos');
+      this.locNorm = gl.getAttribLocation(prog, 'aNorm');
+      this.locUv = gl.getAttribLocation(prog, 'aUv');
+      this.uMvp = gl.getUniformLocation(prog, 'uMvp');
+      this.uModel = gl.getUniformLocation(prog, 'uModel');
+      this.uGlint = gl.getUniformLocation(prog, 'uGlintTime');
+
+      this.skinTex = this.uploadTexture(skinCanvas);
+      this.swordTex = swordImg ? this.uploadTexture(swordImg) : null;
+
+      // Build all Minecraft body parts (base + 2nd outer skin layer!)
+      this.parts = {
+        head: this.uploadMesh(createMinecraftBoxGeometry(8, 8, 8, 0, 0, 0, 4, 0, 0)),
+        hat: this.uploadMesh(createMinecraftBoxGeometry(8, 8, 8, 32, 0, 0, 4, 0, 0.42)),
+        body: this.uploadMesh(createMinecraftBoxGeometry(8, 12, 4, 16, 16, 0, 0, 0, 0)),
+        jacket: this.uploadMesh(createMinecraftBoxGeometry(8, 12, 4, 16, 32, 0, 0, 0, 0.28)),
+        rArm: this.uploadMesh(createMinecraftBoxGeometry(4, 12, 4, 40, 16, 0, -4, 0, 0)),
+        rSleeve: this.uploadMesh(createMinecraftBoxGeometry(4, 12, 4, 40, 32, 0, -4, 0, 0.26)),
+        lArm: this.uploadMesh(createMinecraftBoxGeometry(4, 12, 4, 32, 48, 0, -4, 0, 0)),
+        lSleeve: this.uploadMesh(createMinecraftBoxGeometry(4, 12, 4, 48, 48, 0, -4, 0, 0.26)),
+        rLeg: this.uploadMesh(createMinecraftBoxGeometry(4, 12, 4, 0, 16, 0, -6, 0, 0)),
+        rPants: this.uploadMesh(createMinecraftBoxGeometry(4, 12, 4, 0, 32, 0, -6, 0, 0.26)),
+        lLeg: this.uploadMesh(createMinecraftBoxGeometry(4, 12, 4, 16, 48, 0, -6, 0, 0)),
+        lPants: this.uploadMesh(createMinecraftBoxGeometry(4, 12, 4, 0, 48, 0, -6, 0, 0.26)),
+        sword: swordImg ? this.uploadMesh(createExtrudedItemGeometry(swordImg, 15.5, 1.0)) : null
+      };
+
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.clearColor(0, 0, 0, 0);
+    }
+
+    uploadTexture(source) {
+      const gl = this.gl;
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+      return tex;
+    }
+
+    uploadMesh(geo) {
+      const gl = this.gl;
+      const makeBuf = (arr) => {
+        const b = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, b);
+        gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+        return b;
+      };
+      return { pos: makeBuf(geo.pos), norm: makeBuf(geo.norm), uv: makeBuf(geo.uv), count: geo.count };
+    }
+
+    drawMesh(mesh, modelMat, vpMat, tex, glintTime = 0) {
+      if (!mesh || !tex) return;
+      const gl = this.gl;
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.uniformMatrix4fv(this.uModel, false, modelMat);
+      gl.uniformMatrix4fv(this.uMvp, false, M4.multiply(vpMat, modelMat));
+      gl.uniform1f(this.uGlint, glintTime);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.pos);
+      gl.enableVertexAttribArray(this.locPos);
+      gl.vertexAttribPointer(this.locPos, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.norm);
+      gl.enableVertexAttribArray(this.locNorm);
+      gl.vertexAttribPointer(this.locNorm, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.uv);
+      gl.enableVertexAttribArray(this.locUv);
+      gl.vertexAttribPointer(this.locUv, 2, gl.FLOAT, false, 0, 0);
+
+      gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
+    }
+
+    render(pose) {
+      const gl = this.gl;
+      gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      const aspect = this.canvas.width / Math.max(1, this.canvas.height);
+      const proj = M4.perspective((38 * Math.PI) / 180, aspect, 0.5, 400);
+      const view = M4.translate(0, -1, -68);
+      const vp = M4.multiply(proj, view);
+
+      let root = M4.identity();
+      root = M4.multiply(root, M4.translate(0, pose.yOffset || 0, 0));
+      root = M4.multiply(root, M4.scale(pose.scale, pose.scale, pose.scale));
+      root = M4.multiply(root, M4.rotY(pose.rotY));
+      root = M4.multiply(root, M4.rotX(pose.rotX));
+
+      const m = pose.morph;
+      // Head sits at y = +6 when fully unfolded, y = 0 when folded into 2D avatar
+      let headMat = M4.multiply(root, M4.translate(0, 6 * m, 0));
+      if (pose.headYaw) headMat = M4.multiply(headMat, M4.rotY(pose.headYaw));
+      if (pose.headPitch) headMat = M4.multiply(headMat, M4.rotX(pose.headPitch));
+      this.drawMesh(this.parts.head, headMat, vp, this.skinTex, 0);
+      this.drawMesh(this.parts.hat, headMat, vp, this.skinTex, 0);
+
+      if (m > 0.05) {
+        const ls = Math.min(1, (m - 0.05) / 0.95);
+        const bodyMat = M4.multiply(root, M4.multiply(M4.translate(0, 6 * m - 6 * ls, 0), M4.scale(ls, ls, ls)));
+        this.drawMesh(this.parts.body, bodyMat, vp, this.skinTex, 0);
+        this.drawMesh(this.parts.jacket, bodyMat, vp, this.skinTex, 0);
+
+        const shoulderY = 6 * m - 2 * ls;
+
+        // Right Arm (-X side) + 3D Vanilla Netherite Sword!
+        let rArmMat = M4.multiply(root, M4.translate(-6 * ls, shoulderY, 0));
+        rArmMat = M4.multiply(rArmMat, M4.rotX(pose.rArmPitch));
+        rArmMat = M4.multiply(rArmMat, M4.rotZ(pose.rArmRoll));
+        rArmMat = M4.multiply(rArmMat, M4.scale(ls, ls, ls));
+        this.drawMesh(this.parts.rArm, rArmMat, vp, this.skinTex, 0);
+        this.drawMesh(this.parts.rSleeve, rArmMat, vp, this.skinTex, 0);
+
+        if (this.parts.sword && this.swordTex) {
+          let swMat = M4.multiply(rArmMat, M4.translate(0, -9.2, 1.2));
+          swMat = M4.multiply(swMat, M4.rotX(-0.35));
+          this.drawMesh(this.parts.sword, swMat, vp, this.swordTex, pose.glintTime);
+        }
+
+        // Left Arm (+X side)
+        let lArmMat = M4.multiply(root, M4.translate(6 * ls, shoulderY, 0));
+        lArmMat = M4.multiply(lArmMat, M4.rotX(pose.lArmPitch));
+        lArmMat = M4.multiply(lArmMat, M4.rotZ(pose.lArmRoll));
+        lArmMat = M4.multiply(lArmMat, M4.scale(ls, ls, ls));
+        this.drawMesh(this.parts.lArm, lArmMat, vp, this.skinTex, 0);
+        this.drawMesh(this.parts.lSleeve, lArmMat, vp, this.skinTex, 0);
+
+        // Right & Left Legs
+        const hipY = 6 * m - 12 * ls;
+        let rLegMat = M4.multiply(root, M4.translate(-2 * ls, hipY, 0));
+        rLegMat = M4.multiply(rLegMat, M4.rotX(pose.rLegPitch));
+        rLegMat = M4.multiply(rLegMat, M4.rotZ(pose.rLegRoll));
+        rLegMat = M4.multiply(rLegMat, M4.scale(ls, ls, ls));
+        this.drawMesh(this.parts.rLeg, rLegMat, vp, this.skinTex, 0);
+        this.drawMesh(this.parts.rPants, rLegMat, vp, this.skinTex, 0);
+
+        let lLegMat = M4.multiply(root, M4.translate(2 * ls, hipY, 0));
+        lLegMat = M4.multiply(lLegMat, M4.rotX(pose.lLegPitch));
+        lLegMat = M4.multiply(lLegMat, M4.rotZ(pose.lLegRoll));
+        lLegMat = M4.multiply(lLegMat, M4.scale(ls, ls, ls));
+        this.drawMesh(this.parts.lLeg, lLegMat, vp, this.skinTex, 0);
+        this.drawMesh(this.parts.lPants, lLegMat, vp, this.skinTex, 0);
+      }
+    }
   }
 
   // ==========================================
-  // 5. 3D VOXEL PROJECTION & TEXTURED QUAD DRAW
-  // ==========================================
-  function rotPoint(x, y, z, rx, ry, rz) {
-    let x1 = x, y1 = y, z1 = z;
-    if (rx) {
-      const c = Math.cos(rx), s = Math.sin(rx);
-      const ny = y1 * c - z1 * s;
-      const nz = y1 * s + z1 * c;
-      y1 = ny; z1 = nz;
-    }
-    if (rz) {
-      const c = Math.cos(rz), s = Math.sin(rz);
-      const nx = x1 * c - y1 * s;
-      const ny = x1 * s + y1 * c;
-      x1 = nx; y1 = ny;
-    }
-    if (ry) {
-      const c = Math.cos(ry), s = Math.sin(ry);
-      const nx = x1 * c + z1 * s;
-      const nz = -x1 * s + z1 * c;
-      x1 = nx; z1 = nz;
-    }
-    return [x1, y1, z1];
-  }
-
-  function drawQuadTriangle(ctx, img, p0, p1, p2, a, b, c, d, e, f) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(p0[0], p0[1]);
-    ctx.lineTo(p1[0], p1[1]);
-    ctx.lineTo(p2[0], p2[1]);
-    ctx.closePath();
-    ctx.clip();
-    ctx.transform(a, b, c, d, e, f);
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(img, 0, 0);
-    ctx.restore();
-  }
-
-  function drawTexturedQuad(ctx, img, pts, shadeAlpha) {
-    const w = img.width || 1;
-    const h = img.height || 1;
-    const [p0, p1, p2, p3] = pts;
-
-    // Triangle 1: (0,0)->p0, (w,0)->p1, (w,h)->p2
-    drawQuadTriangle(
-      ctx, img, p0, p1, p2,
-      (p1[0] - p0[0]) / w, (p1[1] - p0[1]) / w,
-      (p2[0] - p1[0]) / h, (p2[1] - p1[1]) / h,
-      p0[0], p0[1]
-    );
-    // Triangle 2: (0,0)->p0, (w,h)->p2, (0,h)->p3
-    drawQuadTriangle(
-      ctx, img, p0, p2, p3,
-      (p2[0] - p3[0]) / w, (p2[1] - p3[1]) / w,
-      (p3[0] - p0[0]) / h, (p3[1] - p0[1]) / h,
-      p0[0], p0[1]
-    );
-
-    if (shadeAlpha > 0.005) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(p0[0], p0[1]);
-      ctx.lineTo(p1[0], p1[1]);
-      ctx.lineTo(p2[0], p2[1]);
-      ctx.lineTo(p3[0], p3[1]);
-      ctx.closePath();
-      ctx.fillStyle = `rgba(0, 0, 0, ${shadeAlpha})`;
-      ctx.fill();
-      ctx.restore();
-    }
-  }
-
-  function buildBoxQuads(outList, faces, size, pivotOffset, worldPos, localRot, charRot, cam, isOverlay = false) {
-    const [w, h, d] = size;
-    const hw = w / 2, hh = h / 2, hd = d / 2;
-    const [ox, oy, oz] = pivotOffset;
-    const [wx, wy, wz] = worldPos;
-    const [lrx, lry, lrz] = localRot;
-    const [crx, cry] = charRot;
-
-    const corners = [
-      [-hw + ox, -hh + oy,  hd + oz], // 0: front-top-left
-      [ hw + ox, -hh + oy,  hd + oz], // 1: front-top-right
-      [ hw + ox,  hh + oy,  hd + oz], // 2: front-bot-right
-      [-hw + ox,  hh + oy,  hd + oz], // 3: front-bot-left
-      [-hw + ox, -hh + oy, -hd + oz], // 4: back-top-left
-      [ hw + ox, -hh + oy, -hd + oz], // 5: back-top-right
-      [ hw + ox,  hh + oy, -hd + oz], // 6: back-bot-right
-      [-hw + ox,  hh + oy, -hd + oz]  // 7: back-bot-left
-    ].map(([x, y, z]) => {
-      const [lx, ly, lz] = rotPoint(x, y, z, lrx, lry, lrz);
-      const [gx, gy, gz] = rotPoint(lx + wx, ly + wy, lz + wz, crx, cry, 0);
-      const depth = cam.fov / (cam.fov - gz);
-      return [cam.cx + gx * depth * cam.scale, cam.cy + gy * depth * cam.scale, gz];
-    });
-
-    const defs = [
-      { idx: [0, 1, 2, 3], img: faces.front,  shade: 0.04 },
-      { idx: [5, 4, 7, 6], img: faces.back,   shade: 0.14 },
-      { idx: [4, 5, 1, 0], img: faces.top,    shade: 0.00 },
-      { idx: [3, 2, 6, 7], img: faces.bottom, shade: 0.30 },
-      { idx: [4, 0, 3, 7], img: faces.right,  shade: 0.20 },
-      { idx: [1, 5, 6, 2], img: faces.left,   shade: 0.16 }
-    ];
-
-    for (const f of defs) {
-      if (!f.img) continue;
-      const p = f.idx.map(i => corners[i]);
-      // Back-face culling in screen space (signed area)
-      const area = (p[1][0] - p[0][0]) * (p[2][1] - p[0][1]) - (p[1][1] - p[0][1]) * (p[2][0] - p[0][0]);
-      if (!isOverlay && area <= 0) continue;
-      const avgZ = (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4 + (isOverlay ? 0.35 : 0);
-      outList.push({ pts: p, img: f.img, z: avgZ, shade: f.shade });
-    }
-  }
-
-  function buildSwordQuad(outList, armWorldPos, armLocalRot, charRot, cam, swordScale) {
-    if (swordScale <= 0.02) return;
-    const s = 19.0 * swordScale;
-    const [wx, wy, wz] = armWorldPos;
-    const [lrx, lry, lrz] = armLocalRot;
-    const [crx, cry] = charRot;
-
-    // Blade extends forward (+Z) and up (-Y) from the bottom of the right hand
-    // Texture: tip is top-right (u=w,v=0), hilt is bottom-left (u=0,v=h)
-    const localPts = [
-      [0, 11.5 - s, 1.5],     // p0 (0,0): top-back
-      [0, 11.5 - s, 1.5 + s], // p1 (w,0): tip (top-front)
-      [0, 11.5,     1.5 + s], // p2 (w,h): bottom-front
-      [0, 11.5,     1.5]      // p3 (0,h): hilt (bottom-back)
-    ];
-    const pts = localPts.map(([x, y, z]) => {
-      const [lx, ly, lz] = rotPoint(x, y, z, lrx, lry, lrz);
-      const [gx, gy, gz] = rotPoint(lx + wx, ly + wy, lz + wz, crx, cry, 0);
-      const depth = cam.fov / (cam.fov - gz);
-      return [cam.cx + gx * depth * cam.scale, cam.cy + gy * depth * cam.scale, gz];
-    });
-    const avgZ = (pts[0][2] + pts[1][2] + pts[2][2] + pts[3][2]) / 4 + 1.2;
-    outList.push({ pts, img: NETHERITE_SWORD_CANVAS, z: avgZ, shade: 0 });
-  }
-
-  // ==========================================
-  // 6. MINECRAFT FIREWORKS & SLASH PARTICLES
+  // 7. MINECRAFT FIREWORKS & SWEEP FX OVERLAY
   // ==========================================
   const FIREWORK_PALETTE = ['#0a67e5', '#21DE00', '#38bdf8', '#facc15', '#a855f7', '#f472b6', '#ffffff'];
 
@@ -468,7 +594,7 @@
       this.rockets.push({
         x, y,
         vx: (Math.random() - 0.5) * 1.4,
-        vy: -7.5 - Math.random() * 2.5,
+        vy: -7.8 - Math.random() * 2.4,
         targetY,
         colorA: colorA || FIREWORK_PALETTE[Math.floor(Math.random() * FIREWORK_PALETTE.length)],
         colorB: colorB || '#ffffff',
@@ -478,10 +604,10 @@
 
     spawnBurst(x, y, colorA, colorB) {
       playFireworkBlastSfx();
-      const count = 46;
+      const count = 48;
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
-        const speed = 1.6 + Math.random() * 4.4;
+        const speed = 1.6 + Math.random() * 4.5;
         this.particles.push({
           x, y,
           vx: Math.cos(angle) * speed,
@@ -497,13 +623,12 @@
 
     spawnSlash(cx, cy, radius, flip) {
       this.slashes.push({ cx, cy, radius, flip, life: 1 });
-      // Enchanted Netherite crit sparks
       for (let i = 0; i < 12; i++) {
         const ang = (Math.random() - 0.5) * Math.PI * 1.1;
         const sp = 2.0 + Math.random() * 3.2;
         this.particles.push({
-          x: cx + (Math.random() - 0.5) * 28,
-          y: cy + (Math.random() - 0.5) * 24,
+          x: cx + (Math.random() - 0.5) * 26,
+          y: cy + (Math.random() - 0.5) * 18,
           vx: Math.cos(ang) * sp * (flip ? -1 : 1),
           vy: Math.sin(ang) * sp - 1.2,
           size: 3.5,
@@ -516,51 +641,31 @@
     }
 
     updateAndDraw(ctx) {
-      // Rockets
       for (let i = this.rockets.length - 1; i >= 0; i--) {
         const r = this.rockets[i];
-        r.x += r.vx;
-        r.y += r.vy;
-        r.vy *= 0.985;
-        r.age++;
-
-        // Sparkle trail
+        r.x += r.vx; r.y += r.vy; r.vy *= 0.985; r.age++;
         this.particles.push({
-          x: r.x + (Math.random() - 0.5) * 3,
-          y: r.y + 4,
-          vx: (Math.random() - 0.5) * 0.6,
-          vy: 0.7 + Math.random() * 0.6,
-          size: 3,
-          color: Math.random() > 0.4 ? '#fde68a' : '#ffffff',
-          life: 0.75,
-          decay: 0.06,
-          twinkle: false
+          x: r.x + (Math.random() - 0.5) * 3, y: r.y + 4,
+          vx: (Math.random() - 0.5) * 0.6, vy: 0.7 + Math.random() * 0.6,
+          size: 3, color: Math.random() > 0.4 ? '#fde68a' : '#ffffff',
+          life: 0.75, decay: 0.06, twinkle: false
         });
-
-        // Draw rocket pixel body
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(r.x - 2, r.y - 5, 4, 8);
         ctx.fillStyle = r.colorA;
         ctx.fillRect(r.x - 2, r.y - 5, 4, 3);
-
         if (r.y <= r.targetY || r.age > 34) {
           this.spawnBurst(r.x, r.y, r.colorA, r.colorB);
           this.rockets.splice(i, 1);
         }
       }
 
-      // Square Minecraft particles
       for (let i = this.particles.length - 1; i >= 0; i--) {
         const p = this.particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vx *= 0.94;
-        p.vy = p.vy * 0.94 + 0.09;
+        p.x += p.vx; p.y += p.vy;
+        p.vx *= 0.94; p.vy = p.vy * 0.94 + 0.09;
         p.life -= p.decay;
-        if (p.life <= 0) {
-          this.particles.splice(i, 1);
-          continue;
-        }
+        if (p.life <= 0) { this.particles.splice(i, 1); continue; }
         if (p.twinkle && p.life < 0.45 && Math.floor(p.life * 32) % 2 === 0) continue;
         ctx.save();
         ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
@@ -569,14 +674,10 @@
         ctx.restore();
       }
 
-      // Crescent Netherite sweep arcs
       for (let i = this.slashes.length - 1; i >= 0; i--) {
         const s = this.slashes[i];
         s.life -= 0.065;
-        if (s.life <= 0) {
-          this.slashes.splice(i, 1);
-          continue;
-        }
+        if (s.life <= 0) { this.slashes.splice(i, 1); continue; }
         ctx.save();
         ctx.translate(s.cx, s.cy);
         if (s.flip) ctx.scale(-1, 1);
@@ -587,7 +688,6 @@
         ctx.beginPath();
         ctx.arc(0, 0, s.radius * (1.15 - s.life * 0.2), -0.95, 0.85);
         ctx.stroke();
-
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 1.8 * s.life;
         ctx.beginPath();
@@ -603,7 +703,7 @@
   }
 
   // ==========================================
-  // 7. MAIN HOVER CONTROLLER & MORPH SESSION
+  // 8. HOVER CONTROLLER & MORPH SESSION
   // ==========================================
   let activeSession = null;
   let hoverTarget = null;
@@ -633,8 +733,9 @@
     hoverStart = performance.now();
     const vip = isSmpPlusOrHigher(nick);
 
-    // Preload skin texture immediately during the 3s hover so morph is 0ms lag!
-    loadPlayerSkinAtlas(nick);
+    // Preload real skin + vanilla Netherite sword immediately during 3s hover!
+    loadPlayerSkinImage(nick);
+    loadVanillaSwordImage();
 
     const ring = document.createElement('div');
     ring.className = 'mc-morph-ring-overlay';
@@ -681,8 +782,8 @@
 
   async function launch3DSkinMorph(img, nick, isVip) {
     if (activeSession) return;
-    const atlas = await loadPlayerSkinAtlas(nick);
-    if (!atlas || !document.body.contains(img)) return;
+    const [skinCanvas, swordImg] = await Promise.all([loadPlayerSkinImage(nick), loadVanillaSwordImage()]);
+    if (!skinCanvas || !document.body.contains(img)) return;
 
     const card = img.closest('.vote-top-item, .player-card, .leaderboard-row, .lb-row, .stat-card');
     if (card) {
@@ -690,18 +791,35 @@
       if (isVip) card.classList.add('is-vip');
     }
 
-    const canvas = document.createElement('canvas');
-    canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:9998;pointer-events:none;filter:drop-shadow(0 0 10px rgba(255,255,255,0.16));';
+    // Dedicated HiDPI WebGL Canvas for the 3D character (260x280 centered on character)
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(window.innerWidth * dpr);
-    canvas.height = Math.floor(window.innerHeight * dpr);
-    const ctx = canvas.getContext('2d');
-    ctx.scale(dpr, dpr);
-    document.body.appendChild(canvas);
+    const glW = 260, glH = 280;
+    const glCanvas = document.createElement('canvas');
+    glCanvas.width = Math.floor(glW * dpr);
+    glCanvas.height = Math.floor(glH * dpr);
+    glCanvas.style.cssText = `position:fixed;width:${glW}px;height:${glH}px;z-index:9998;pointer-events:none;filter:drop-shadow(0 12px 18px rgba(0,0,0,0.45));`;
+    document.body.appendChild(glCanvas);
 
-    // Interactive invisible click hitbox over the 3D character for bonus slashes/fireworks
+    let renderer;
+    try {
+      renderer = new MinecraftWebGLRenderer(glCanvas, skinCanvas, swordImg);
+    } catch {
+      glCanvas.remove();
+      if (card) card.classList.remove('mc-morph-card-active', 'is-vip');
+      return;
+    }
+
+    // Full-screen 2D Canvas overlay for Minecraft Fireworks & Sweep Slash arcs
+    const fxCanvas = document.createElement('canvas');
+    fxCanvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:9999;pointer-events:none;';
+    fxCanvas.width = Math.floor(window.innerWidth * dpr);
+    fxCanvas.height = Math.floor(window.innerHeight * dpr);
+    const fxCtx = fxCanvas.getContext('2d');
+    fxCtx.scale(dpr, dpr);
+    document.body.appendChild(fxCanvas);
+
     const hitbox = document.createElement('div');
-    hitbox.style.cssText = 'position:fixed;z-index:9999;cursor:pointer;border-radius:16px;';
+    hitbox.style.cssText = 'position:fixed;z-index:10000;cursor:pointer;border-radius:16px;';
     hitbox.title = isVip ? `${nick} (SMP+) — klikni pro extra úder a rachejtli!` : `${nick} — klikni pro extra úder mečem!`;
     document.body.appendChild(hitbox);
 
@@ -714,7 +832,7 @@
     let lastSwingIdx = -1;
     let manualSwingEnd = 0;
     let fireworksLaunched = 0;
-    const fireworkTimes = isVip ? [650, 1350, 2150, 2950] : [];
+    const fireworkTimes = isVip ? [600, 1300, 2100, 2900] : [];
 
     function triggerCardHitRecoil() {
       if (!card) return;
@@ -730,7 +848,7 @@
       playSwordSlashSfx();
       triggerCardHitRecoil();
       const rect = hitbox.getBoundingClientRect();
-      fx.spawnSlash(rect.left + rect.width * 0.52, rect.top + rect.height * 0.45, 58, Math.random() > 0.5);
+      fx.spawnSlash(rect.left + rect.width * 0.52, rect.top + rect.height * 0.52, 58, Math.random() > 0.5);
       if (isVip) {
         const colA = FIREWORK_PALETTE[Math.floor(Math.random() * FIREWORK_PALETTE.length)];
         fx.spawnRocket(rect.left + rect.width * (0.2 + Math.random() * 0.6), rect.top + 30, Math.max(50, rect.top - 95 - Math.random() * 60), colA, '#ffffff');
@@ -751,9 +869,7 @@
       const cardRect = card ? card.getBoundingClientRect() : rect;
       const headCx = rect.left + rect.width / 2;
       const headCy = rect.top + rect.height / 2;
-      const baseHeadScale = Math.max(2.6, rect.width / 8); // 8 voxel units = 2D avatar width
 
-      // Compute continuous morph parameter m in [0..1]
       let m = 1;
       let phase = 'showcase';
       if (elapsed < MORPH_IN_MS) {
@@ -771,31 +887,30 @@
       const actionElapsed = Math.max(0, showElapsed - LEAN_PHASE_MS);
       const actionT = actionElapsed / 1000;
 
-      if (card) {
-        card.classList.toggle('mc-morph-card-lean', isLeaning && leanBlend > 0.2);
-      }
+      if (card) card.classList.toggle('mc-morph-card-lean', isLeaning && leanBlend > 0.2);
 
-      // Stand physically ON TOP of the card's top border, then hop slightly during sword combo
-      const targetScale = 5.4;
-      const scale = baseHeadScale + (targetScale - baseHeadScale) * m;
-      const standCy = Math.max(118, cardRect.top - 17.5 * targetScale);
+      // Stand physically ON TOP of the card border, morph smoothly from exact 2D avatar position
+      const baseScale = Math.max(0.45, rect.width / 46);
+      const targetScale = 1.05;
+      const scale = baseScale + (targetScale - baseScale) * m;
+
+      const standCy = Math.max(125, cardRect.top - 78);
       const hopY = (phase === 'showcase' && !isLeaning) ? -Math.abs(Math.sin(actionT * 2.6)) * 16 * m : 0;
-      const leanDropY = leanBlend * 5;
       const cx = headCx + leanBlend * 8;
-      const cy = headCy + (standCy - headCy) * m + hopY + leanDropY;
+      const cy = headCy + (standCy - headCy) * m + hopY + leanBlend * 5;
 
-      // Update hitbox position
+      glCanvas.style.left = `${cx - glW / 2}px`;
+      glCanvas.style.top = `${cy - glH / 2}px`;
       hitbox.style.left = `${cx - 58}px`;
       hitbox.style.top = `${cy - 78}px`;
       hitbox.style.width = '116px';
       hitbox.style.height = '168px';
       hitbox.style.pointerEvents = phase === 'showcase' ? 'auto' : 'none';
 
-      // Continuous rotation: lean & inspect cursor first, then dynamic 360° spin, then smooth unwind to 0°
-      let rotY = 0;
-      let rotX = 0;
+      let rotY = 0, rotX = 0;
       const mouseBiasX = Math.max(-0.28, Math.min(0.28, (mouseX - cx) / 420));
       const mouseBiasY = Math.max(-0.18, Math.min(0.18, (mouseY - cy) / 420));
+
       if (phase === 'in') {
         rotY = m * 0.42;
         rotX = -0.06 * m;
@@ -805,7 +920,7 @@
           rotX = 0.14 * leanBlend - mouseBiasY * 0.3;
         } else {
           rotY = 0.42 + actionT * 2.35 + mouseBiasX * 0.5;
-          rotX = -0.08 - mouseBiasY * 0.5;
+          rotX = -0.06 - mouseBiasY * 0.45;
         }
       } else {
         const totalActionT = Math.max(0, (morphOutStart - (startTime + MORPH_IN_MS + LEAN_PHASE_MS)) / 1000);
@@ -816,19 +931,17 @@
         rotX = -0.06 * m;
       }
 
-      // Right arm (Netherite Sword) + Left arm (plants/leans on card edge during lean phase!)
-      let swingPitch = -0.35 * m;
-      let swingRoll = 0.16 * m;
-      let leftArmPitch = 0;
-      let leftArmRoll = -0.10 * m;
+      // Arm & Leg animations
+      let rArmPitch = 0.35 * m, rArmRoll = -0.14 * m;
+      let lArmPitch = 0, lArmRoll = 0.10 * m;
+      const walkWave = (phase === 'showcase' && !isLeaning) ? Math.sin(actionElapsed * 0.009) * 0.45 * m : 0;
 
       if (phase === 'showcase') {
         if (isLeaning) {
-          // Left arm reaches down and plants onto the card edge while right arm draws Netherite sword up!
-          leftArmPitch = -0.52 * leanBlend;
-          leftArmRoll = -0.62 * leanBlend;
-          swingPitch = -0.95 * leanBlend - 0.25;
-          swingRoll = 0.22 * leanBlend;
+          lArmPitch = 0.55 * leanBlend;
+          lArmRoll = 0.62 * leanBlend;
+          rArmPitch = 0.95 * leanBlend + 0.25;
+          rArmRoll = -0.22 * leanBlend;
         } else {
           const swingPeriod = 840;
           const swingIdx = Math.floor(actionElapsed / swingPeriod);
@@ -838,23 +951,23 @@
             lastSwingIdx = swingIdx;
             playSwordSlashSfx();
             triggerCardHitRecoil();
-            fx.spawnSlash(cx + Math.cos(rotY) * 28, cardRect.top - 18, 58, swingIdx % 2 === 1);
+            fx.spawnSlash(cx + Math.cos(rotY) * 28, cardRect.top - 16, 56, swingIdx % 2 === 1);
           }
 
           if (now < manualSwingEnd) {
             const mp = 1 - (manualSwingEnd - now) / 380;
-            swingPitch = -1.75 + Math.sin(mp * Math.PI) * 2.45;
-            swingRoll = 0.45 * Math.sin(mp * Math.PI);
+            rArmPitch = 1.75 - Math.sin(mp * Math.PI) * 2.35;
+            rArmRoll = -0.45 * Math.sin(mp * Math.PI);
           } else if (swingPhase < 0.44) {
             const sp = swingPhase / 0.44;
-            swingPitch = -1.55 + Math.sin(sp * Math.PI) * 2.25;
-            swingRoll = 0.36 * Math.sin(sp * Math.PI);
+            rArmPitch = 1.55 - Math.sin(sp * Math.PI) * 2.15;
+            rArmRoll = -0.35 * Math.sin(sp * Math.PI);
           } else {
-            swingPitch = -0.45 + Math.sin(actionElapsed * 0.007) * 0.14;
+            rArmPitch = 0.55 + Math.sin(actionElapsed * 0.007) * 0.14;
           }
+          lArmPitch = -walkWave;
         }
 
-        // Launch Minecraft Fireworks around SMP+ players!
         while (fireworksLaunched < fireworkTimes.length && showElapsed >= fireworkTimes[fireworksLaunched]) {
           const side = fireworksLaunched % 2 === 0 ? -1 : 1;
           const fxX = cx + side * (58 + Math.random() * 44);
@@ -867,69 +980,31 @@
         }
       }
 
-      // Clear & draw
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-      // Ground contact shadow right on top of the card edge
-      if (m > 0.08) {
-        const shadowY = cardRect.top + 1;
-        const heightFactor = Math.max(0.55, 1 + hopY / 60);
-        ctx.save();
-        ctx.globalAlpha = 0.42 * m * heightFactor;
-        ctx.fillStyle = '#000000';
-        ctx.beginPath();
-        ctx.ellipse(cx, shadowY, 9.5 * scale * m * heightFactor, 2.8 * scale * m * heightFactor, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+      if (now < totalEnd) {
+        renderer.render({
+          scale,
+          morph: m,
+          rotY,
+          rotX,
+          yOffset: 0,
+          headYaw: isLeaning ? mouseBiasX * 0.85 : 0,
+          headPitch: isLeaning ? -mouseBiasY * 0.5 : 0,
+          rArmPitch,
+          rArmRoll,
+          lArmPitch,
+          lArmRoll,
+          rLegPitch: isLeaning ? -0.18 * leanBlend : walkWave,
+          rLegRoll: isLeaning ? -0.08 * leanBlend : 0,
+          lLegPitch: isLeaning ? 0.22 * leanBlend : -walkWave,
+          lLegRoll: isLeaning ? 0.06 * leanBlend : 0,
+          glintTime: elapsed / 1000
+        });
+      } else {
+        glCanvas.style.display = 'none';
       }
 
-      // Build all 3D voxel limbs (head stays centered at origin when m=0, body unfolds smoothly!)
-      const quads = [];
-      const cam = { cx, cy, fov: 220, scale };
-      const charRot = [rotX, rotY];
-      const walkWave = (phase === 'showcase' && !isLeaning) ? Math.sin(actionElapsed * 0.009) * 0.44 * m : 0;
-      const headLookRot = isLeaning ? [mouseBiasY * 0.45, mouseBiasX * 0.75, 0] : [0, 0, 0];
-
-      // Head (lifts upward as body unfolds beneath it; tracks cursor while leaning!)
-      const headY = -10 * m;
-      buildBoxQuads(quads, atlas.head, [8, 8, 8], [0, 0, 0], [0, headY, 0], headLookRot, charRot, cam, false);
-      if (atlas.hat) {
-        buildBoxQuads(quads, atlas.hat, [8.6, 8.6, 8.6], [0, 0, 0], [0, headY, 0], headLookRot, charRot, cam, true);
-      }
-
-      // Torso, Arms, Legs & Netherite Sword unfold seamlessly from behind head
-      if (m > 0.06) {
-        const limbScale = Math.min(1, (m - 0.06) / 0.94);
-        const bodyH = 12 * limbScale;
-        const bodyY = headY + 4 + bodyH / 2;
-        buildBoxQuads(quads, atlas.body, [8 * limbScale, bodyH, 4 * limbScale], [0, 0, 0], [0, bodyY, 0], [0, 0, 0], charRot, cam, false);
-
-        // Right Arm (holds glowing enchanted Netherite Sword)
-        const armPivotY = headY + 4.5;
-        const rArmRot = [swingPitch, 0, swingRoll];
-        buildBoxQuads(quads, atlas.rightArm, [4 * limbScale, 12 * limbScale, 4 * limbScale], [0, 5.5 * limbScale, 0], [-6 * limbScale, armPivotY, 0], rArmRot, charRot, cam, false);
-        buildSwordQuad(quads, [-6 * limbScale, armPivotY, 0], rArmRot, charRot, cam, limbScale);
-
-        // Left Arm (plants onto card edge while leaning, swings naturally during combo)
-        const lArmRot = isLeaning ? [leftArmPitch, 0, leftArmRoll] : [-walkWave, 0, -0.10 * limbScale];
-        buildBoxQuads(quads, atlas.leftArm, [4 * limbScale, 12 * limbScale, 4 * limbScale], [0, 5.5 * limbScale, 0], [6 * limbScale, armPivotY, 0], lArmRot, charRot, cam, false);
-
-        // Right & Left Legs (crossed/relaxed stance when leaning on card, dynamic stride during spin)
-        const legPivotY = headY + 4 + bodyH;
-        const rLegRot = isLeaning ? [0.18 * leanBlend, 0, 0.08 * leanBlend] : [walkWave, 0, 0];
-        const lLegRot = isLeaning ? [-0.22 * leanBlend, 0, -0.06 * leanBlend] : [-walkWave, 0, 0];
-        buildBoxQuads(quads, atlas.rightLeg, [4 * limbScale, 12 * limbScale, 4 * limbScale], [0, 6 * limbScale, 0], [-2 * limbScale, legPivotY, 0], rLegRot, charRot, cam, false);
-        buildBoxQuads(quads, atlas.leftLeg, [4 * limbScale, 12 * limbScale, 4 * limbScale], [0, 6 * limbScale, 0], [2 * limbScale, legPivotY, 0], lLegRot, charRot, cam, false);
-      }
-
-      // Painter's algorithm sort (back-to-front)
-      quads.sort((a, b) => a.z - b.z);
-      for (const q of quads) {
-        drawTexturedQuad(ctx, q.img, q.pts, q.shade);
-      }
-
-      // Draw Minecraft Fireworks & Netherite Slash FX on top
-      fx.updateAndDraw(ctx);
+      fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      fx.updateAndDraw(fxCtx);
 
       if (now < totalEnd || fx.hasActive()) {
         if (now >= totalEnd && img.style.opacity === '0') {
@@ -942,7 +1017,8 @@
         img.style.opacity = prevOpacity;
         if (card) card.classList.remove('mc-morph-card-active', 'is-vip', 'mc-morph-card-hit', 'mc-morph-card-lean');
         hitbox.remove();
-        canvas.remove();
+        glCanvas.remove();
+        fxCanvas.remove();
         activeSession = null;
       }
     }
@@ -950,7 +1026,6 @@
     requestAnimationFrame(frame);
   }
 
-  // Global delegated hover listeners for EVERY player head on the website
   document.addEventListener('pointerover', (e) => {
     const img = e.target && e.target.closest ? e.target.closest('img[src*="mc-heads.net/avatar/"]') : null;
     if (!img || img === hoverTarget) return;

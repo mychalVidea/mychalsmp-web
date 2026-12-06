@@ -46,7 +46,7 @@
   <link rel="preload" as="image" href="imgs/hero-bg-1440.webp"
     imagesrcset="imgs/hero-bg-960.webp 960w, imgs/hero-bg-1440.webp 1440w, imgs/2026-07-03_00.51.06.webp 1920w"
     imagesizes="100vw" fetchpriority="high" />
-  <link rel="stylesheet" href="style.css?v=20261206_ideas_v1" />
+  <link rel="stylesheet" href="style.css?v=20261206_ux_v1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -387,26 +387,26 @@
           <div class="stat-card">
             <img src="imgs/icons/minecraft-world-icon-14.webp?v=20261205_perf" alt="World" class="stat-card-icon" width="32"
               height="32" decoding="async">
-            <span class="stat-num" id="stat-whitelist" data-target="80">0</span>
+            <span class="stat-num" id="stat-whitelist" data-target="100">100+</span>
             <span class="stat-label">Návštěvníků</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-card">
             <img src="imgs/icons/Discord2.webp?v=20261205_perf" alt="Discord" class="stat-card-icon stat-card-icon--discord" width="32"
               height="32" decoding="async">
-            <span class="stat-num" id="stat-discord" data-target="300">0</span>
+            <span class="stat-num" id="stat-discord" data-target="300">300+</span>
             <span class="stat-label">Discord členů</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-card">
             <img src="imgs/icons/trophy.webp?v=20261205_perf" alt="Trophy" class="stat-card-icon" width="32" height="32" decoding="async">
-            <span class="stat-num" id="stat-playtime" data-target="1500">0</span>
+            <span class="stat-num" id="stat-playtime" data-target="1500">1.5k+</span>
             <span class="stat-label">Odehraných hodin</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-card">
             <img src="imgs/icons/Heart.webp?v=20261205_perf" alt="Heart" class="stat-card-icon" width="32" height="32" decoding="async">
-            <span class="stat-num" id="stat-deaths" data-target="100">0</span>
+            <span class="stat-num" id="stat-deaths" data-target="100">100</span>
             <span class="stat-label">Úmrtí</span>
           </div>
           <div class="stat-divider"></div>
@@ -2477,11 +2477,61 @@
       <div class="smp-compare-section" id="smp-comparison">
         <div class="smp-section-header text-center">
           <h2 class="smp-details-title">Klasický hráč vs. <span>VIP Balíčky & Media</span></h2>
+          <p class="smp-details-sub">Klíčové rozdíly na první pohled. Kompletní matici všech 19 funkcí můžeš kdykoliv rozbalit níže.</p>
         </div>
 
-        <!-- Comparison Table Component -->
-        <div class="smp-compare-table-wrap">
-          <table class="smp-compare-table">
+        <!-- Core Tier Diff Hairline Bento (Mobile-First Overview) -->
+        <div class="smp-core-diff-grid">
+          <div class="smp-core-diff-cell">
+            <span class="smp-core-diff-kicker">Domovy &amp; Teleport</span>
+            <div class="smp-core-diff-rows">
+              <div class="smp-core-diff-row"><span>Hráč / Media</span><strong>7 domovů · 3s–5s</strong></div>
+              <div class="smp-core-diff-row"><span>SMP+ / SMP++</span><strong>14–21 domovů · /home 0s</strong></div>
+              <div class="smp-core-diff-row smp-core-diff-row--top"><span>SMP+++</span><strong>28 domovů · vše 0s</strong></div>
+            </div>
+          </div>
+          <div class="smp-core-diff-cell">
+            <span class="smp-core-diff-kicker">Dohled &amp; Výkon světa</span>
+            <div class="smp-core-diff-rows">
+              <div class="smp-core-diff-row"><span>Bez ranku</span><strong>12 chunků</strong></div>
+              <div class="smp-core-diff-row"><span>Media / SMP+ / SMP++</span><strong>14–15 chunků</strong></div>
+              <div class="smp-core-diff-row smp-core-diff-row--top"><span>SMP+++</span><strong>16 chunků (14 End)</strong></div>
+            </div>
+          </div>
+          <div class="smp-core-diff-cell">
+            <span class="smp-core-diff-kicker">Aukce &amp; Bazar</span>
+            <div class="smp-core-diff-rows">
+              <div class="smp-core-diff-row"><span>Bez ranku</span><strong>5 aukcí / 5 bazar (72h)</strong></div>
+              <div class="smp-core-diff-row"><span>Media / SMP+ / ++</span><strong>10 nabídek (72h)</strong></div>
+              <div class="smp-core-diff-row smp-core-diff-row--top"><span>SMP+++</span><strong>15 nabídek · 144h výdrž</strong></div>
+            </div>
+          </div>
+          <div class="smp-core-diff-cell">
+            <span class="smp-core-diff-kicker">Identita &amp; Pohodlí</span>
+            <div class="smp-core-diff-rows">
+              <div class="smp-core-diff-row"><span>SMP+</span><strong>24 barev · 54 slotů EC</strong></div>
+              <div class="smp-core-diff-row"><span>SMP++</span><strong>Gradient · Shift výkup</strong></div>
+              <div class="smp-core-diff-row smp-core-diff-row--top"><span>SMP+++</span><strong>Vlastní ikona · /nick</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="smp-compare-toggle-row">
+          <button type="button" class="btn-secondary smp-compare-toggle-btn" id="smp-compare-toggle-btn"
+            aria-expanded="false" aria-controls="smp-compare-drawer" onclick="toggleSmpComparisonTable()">
+            <span id="smp-compare-toggle-label">Zobrazit kompletní srovnání (19 funkcí)</span>
+            <svg class="ui-icon-svg ui-icon-svg--sm smp-compare-toggle-chevron" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Comparison Table Component (Smooth Grid Collapse) -->
+        <div class="smp-compare-drawer" id="smp-compare-drawer" aria-hidden="true">
+          <div class="smp-compare-drawer-inner">
+            <div class="smp-compare-table-wrap">
+              <table class="smp-compare-table">
             <thead>
               <tr>
                 <th class="col-feature">Herní funkce</th>
@@ -2989,6 +3039,8 @@
             </tbody>
           </table>
         </div>
+          </div>
+        </div>
       </div>
 
       <!-- Server Ranks & In-Game Formatting Showcase -->
@@ -3387,148 +3439,196 @@
             prefix ve hře a nástroje pro natáčení.
           </p>
 
-          <!-- Platforms Criteria Bento -->
-          <div class="media-criteria-bento">
-            <div class="media-criteria-head">
-              <span class="media-criteria-head-title">
-                <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
-                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
-                  <polyline points="9 14 11 16 15 12"></polyline>
-                </svg>
-                <span>Podmínka přijetí: Splň alespoň 1 platformu</span>
-              </span>
-              <a href="#media-requirements-spec" class="media-criteria-jump"
-                onclick="document.getElementById('media-requirements-spec')?.scrollIntoView({behavior:'smooth',block:'start'}); return false;">
-                <span>Všechny podmínky</span>
-                <svg class="ui-icon-svg ui-icon-svg--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <polyline points="19 12 12 19 5 12"></polyline>
-                </svg>
-              </a>
+          <!-- Section 01: What You Get (Perks First) -->
+          <div class="media-intro-block">
+            <div class="media-intro-block-head">
+              <span class="media-intro-kicker">01 · Co získáš</span>
+              <span class="media-intro-tag">Výhody tvůrce</span>
             </div>
-            <div class="media-criteria-grid">
-              <div class="media-crit-card media-crit-card--yt">
-                <div class="media-crit-platform">
-                  <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                  </svg>
-                  <span>YouTube</span>
-                </div>
-                <strong class="media-crit-num">200+ <span>subů</span></strong>
-              </div>
-              <div class="media-crit-card media-crit-card--tt">
-                <div class="media-crit-platform">
-                  <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.98v8.63c-.02 2.45-.99 4.88-2.73 6.6-1.74 1.72-4.18 2.69-6.63 2.73-2.45-.02-4.89-.99-6.62-2.73C.34 21.52-.63 19.09-.61 16.64c.02-2.45.99-4.88 2.73-6.61 1.73-1.73 4.17-2.7 6.62-2.73.54.01 1.09.07 1.62.19v4.12c-.39-.12-.8-.19-1.21-.19-1.35-.01-2.69.52-3.66 1.48-.96.97-1.49 2.31-1.48 3.66.01 1.35.54 2.69 1.5 3.65.97.96 2.31 1.48 3.66 1.48 1.35-.01 2.69-.53 3.65-1.49.97-.96 1.49-2.3 1.48-3.65V.02z" />
-                  </svg>
-                  <span>TikTok</span>
-                </div>
-                <strong class="media-crit-num">200+ <span>followerů</span></strong>
-              </div>
-              <div class="media-crit-card media-crit-card--twitch">
-                <div class="media-crit-platform">
-                  <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                      d="M2.149 0L.537 4.119v16.836h5.731V24h3.224l3.045-3.045h4.657l6.269-6.269V0H2.149zm19.164 13.612l-3.582 3.582H12l-3.045 3.045v-3.045H4.119V2.149h17.194v11.463zm-3.582-7.343v6.269h-2.149V6.269h2.149zm-5.731 0v6.269H9.851V6.269h2.149z" />
-                  </svg>
-                  <span>Twitch</span>
-                </div>
-                <strong class="media-crit-num">50+ <span>followerů</span></strong>
-              </div>
-              <div class="media-crit-card media-crit-card--kick">
-                <div class="media-crit-platform">
-                  <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            <div class="media-perks-bento">
+              <div class="media-perk-card">
+                <div class="media-perk-icon-wrap">
+                  <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                     stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    <polygon points="23 7 16 12 23 17 23 7" />
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
                   </svg>
-                  <span>Kick</span>
                 </div>
-                <strong class="media-crit-num">50+ <span>followerů</span></strong>
+                <div class="media-perk-body">
+                  <strong>Replay Mod povolen</strong>
+                  <p>Oficiální výjimka z anticheatu pro filmové a časosběrné záběry.</p>
+                </div>
+              </div>
+
+              <div class="media-perk-card">
+                <div class="media-perk-icon-wrap">
+                  <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </div>
+                <div class="media-perk-body">
+                  <strong>Anonymní /nick</strong>
+                  <p>Náhodná identita proti stream sniperům, stalkingu a odhalení polohy.</p>
+                </div>
+              </div>
+
+              <div class="media-perk-card">
+                <div class="media-perk-icon-wrap">
+                  <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                    <path d="M2 12h20" />
+                  </svg>
+                </div>
+                <div class="media-perk-body">
+                  <strong>14 chunků dohled</strong>
+                  <p>Rozšířený render distance pro dalekonosné scenérie světa.</p>
+                </div>
+              </div>
+
+              <div class="media-perk-card">
+                <div class="media-perk-icon-wrap">
+                  <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                    <path d="M3 6h18" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </div>
+                <div class="media-perk-body">
+                  <strong>10 slotů /ah &amp; pohyb</strong>
+                  <p>Volný pohyb při odpočtu teleportu a rychlý prodej itemů v aukci.</p>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Quick Perks Bento Highlights -->
-          <div class="media-perks-bento">
-            <div class="media-perk-card">
-              <div class="media-perk-icon-wrap">
-                <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="23 7 16 12 23 17 23 7" />
-                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-                </svg>
+          <!-- Section 02: Requirements to Qualify -->
+          <div class="media-intro-block media-intro-block--req">
+            <div class="media-intro-block-head">
+              <span class="media-intro-kicker">02 · Co musíš splnit</span>
+              <span class="media-intro-tag media-intro-tag--muted">Podmínky přijetí</span>
+            </div>
+            <!-- Platforms Criteria Bento -->
+            <div class="media-criteria-bento">
+              <div class="media-criteria-head">
+                <span class="media-criteria-head-title">
+                  <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                    <polyline points="9 14 11 16 15 12"></polyline>
+                  </svg>
+                  <span>Splň alespoň 1 platformu</span>
+                </span>
+                <a href="#media-requirements-spec" class="media-criteria-jump"
+                  onclick="document.getElementById('media-requirements-spec')?.scrollIntoView({behavior:'smooth',block:'start'}); return false;">
+                  <span>Všechny podmínky</span>
+                  <svg class="ui-icon-svg ui-icon-svg--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <polyline points="19 12 12 19 5 12"></polyline>
+                  </svg>
+                </a>
               </div>
-              <div class="media-perk-body">
-                <strong>Replay Mod povolen</strong>
-                <p>Oficiální výjimka z anticheatu pro filmové a časosběrné záběry.</p>
+              <div class="media-criteria-grid">
+                <div class="media-crit-card media-crit-card--yt">
+                  <div class="media-crit-platform">
+                    <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                    </svg>
+                    <span>YouTube</span>
+                  </div>
+                  <strong class="media-crit-num">200+ <span>subů</span></strong>
+                </div>
+                <div class="media-crit-card media-crit-card--tt">
+                  <div class="media-crit-platform">
+                    <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.98v8.63c-.02 2.45-.99 4.88-2.73 6.6-1.74 1.72-4.18 2.69-6.63 2.73-2.45-.02-4.89-.99-6.62-2.73C.34 21.52-.63 19.09-.61 16.64c.02-2.45.99-4.88 2.73-6.61 1.73-1.73 4.17-2.7 6.62-2.73.54.01 1.09.07 1.62.19v4.12c-.39-.12-.8-.19-1.21-.19-1.35-.01-2.69.52-3.66 1.48-.96.97-1.49 2.31-1.48 3.66.01 1.35.54 2.69 1.5 3.65.97.96 2.31 1.48 3.66 1.48 1.35-.01 2.69-.53 3.65-1.49.97-.96 1.49-2.3 1.48-3.65V.02z" />
+                    </svg>
+                    <span>TikTok</span>
+                  </div>
+                  <strong class="media-crit-num">200+ <span>followerů</span></strong>
+                </div>
+                <div class="media-crit-card media-crit-card--twitch">
+                  <div class="media-crit-platform">
+                    <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M2.149 0L.537 4.119v16.836h5.731V24h3.224l3.045-3.045h4.657l6.269-6.269V0H2.149zm19.164 13.612l-3.582 3.582H12l-3.045 3.045v-3.045H4.119V2.149h17.194v11.463zm-3.582-7.343v6.269h-2.149V6.269h2.149zm-5.731 0v6.269H9.851V6.269h2.149z" />
+                    </svg>
+                    <span>Twitch</span>
+                  </div>
+                  <strong class="media-crit-num">50+ <span>followerů</span></strong>
+                </div>
+                <div class="media-crit-card media-crit-card--kick">
+                  <div class="media-crit-platform">
+                    <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <span>Kick</span>
+                  </div>
+                  <strong class="media-crit-num">50+ <span>followerů</span></strong>
+                </div>
               </div>
             </div>
 
-            <div class="media-perk-card">
-              <div class="media-perk-icon-wrap">
-                <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-              </div>
-              <div class="media-perk-body">
-                <strong>Anonymní /nick</strong>
-                <p>Náhodná identita proti stream sniperům, stalkingu a odhalení polohy.</p>
-              </div>
+            <!-- Promotion Rule Callout -->
+            <div class="media-rule-spec-bar">
+              <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+              </svg>
+              <span>Do popisku vždy uveď IP <code>mychalsmp.xyz</code> a <code>#mychalsmp</code></span>
             </div>
-
-            <div class="media-perk-card">
-              <div class="media-perk-icon-wrap">
-                <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                  <path d="M2 12h20" />
-                </svg>
-              </div>
-              <div class="media-perk-body">
-                <strong>14 chunků dohled</strong>
-                <p>Rozšířený render distance pro dalekonosné scenérie světa.</p>
-              </div>
-            </div>
-
-            <div class="media-perk-card">
-              <div class="media-perk-icon-wrap">
-                <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-                  <path d="M3 6h18" />
-                  <path d="M16 10a4 4 0 0 1-8 0" />
-                </svg>
-              </div>
-              <div class="media-perk-body">
-                <strong>10 slotů /ah & pohyb</strong>
-                <p>Volný pohyb při odpočtu teleportu a rychlý prodej itemů v aukci.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Promotion Rule Callout -->
-          <div class="media-rule-spec-bar">
-            <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-              stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="16" x2="12" y2="12" />
-              <line x1="12" y1="8" x2="12.01" y2="8" />
-            </svg>
-            <span>Do popisku vždy uveď IP <code>mychalsmp.xyz</code> a <code>#mychalsmp</code></span>
           </div>
         </div>
 
-        <!-- Right Column: Direct Application Panel (Zero Scrolling) -->
+        <!-- Right Column: Always-Visible In-Game Preview + Application Panel -->
         <div class="media-action-col">
           <div class="media-card-panel">
+            <!-- Always-Visible Media In-Game Prefix Preview Box -->
+            <div class="media-live-preview-box media-live-preview-box--featured">
+              <div class="media-preview-head-row">
+                <div class="media-preview-label">
+                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span>Ukázka Media prefixu přímo ve hře:</span>
+                </div>
+                <div class="media-preview-toggle-wrap">
+                  <div class="media-toggle-indicator" id="media-toggle-pill"></div>
+                  <button type="button" class="media-preview-toggle-btn active" id="media-prev-single-btn"
+                    onclick="toggleMediaPreviewRank('media')">Media</button>
+                  <button type="button" class="media-preview-toggle-btn" id="media-prev-plus-btn"
+                    onclick="toggleMediaPreviewRank('media_plus')">Media+</button>
+                </div>
+              </div>
+              <div class="smp-chat-preview media-chat-preview">
+                <img id="media-preview-chat-head" src="https://mc-heads.net/avatar/MHF_Steve/28"
+                  class="mc-avatar-head" alt="Skin Head" width="28" height="28">
+                <span class="mc-chat-flag">🇨🇿</span>
+                <span id="media-preview-prefix-badge" class="media-prefix-cam"><svg
+                    class="ui-icon-svg ui-icon-svg--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="23 7 16 12 23 17 23 7" />
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                  </svg></span><span class="smp-preview-name" id="media-preview-chat-nick">TvujNick</span><span
+                  class="smp-chat-colon">:</span>
+                <span class="smp-chat-text" id="media-preview-chat-msg">Nové video z mychalsmp.xyz je online
+                  #mychalsmp</span>
+              </div>
+            </div>
+
             <!-- 1. Not Logged In Box -->
             <div id="media-login-box" class="media-login-box">
               <div class="media-login-icon">
@@ -3579,11 +3679,14 @@
                   </svg>
                   <span>Žádost o Media Rank</span>
                 </h3>
-                <p>Zadej svůj herní nick a vyplň odkazy na tvůj kanál či profil. Systém provede automatické ověření
-                  parametrů.</p>
+                <p>Zadej herní nick, připoj alespoň jeden kanál a odešli žádost k ověření.</p>
               </div>
 
-              <!-- Player Nick with Live Avatar Preview -->
+              <!-- Step 1: Player Nick with Live Avatar Preview -->
+              <div class="media-form-step-head">
+                <span class="media-step-num">01</span>
+                <span>Tvůj Minecraft účet</span>
+              </div>
               <div class="media-nick-field-box">
                 <label for="media-mc-nick" class="media-input-label">
                   <span>
@@ -3607,42 +3710,11 @@
                 </div>
               </div>
 
-              <!-- Media Live Prefix Preview Box -->
-              <div class="media-live-preview-box">
-                <div class="media-preview-head-row">
-                  <div class="media-preview-label">
-                    <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                    <span>Živý náhled tvého Media prefixu ve hře:</span>
-                  </div>
-                  <div class="media-preview-toggle-wrap">
-                    <div class="media-toggle-indicator" id="media-toggle-pill"></div>
-                    <button type="button" class="media-preview-toggle-btn active" id="media-prev-single-btn"
-                      onclick="toggleMediaPreviewRank('media')">Media</button>
-                    <button type="button" class="media-preview-toggle-btn" id="media-prev-plus-btn"
-                      onclick="toggleMediaPreviewRank('media_plus')">Media+</button>
-                  </div>
-                </div>
-                <div class="smp-chat-preview media-chat-preview">
-                  <img id="media-preview-chat-head" src="https://mc-heads.net/avatar/MHF_Steve/28"
-                    class="mc-avatar-head" alt="Skin Head" width="28" height="28">
-                  <span class="mc-chat-flag">🇨🇿</span>
-                  <span id="media-preview-prefix-badge" class="media-prefix-cam"><svg
-                      class="ui-icon-svg ui-icon-svg--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polygon points="23 7 16 12 23 17 23 7" />
-                      <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-                    </svg></span><span class="smp-preview-name" id="media-preview-chat-nick">TvujNick</span><span
-                    class="smp-chat-colon">:</span>
-                  <span class="smp-chat-text" id="media-preview-chat-msg">Nové video z mychalsmp.xyz je online
-                    #mychalsmp</span>
-                </div>
+              <!-- Step 2: Socials Grid -->
+              <div class="media-form-step-head">
+                <span class="media-step-num">02</span>
+                <span>Odkaz na kanál nebo profil (stačí 1)</span>
               </div>
-
-              <!-- Socials Grid -->
               <div class="media-form-grid">
                 <div class="media-form-group">
                   <label for="media-yt">
@@ -3689,6 +3761,10 @@
                 </div>
               </div>
 
+              <div class="media-form-step-head">
+                <span class="media-step-num">03</span>
+                <span>Souhlas a odeslání</span>
+              </div>
               <div class="media-checkbox-stack">
                 <label for="media-age-confirm" class="media-checkbox-label">
                   <input type="checkbox" id="media-age-confirm" />
@@ -6290,7 +6366,7 @@
 
   <script src="nav-liquid-glass.js?v=20261126_switcher_glass_v1" defer></script>
   <script src="switcher-liquid-glass.js?v=20261126_switcher_glass_v14" defer></script>
-  <script src="script.js?v=20261206_morph_v1" defer></script>
+  <script src="script.js?v=20261206_ux_v1" defer></script>
   <script src="skin-morph-3d.js?v=20261206_morph_v5" defer></script>
 </body>
 

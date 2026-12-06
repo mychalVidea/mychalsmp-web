@@ -1168,7 +1168,7 @@ function animateCounter(el, targetValue) {
   }
 
   const duration = 1500; // 1.5 seconds
-  const start = el._currentAnimValue !== undefined ? el._currentAnimValue : 0;
+  const start = el._currentAnimValue !== undefined ? el._currentAnimValue : Math.floor(numTarget * 0.78);
   const startTime = performance.now();
 
   function update(currentTime) {
@@ -2612,10 +2612,31 @@ async function submitMediaApplication(event) {
   }
 }
 
+// ---- COLLAPSIBLE SMP+ COMPARISON TABLE (PROGRESSIVE DISCLOSURE) ----
+function toggleSmpComparisonTable(forceOpen) {
+  const drawer = document.getElementById('smp-compare-drawer');
+  const btn = document.getElementById('smp-compare-toggle-btn');
+  const label = document.getElementById('smp-compare-toggle-label');
+  if (!drawer || !btn) return;
+
+  const isExpanded = drawer.classList.contains('is-expanded');
+  const nextState = typeof forceOpen === 'boolean' ? forceOpen : !isExpanded;
+
+  drawer.classList.toggle('is-expanded', nextState);
+  drawer.setAttribute('aria-hidden', nextState ? 'false' : 'true');
+  btn.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+  if (label) {
+    label.textContent = nextState
+      ? 'Skrýt kompletní srovnání (19 funkcí)'
+      : 'Zobrazit kompletní srovnání (19 funkcí)';
+  }
+}
+
 // ---- NAVIGATE FROM MEDIA TO SMP+ COMPARISON TABLE ----
 function openSmpMediaComparison() {
   executeTabSwitch('smp-plus', true);
   setTimeout(() => {
+    toggleSmpComparisonTable(true);
     const compSection = document.getElementById('smp-comparison');
     if (compSection) {
       compSection.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });

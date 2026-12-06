@@ -1037,6 +1037,9 @@ async function loadStats() {
       if (data.total_money !== undefined) {
         updateStat('stat-money', data.total_money);
       }
+      if (Array.isArray(data.smp_plus_nicks)) {
+        window.__mychalSmpPlusNicks = new Set(data.smp_plus_nicks.map(n => String(n).toLowerCase()));
+      }
       renderMonthlyVoters(data.top_monthly_voters, data.voters_month_key);
     } else {
       renderMonthlyVoters([], null);
@@ -1127,26 +1130,36 @@ function renderMonthlyVoters(voters, monthKey) {
 // Global flag to track if stats scroll animation occurred
 let statsAnimated = false;
 
+function ceilToHundreds(num) {
+  const n = Math.max(0, Number(num) || 0);
+  if (n === 0) return 0;
+  return Math.ceil(n / 100) * 100;
+}
+
+function formatStatDisplay(el, rawVal) {
+  if (!el) return '';
+  if (el.id === 'stat-money') {
+    return '$' + formatCompactNumber(rawVal);
+  }
+  const suffix = el.id === 'stat-deaths' ? '' : '+';
+  return formatCompactNumber(rawVal) + suffix;
+}
+
 function updateStat(id, newVal) {
   const el = document.getElementById(id);
   if (!el) return;
-  const numVal = parseInt(newVal, 10) || 0;
+  const numVal = ceilToHundreds(parseInt(newVal, 10) || 0);
   el.setAttribute('data-target', numVal);
   if (statsAnimated) {
     animateCounter(el, numVal);
   } else {
-    if (el.id === 'stat-money') {
-      el.textContent = '$' + formatCompactNumber(numVal);
-    } else {
-      const suffix = el.id === 'stat-deaths' ? '' : '+';
-      el.textContent = numVal + suffix;
-    }
+    el.textContent = formatStatDisplay(el, numVal);
   }
 }
 
 function animateCounter(el, targetValue) {
   if (!el) return;
-  const numTarget = parseInt(targetValue, 10) || 0;
+  const numTarget = ceilToHundreds(parseInt(targetValue, 10) || 0);
 
   // Cancel any previous running animation on this element
   if (el._statAnimFrameId) {
@@ -1167,24 +1180,14 @@ function animateCounter(el, targetValue) {
     const currentValue = Math.floor(start + easeProgress * (numTarget - start));
     el._currentAnimValue = currentValue;
 
-    if (el.id === 'stat-money') {
-      el.textContent = '$' + formatCompactNumber(currentValue);
-    } else {
-      const suffix = el.id === 'stat-deaths' ? '' : '+';
-      el.textContent = currentValue + suffix;
-    }
+    el.textContent = formatStatDisplay(el, currentValue);
 
     if (progress < 1) {
       el._statAnimFrameId = requestAnimationFrame(update);
     } else {
       el._currentAnimValue = numTarget;
       el._statAnimFrameId = null;
-      if (el.id === 'stat-money') {
-        el.textContent = '$' + formatCompactNumber(numTarget);
-      } else {
-        const suffix = el.id === 'stat-deaths' ? '' : '+';
-        el.textContent = numTarget + suffix;
-      }
+      el.textContent = formatStatDisplay(el, numTarget);
     }
   }
   el._statAnimFrameId = requestAnimationFrame(update);

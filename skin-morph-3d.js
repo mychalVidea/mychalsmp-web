@@ -545,8 +545,10 @@
         this.drawMesh(this.parts.rSleeve, rArmMat, vp, this.skinTex, 0);
 
         if (this.parts.sword && this.swordTex) {
-          let swMat = M4.multiply(rArmMat, M4.translate(0, -9.2, 1.2));
-          swMat = M4.multiply(swMat, M4.rotX(-0.35));
+          // Pravý Minecraft 3rd-person úchop: jílec v dlani (-9.2), čepel míří DOPŘEDU (+Z) a mírně ven od těla
+          let swMat = M4.multiply(rArmMat, M4.translate(-0.4, -9.2, 2.2));
+          swMat = M4.multiply(swMat, M4.rotX(0.42));
+          swMat = M4.multiply(swMat, M4.rotY(-0.12));
           this.drawMesh(this.parts.sword, swMat, vp, this.swordTex, pose.glintTime);
         }
 
@@ -882,22 +884,162 @@
       }
 
       const showElapsed = Math.max(0, now - (startTime + MORPH_IN_MS));
-      const isLeaning = phase === 'showcase' && showElapsed < LEAN_PHASE_MS;
-      const leanBlend = isLeaning ? Math.sin((showElapsed / LEAN_PHASE_MS) * Math.PI) : 0;
-      const actionElapsed = Math.max(0, showElapsed - LEAN_PHASE_MS);
-      const actionT = actionElapsed / 1000;
+      const actionT = showElapsed / 1000; // 0.0s .. 4.5s
+      const isLeaning = phase === 'showcase' && showElapsed < 1100;
+      const leanBlend = isLeaning ? Math.sin((showElapsed / 1100) * Math.PI) : 0;
 
       if (card) card.classList.toggle('mc-morph-card-lean', isLeaning && leanBlend > 0.2);
 
-      // Stand physically ON TOP of the card border, morph smoothly from exact 2D avatar position
+      // Přirozené stání na horní hraně karty + živé kroky, doskok a výskok při otočce
       const baseScale = Math.max(0.45, rect.width / 46);
       const targetScale = 1.05;
       const scale = baseScale + (targetScale - baseScale) * m;
-
       const standCy = Math.max(125, cardRect.top - 78);
-      const hopY = (phase === 'showcase' && !isLeaning) ? -Math.abs(Math.sin(actionT * 2.6)) * 16 * m : 0;
-      const cx = headCx + leanBlend * 8;
-      const cy = headCy + (standCy - headCy) * m + hopY + leanBlend * 5;
+
+      let stepX = 0;
+      let jumpY = 0;
+      let rotY = 0;
+      let rotX = 0;
+      let headYaw = 0;
+      let headPitch = 0;
+
+      // Poznámka ke znaménkům v M4.rotX: záporné rotX zvedá ruku/nohu DOPŘEDU (+Z)!
+      const breathe = Math.sin(elapsed * 0.0045);
+      let rArmPitch = -0.35 * m + breathe * 0.04;
+      let rArmRoll = -0.08 * m - breathe * 0.03;
+      let lArmPitch = breathe * 0.04;
+      let lArmRoll = 0.08 * m + breathe * 0.03;
+      let rLegPitch = 0, rLegRoll = 0;
+      let lLegPitch = 0, lLegRoll = 0;
+
+      const mouseBiasX = Math.max(-0.38, Math.min(0.38, (mouseX - headCx) / 360));
+      const mouseBiasY = Math.max(-0.22, Math.min(0.22, (mouseY - standCy) / 360));
+
+      if (phase === 'in') {
+        // Vyskočení z 2D hlavy s lehkým obloučkem a dopadem na kartu
+        jumpY = -Math.sin(m * Math.PI) * 18;
+        rotY = m * 0.25;
+        rotX = Math.sin(m * Math.PI) * 0.12;
+        rArmPitch = -0.65 * m;
+        lArmPitch = -0.4 * Math.sin(m * Math.PI);
+      } else if (phase === 'showcase') {
+        if (actionT < 1.1) {
+          // 1. Přirozené rozhlédnutí + opření levou rukou o kartu + tasení Netherite meče
+          const t = actionT / 1.1;
+          stepX = Math.sin(t * Math.PI) * 6;
+          jumpY = leanBlend * 4;
+          rotY = 0.25 + Math.sin(t * Math.PI) * 0.18 + mouseBiasX * 0.3;
+          rotX = 0.12 * leanBlend;
+          headYaw = Math.sin(t * Math.PI * 2) * 0.35 + mouseBiasX * 0.65;
+          headPitch = -0.06 + mouseBiasY * 0.45;
+          lArmPitch = -0.45 * leanBlend;
+          lArmRoll = 0.48 * leanBlend;
+          rArmPitch = -0.35 - 0.55 * easeInOutCubic(t);
+          rArmRoll = -0.14;
+          rLegPitch = -0.14 * leanBlend;
+          lLegPitch = 0.16 * leanBlend;
+        } else if (actionT < 2.15) {
+          // 2. Krok do strany + prudký seknutý úder Netherite mečem s torzí těla!
+          const t = (actionT - 1.1) / 1.05;
+          stepX = Math.sin(t * Math.PI) * 14;
+          const stride = Math.sin(t * Math.PI * 2) * 0.45;
+          rLegPitch = stride;
+          lLegPitch = -stride;
+          lArmPitch = -stride * 0.7;
+
+          if (t < 0.35) {
+            // Nápřah
+            const w = easeInOutCubic(t / 0.35);
+            rotY = 0.25 - w * 0.55;
+            rArmPitch = -0.9 - w * 1.15; // vysoko nad hlavu dopředu (-2.05)
+            rArmRoll = -0.22 * w;
+          } else if (t < 0.65) {
+            // Rychlý švih dolů + zásah karty
+            const s = (t - 0.35) / 0.30;
+            if (lastSwingIdx < 1) {
+              lastSwingIdx = 1;
+              playSwordSlashSfx();
+              triggerCardHitRecoil();
+              fx.spawnSlash(headCx + 24, cardRect.top - 22, 58, false);
+            }
+            rotY = -0.30 + easeOutExpo(s) * 0.85;
+            rotX = Math.sin(s * Math.PI) * 0.18;
+            rArmPitch = -2.05 + easeOutExpo(s) * 1.75; // dolů před sebe (-0.30)
+            rArmRoll = -0.22 + s * 0.38;
+          } else {
+            // Plynulý návrat do střehu
+            const r = (t - 0.65) / 0.35;
+            rotY = 0.55 - r * 0.35;
+            rArmPitch = -0.30 - r * 0.45;
+            rArmRoll = 0.16 - r * 0.28;
+          }
+          headYaw = -rotY * 0.45 + mouseBiasX * 0.4;
+          headPitch = mouseBiasY * 0.35;
+        } else if (actionT < 3.25) {
+          // 3. Jeden svižný akční výskok s 360° otočkou a kritickým sekem (žádné tupé točení dokola!)
+          const t = (actionT - 2.15) / 1.10;
+          const spin = easeInOutCubic(t);
+          jumpY = -Math.sin(t * Math.PI) * 28;
+          rotY = 0.20 + spin * Math.PI * 2;
+          rotX = Math.sin(t * Math.PI) * 0.14;
+          rArmPitch = -1.65 + Math.sin(t * Math.PI) * 0.95;
+          rArmRoll = -0.32;
+          lArmPitch = -0.55 * Math.sin(t * Math.PI);
+          lArmRoll = 0.35 * Math.sin(t * Math.PI);
+          rLegPitch = -0.35 * Math.sin(t * Math.PI);
+          lLegPitch = 0.35 * Math.sin(t * Math.PI);
+
+          if (t >= 0.48 && lastSwingIdx < 2) {
+            lastSwingIdx = 2;
+            playSwordSlashSfx();
+            triggerCardHitRecoil();
+            fx.spawnSlash(headCx - 16, cardRect.top - 28, 62, true);
+          }
+        } else {
+          // 4. Vítězný postoj směrem k uživateli — zvednutý meč, sledování kurzoru, kývnutí
+          const t = Math.min(1, (actionT - 3.25) / 1.25);
+          rotY = 0.20 + mouseBiasX * 0.45;
+          rotX = -0.04;
+          headYaw = mouseBiasX * 0.65;
+          headPitch = Math.sin(t * Math.PI * 2) * 0.08 + mouseBiasY * 0.4;
+          rArmPitch = -1.25 + Math.sin(t * Math.PI * 2) * 0.12;
+          rArmRoll = -0.22;
+          lArmPitch = -0.12 + breathe * 0.05;
+          lArmRoll = 0.12;
+          rLegPitch = -0.06;
+          lLegPitch = 0.06;
+        }
+
+        // Manuální kliknutí uživatele na postavu = okamžitý extra úder
+        if (now < manualSwingEnd) {
+          const mp = 1 - (manualSwingEnd - now) / 380;
+          rArmPitch = -2.05 + Math.sin(mp * Math.PI) * 1.85;
+          rArmRoll = -0.35 + Math.sin(mp * Math.PI) * 0.5;
+          rotX = Math.sin(mp * Math.PI) * 0.16;
+        }
+
+        while (fireworksLaunched < fireworkTimes.length && showElapsed >= fireworkTimes[fireworksLaunched]) {
+          const side = fireworksLaunched % 2 === 0 ? -1 : 1;
+          const fxX = headCx + side * (58 + Math.random() * 44);
+          const fxY = cardRect.top + 4;
+          const targetY = Math.max(48, standCy - 95 - Math.random() * 65);
+          const cA = FIREWORK_PALETTE[fireworksLaunched % FIREWORK_PALETTE.length];
+          const cB = FIREWORK_PALETTE[(fireworksLaunched + 2) % FIREWORK_PALETTE.length];
+          fx.spawnRocket(fxX, fxY, targetY, cA, cB);
+          fireworksLaunched++;
+        }
+      } else {
+        // Plynulé srovnání na 0° a zasunutí zpět do 2D hlavy
+        const outT = Math.min(1, (now - morphOutStart) / MORPH_OUT_MS);
+        const k = 1 - easeInOutCubic(outT);
+        rotY = 0.20 * k;
+        rotX = -0.04 * k;
+        rArmPitch = -0.65 * k;
+        jumpY = -Math.sin(outT * Math.PI) * 12;
+      }
+
+      const cx = headCx + stepX * m;
+      const cy = headCy + (standCy - headCy) * m + jumpY;
 
       glCanvas.style.left = `${cx - glW / 2}px`;
       glCanvas.style.top = `${cy - glH / 2}px`;
@@ -907,79 +1049,6 @@
       hitbox.style.height = '168px';
       hitbox.style.pointerEvents = phase === 'showcase' ? 'auto' : 'none';
 
-      let rotY = 0, rotX = 0;
-      const mouseBiasX = Math.max(-0.28, Math.min(0.28, (mouseX - cx) / 420));
-      const mouseBiasY = Math.max(-0.18, Math.min(0.18, (mouseY - cy) / 420));
-
-      if (phase === 'in') {
-        rotY = m * 0.42;
-        rotX = -0.06 * m;
-      } else if (phase === 'showcase') {
-        if (isLeaning) {
-          rotY = 0.42 + mouseBiasX * 0.8;
-          rotX = 0.14 * leanBlend - mouseBiasY * 0.3;
-        } else {
-          rotY = 0.42 + actionT * 2.35 + mouseBiasX * 0.5;
-          rotX = -0.06 - mouseBiasY * 0.45;
-        }
-      } else {
-        const totalActionT = Math.max(0, (morphOutStart - (startTime + MORPH_IN_MS + LEAN_PHASE_MS)) / 1000);
-        const endRot = 0.42 + totalActionT * 2.35;
-        const nearestFront = Math.round(endRot / (Math.PI * 2)) * Math.PI * 2;
-        const outT = Math.min(1, (now - morphOutStart) / MORPH_OUT_MS);
-        rotY = endRot + (nearestFront - endRot) * easeInOutCubic(outT);
-        rotX = -0.06 * m;
-      }
-
-      // Arm & Leg animations
-      let rArmPitch = 0.35 * m, rArmRoll = -0.14 * m;
-      let lArmPitch = 0, lArmRoll = 0.10 * m;
-      const walkWave = (phase === 'showcase' && !isLeaning) ? Math.sin(actionElapsed * 0.009) * 0.45 * m : 0;
-
-      if (phase === 'showcase') {
-        if (isLeaning) {
-          lArmPitch = 0.55 * leanBlend;
-          lArmRoll = 0.62 * leanBlend;
-          rArmPitch = 0.95 * leanBlend + 0.25;
-          rArmRoll = -0.22 * leanBlend;
-        } else {
-          const swingPeriod = 840;
-          const swingIdx = Math.floor(actionElapsed / swingPeriod);
-          const swingPhase = (actionElapsed % swingPeriod) / swingPeriod;
-
-          if (swingIdx !== lastSwingIdx && swingIdx >= 0) {
-            lastSwingIdx = swingIdx;
-            playSwordSlashSfx();
-            triggerCardHitRecoil();
-            fx.spawnSlash(cx + Math.cos(rotY) * 28, cardRect.top - 16, 56, swingIdx % 2 === 1);
-          }
-
-          if (now < manualSwingEnd) {
-            const mp = 1 - (manualSwingEnd - now) / 380;
-            rArmPitch = 1.75 - Math.sin(mp * Math.PI) * 2.35;
-            rArmRoll = -0.45 * Math.sin(mp * Math.PI);
-          } else if (swingPhase < 0.44) {
-            const sp = swingPhase / 0.44;
-            rArmPitch = 1.55 - Math.sin(sp * Math.PI) * 2.15;
-            rArmRoll = -0.35 * Math.sin(sp * Math.PI);
-          } else {
-            rArmPitch = 0.55 + Math.sin(actionElapsed * 0.007) * 0.14;
-          }
-          lArmPitch = -walkWave;
-        }
-
-        while (fireworksLaunched < fireworkTimes.length && showElapsed >= fireworkTimes[fireworksLaunched]) {
-          const side = fireworksLaunched % 2 === 0 ? -1 : 1;
-          const fxX = cx + side * (58 + Math.random() * 44);
-          const fxY = cardRect.top + 4;
-          const targetY = Math.max(48, cy - 95 - Math.random() * 65);
-          const cA = FIREWORK_PALETTE[fireworksLaunched % FIREWORK_PALETTE.length];
-          const cB = FIREWORK_PALETTE[(fireworksLaunched + 2) % FIREWORK_PALETTE.length];
-          fx.spawnRocket(fxX, fxY, targetY, cA, cB);
-          fireworksLaunched++;
-        }
-      }
-
       if (now < totalEnd) {
         renderer.render({
           scale,
@@ -987,16 +1056,16 @@
           rotY,
           rotX,
           yOffset: 0,
-          headYaw: isLeaning ? mouseBiasX * 0.85 : 0,
-          headPitch: isLeaning ? -mouseBiasY * 0.5 : 0,
+          headYaw,
+          headPitch,
           rArmPitch,
           rArmRoll,
           lArmPitch,
           lArmRoll,
-          rLegPitch: isLeaning ? -0.18 * leanBlend : walkWave,
-          rLegRoll: isLeaning ? -0.08 * leanBlend : 0,
-          lLegPitch: isLeaning ? 0.22 * leanBlend : -walkWave,
-          lLegRoll: isLeaning ? 0.06 * leanBlend : 0,
+          rLegPitch,
+          rLegRoll,
+          lLegPitch,
+          lLegRoll,
           glintTime: elapsed / 1000
         });
       } else {

@@ -46,7 +46,7 @@
   <link rel="preload" as="image" href="imgs/hero-bg-1440.webp"
     imagesrcset="imgs/hero-bg-960.webp 960w, imgs/hero-bg-1440.webp 1440w, imgs/2026-07-03_00.51.06.webp 1920w"
     imagesizes="100vw" fetchpriority="high" />
-  <link rel="stylesheet" href="style.css?v=20261206_ux_v1" />
+  <link rel="stylesheet" href="style.css?v=20261207_net_v3" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -316,6 +316,33 @@
       </button>
     </div>
   </nav>
+
+  <!-- LEGACY .XYZ DOMAIN MIGRATION BANNER (zobrazí se pouze návštěvníkům ze staré domény mychalsmp.xyz) -->
+  <div id="legacy-domain-banner" class="legacy-domain-banner" role="region" aria-label="Upozornění na změnu domény" hidden>
+    <div class="legacy-domain-banner-inner">
+      <div class="legacy-domain-banner-content">
+        <svg class="legacy-domain-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        <span class="legacy-domain-banner-text">
+          Přišel jsi ze staré domény <strong>mychalsmp.xyz</strong>
+          <span class="legacy-domain-sep" aria-hidden="true">·</span>
+          Nový web i herní IP je <strong class="legacy-domain-new">mychalsmp.net</strong>
+          <span class="legacy-domain-sep" aria-hidden="true">·</span>
+          Stará doména končí za <span id="legacy-domain-countdown" class="legacy-domain-countdown tabular-nums">--d --h --m --s</span>
+        </span>
+      </div>
+      <button type="button" id="legacy-domain-dismiss" class="legacy-domain-dismiss" aria-label="Zavřít upozornění">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
 
   <!-- HOME -->
   <section id="tab-home" class="tab-section active">
@@ -6399,7 +6426,7 @@
 
   <script src="nav-liquid-glass.js?v=20261126_switcher_glass_v1" defer></script>
   <script src="switcher-liquid-glass.js?v=20261126_switcher_glass_v14" defer></script>
-  <script src="script.js?v=20261207_net_v2" defer></script>
+  <script src="script.js?v=20261207_net_v3" defer></script>
   <script src="skin-morph-3d.js?v=20261206_morph_v5" defer></script>
 </body>
 

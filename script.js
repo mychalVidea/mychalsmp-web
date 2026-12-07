@@ -6052,4 +6052,109 @@ async function tributeTombstone(btn) {
   }
 }
 
+/* ===================== LEGACY .XYZ DOMAIN MIGRATION BANNER ===================== */
+(function initLegacyDomainBanner() {
+  const NOTICE_KEY = 'mychalsmp_legacy_domain_notice';
+  const DISMISSED_KEY = 'mychalsmp_legacy_domain_dismissed';
+  // Přechodné období 6 měsíců od 7. 12. 2026 -> 7. 6. 2027 00:00 CEST
+  const EXPIRY_TS = new Date('2027-06-07T00:00:00+02:00').getTime();
+
+  function setup() {
+    const banner = document.getElementById('legacy-domain-banner');
+    const countdownEl = document.getElementById('legacy-domain-countdown');
+    const dismissBtn = document.getElementById('legacy-domain-dismiss');
+    if (!banner) return;
+
+    const url = new URL(window.location.href);
+    const hasQueryFlag = url.searchParams.get('from_old_domain') === '1';
+    const host = (window.location.hostname || '').toLowerCase();
+    const isOnXyzHost = host === 'mychalsmp.xyz' || host.endsWith('.mychalsmp.xyz');
+
+    let fromXyzReferrer = false;
+    try {
+      if (document.referrer) {
+        const refHost = new URL(document.referrer).hostname.toLowerCase();
+        fromXyzReferrer = refHost === 'mychalsmp.xyz' || refHost.endsWith('.mychalsmp.xyz');
+      }
+    } catch (_) {}
+
+    if (hasQueryFlag) {
+      url.searchParams.delete('from_old_domain');
+      const cleanUrl = url.pathname + (url.searchParams.toString() ? `?${url.searchParams.toString()}` : '') + url.hash;
+      try {
+        window.history.replaceState(window.history.state, '', cleanUrl);
+      } catch (_) {}
+      try {
+        sessionStorage.setItem(NOTICE_KEY, '1');
+      } catch (_) {}
+    } else if (isOnXyzHost || fromXyzReferrer) {
+      try {
+        sessionStorage.setItem(NOTICE_KEY, '1');
+      } catch (_) {}
+    }
+
+    let shouldShow = false;
+    let isDismissed = false;
+    try {
+      shouldShow = hasQueryFlag || isOnXyzHost || fromXyzReferrer || sessionStorage.getItem(NOTICE_KEY) === '1';
+      isDismissed = sessionStorage.getItem(DISMISSED_KEY) === '1';
+    } catch (_) {
+      shouldShow = hasQueryFlag || isOnXyzHost || fromXyzReferrer;
+    }
+
+    if (!shouldShow || isDismissed) return;
+
+    function syncHeight() {
+      const h = banner.offsetHeight;
+      if (h > 0) {
+        document.documentElement.style.setProperty('--legacy-banner-h', `${h}px`);
+      }
+    }
+
+    function updateCountdown() {
+      if (!countdownEl) return;
+      const diffMs = EXPIRY_TS - Date.now();
+      if (diffMs <= 0) {
+        countdownEl.textContent = '0d 00h 00m 00s';
+        return;
+      }
+      const totalSec = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      countdownEl.textContent = `${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+    }
+
+    banner.hidden = false;
+    document.body.classList.add('has-legacy-domain-banner');
+    updateCountdown();
+    syncHeight();
+
+    const timer = window.setInterval(updateCountdown, 1000);
+    window.addEventListener('resize', syncHeight);
+
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', () => {
+        banner.hidden = true;
+        document.body.classList.remove('has-legacy-domain-banner');
+        document.documentElement.style.removeProperty('--legacy-banner-h');
+        window.clearInterval(timer);
+        window.removeEventListener('resize', syncHeight);
+        try {
+          sessionStorage.setItem(DISMISSED_KEY, '1');
+        } catch (_) {}
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup, { once: true });
+  } else {
+    setup();
+  }
+})();
+
+
 

@@ -19377,6 +19377,134 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* ===================== LEGACY .XYZ DOMAIN MIGRATION BANNER ===================== */
+.legacy-domain-banner {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  z-index: 990;
+  background: rgba(24, 10, 12, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(245, 21, 21, 0.34);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.45);
+  color: #f1f5f9;
+}
+
+.legacy-domain-banner[hidden] {
+  display: none;
+}
+
+body.has-legacy-domain-banner .tab-section {
+  padding-top: calc(var(--nav-h) + var(--legacy-banner-h, 44px));
+}
+
+.legacy-domain-banner-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 10px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.legacy-domain-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.legacy-domain-banner-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #f51515;
+}
+
+.legacy-domain-banner-text {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: #cbd5e1;
+}
+
+.legacy-domain-banner-text strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.legacy-domain-new {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: rgba(10, 103, 229, 0.85);
+  text-underline-offset: 3px;
+}
+
+.legacy-domain-sep {
+  display: inline-block;
+  margin: 0 8px;
+  color: rgba(255, 255, 255, 0.22);
+}
+
+.legacy-domain-countdown {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ff6b6b;
+  letter-spacing: 0.01em;
+}
+
+.legacy-domain-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-spring),
+    color 140ms var(--ease-spring),
+    border-color 140ms var(--ease-spring),
+    transform 100ms var(--ease-spring);
+}
+
+.legacy-domain-dismiss svg {
+  width: 14px;
+  height: 14px;
+}
+
+.legacy-domain-dismiss:hover {
+  background: rgba(245, 21, 21, 0.16);
+  border-color: rgba(245, 21, 21, 0.4);
+  color: #ffffff;
+}
+
+.legacy-domain-dismiss:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+  .legacy-domain-banner-inner {
+    padding: 9px 16px;
+    gap: 10px;
+  }
+
+  .legacy-domain-banner-text {
+    font-size: 0.78rem;
+  }
+
+  .legacy-domain-sep {
+    margin: 0 5px;
+  }
+}
+
 /* Bod 104: Respektování prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
 

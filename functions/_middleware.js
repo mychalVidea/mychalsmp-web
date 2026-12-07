@@ -163,7 +163,15 @@ export async function onRequest(context) {
 
   // 0. 301 přesměrování ze staré domény na kanonickou https://www.mychalsmp.net
   if (host === 'join.mychalsmp.xyz' || host === 'mychalsmp.xyz' || host === 'www.mychalsmp.xyz') {
-    return Response.redirect(`https://www.mychalsmp.net${url.pathname}${url.search}`, 301);
+    const targetUrl = new URL(`https://www.mychalsmp.net${url.pathname}${url.search}`);
+    const ua = context.request.headers.get('user-agent') || '';
+    const isSearchBot = /Googlebot|Bingbot|SeznamBot|OAI-SearchBot|GPTBot|ClaudeBot|PerplexityBot|DuckDuckBot|YandexBot|Slurp|Applebot|Baiduspider|facebookexternalhit|Twitterbot|Discordbot/i.test(ua);
+    // Vyhledávače a link-preview boti dostanou čisté 301 bez query parametru (kvůli SEO).
+    // Běžným prohlížečům předáme příznak pro zobrazení upozornění o konci .xyz domény (script.js jej ihned skryje z URL).
+    if (!isSearchBot && !targetUrl.searchParams.has('from_old_domain')) {
+      targetUrl.searchParams.set('from_old_domain', '1');
+    }
+    return Response.redirect(targetUrl.toString(), 301);
   }
 
   const pathname = url.pathname.toLowerCase();

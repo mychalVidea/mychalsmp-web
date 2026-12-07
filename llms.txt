@@ -1,31 +1,23 @@
 # MYCHAL SMP
 
-> Český a slovenský (CZ/SK) Minecraft Java Edition SMP server (`mychalsmp.xyz`) provozovaný autorem `mychal` (`mychalVidea`). Postavený na čistém Vanilla survivalu bez povinných módů, bez claimů a bez pay-to-win výhod — serverové systémy slouží jen jako praktické ulehčení hry.
+> Český a slovenský (CZ/SK) Minecraft Java Edition SMP server ve stylu DonutSMP na adrese `mychalsmp.xyz` — bez residencí, bez whitelistu a bez pay-to-win, s podporou originálky (auto-login) i warez.
 
-- **Oficiální herní IP:** `mychalsmp.xyz`
-- **Doporučená verze hry:** Minecraft Java Edition `26.3` (plná multi-version podpora `26.1`–`26.3`)
-- **Přístup:** Originální účty (automatické přihlášení bez hesla) i Warez, zcela bez whitelistu
-- **Požadované módy:** Žádné — připojíš se na čisté Vanille
-- **Jazyk a komunita:** Česko-slovenská komunita (CZ/SK), provoz zahájen 3. 6. 2026, hlavní svět SMP běží od 23. 7. 2026
-- **SMP (Hlavní svět):** Klasický Vanilla survival bez claimů a residencí, s trvalým PvP a bez pay-to-win prvků (`/rtp`, `/shop`, `/ah`, `/orders`, `/bounty`, `/duel`).
-- **Permafrost (`/permafrost`):** Oddělený zimní survival režim v arktické tundře s mechanikou tělesné teploty, táborákem základny a nočními bestiemi.
+- **Herní IP adresa:** `mychalsmp.xyz`
+- **Oficiální web:** https://join.mychalsmp.xyz/
+- **Verze Minecraftu:** Java Edition `26.3` (multi-version podpora `26.1`–`26.3`)
+- **Styl hry:** CZ/SK SMP ve stylu DonutSMP (otevřený survival svět bez residencí a bez claimů)
+- **Přístup:** Originální účty (auto-login bez hesla) i warez (heslo), bez whitelistu
+- **Požadované módy:** Žádné (čistá Vanilla), volitelně vlastní launcher SMPClient pro Windows a Linux
+- **Ekonomika & PvP:** Stackovatelné spawnery (až 500× na bloku), dynamický `/shop`, aukce `/ah`, zakázky `/orders`, bazar `/bazar`, odměny `/bounty` a arénové duely `/duel`
+- **Další svět:** Oddělený zimní survival `/permafrost` s tělesnou teplotou a vlastním inventářem
 
-## Důležité stránky
+## Důležité odkazy
 
-- [Domovská stránka MYCHAL SMP](https://join.mychalsmp.xyz/): Přehled serveru, připojovací údaje, herní světy a živý žebříček voterů
-- [Návod k připojení](https://join.mychalsmp.xyz/howto): Jak se připojit do hry na IP `mychalsmp.xyz` (Java 26.3, originální účty i Warez)
-- [SMPClient launcher](https://join.mychalsmp.xyz/launcher): Volitelný multiplatformní launcher pro Windows i Linux s optimalizačními mody a voice chatem
-- [Živé statistiky serveru](https://join.mychalsmp.xyz/statistiky): Online přehled hráčů, odehraných hodin a ekonomiky
-- [Pravidla serveru](https://join.mychalsmp.xyz/rules): Úplná pravidla hry, povolené a zakázané modifikace a zásady ochrany soukromí
-- [Výhody SMP+](https://join.mychalsmp.xyz/smpplus): Kosmetické a QoL výhody podporovatelů bez pay-to-win prvků
-- [Galerie a média](https://join.mychalsmp.xyz/media): Fotky ze světa a komunitní média
-- [Nápady a návrhy](https://join.mychalsmp.xyz/napady): Komunitní návrhy a hlasování o novinkách
-
-## Hlasování a komunita
-
-- [Discord MYCHAL SMP](https://discord.gg/HwZUGWGVD9): Oficiální komunitní Discord server a podpora hráčů
-- [Minecraft-List.cz](https://www.minecraft-list.cz/server/mychalsmp/vote): Hlasování pro MYCHAL SMP každé 2 hodiny
-- [Craftlist.cz](https://craftlist.cz/mychalsmp): Profil a hlasování na portálu Craftlist.cz
-- [MinecraftServery.eu](https://minecraftservery.eu/server/mychal-smp/vote): Profil a hlasování na portálu MinecraftServery.eu
-- [Czech-Craft.eu](https://czech-craft.eu/server/mychal-smp/vote): Profil a hlasování na portálu Czech-Craft.eu
-- [Stav serverů a služeb](https://status.mychalsmp.xyz/): Živá dostupnost SMP, PvP, Voice Chatu a přihlašování
+- [Hlavní stránka MYCHAL SMP](https://join.mychalsmp.xyz/): Připojení, přehled serveru a novinky
+- [Jak se připojit](https://join.mychalsmp.xyz/howto): Návod pro IP `mychalsmp.xyz` (originálka i warez)
+- [SMPClient launcher](https://join.mychalsmp.xyz/launcher): Volitelný launcher s optimalizací FPS a voice chatem
+- [Pravidla serveru](https://join.mychalsmp.xyz/rules): Herní řád a povolené úpravy
+- [Výhody SMP+](https://join.mychalsmp.xyz/smpplus): Kosmetická a QoL podpora serveru bez pay-to-win
+- [Živé statistiky](https://join.mychalsmp.xyz/statistiky): Online hráči, ekonomika a žebříčky
+- [Stav serverů](https://status.mychalsmp.xyz/): Živá dostupnost SMP, PvP a Voice Chatu
+- [Discord](https://discord.gg/HwZUGWGVD9) · [YouTube (@mychalVidea)](https://www.youtube.com/@mychalVidea)

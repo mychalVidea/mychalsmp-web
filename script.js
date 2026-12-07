@@ -372,9 +372,9 @@ function executeTabSwitch(name, updateUrl = true) {
   // Dynamické SEO titulky a canonical URL pro jednotlivé SPA pohledy
   const routeSeo = {
     home: {
-      title: 'MYCHAL SMP — Český a slovenský Minecraft SMP server (mychalsmp.xyz)',
+      title: 'MYCHAL SMP — CZ/SK Minecraft 26.3 SMP ve stylu DonutSMP (mychalsmp.xyz)',
       path: '/',
-      desc: 'MYCHAL SMP (mychalsmp.xyz) je československý Vanilla SMP server pro Minecraft Java 26.3 bez módů, claimů a pay-to-win. Auto-login pro originálky i podpora Warez, zimní svět Permafrost a volitelný SMPClient.'
+      desc: 'MYCHAL SMP (mychalsmp.xyz) je český a slovenský Minecraft Java 26.3 SMP server ve stylu DonutSMP bez residencí a claimů. Podpora originálky (auto-login) i warez, vlastní ekonomika (/shop, /ah, /orders), /duel a stackovatelné spawnery.'
     },
     join: {
       title: 'Jak se připojit na MYCHAL SMP | mychalsmp.xyz',

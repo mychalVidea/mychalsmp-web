@@ -1,12 +1,12 @@
-const BASE_ORIGIN = 'https://join.mychalsmp.xyz';
+const BASE_ORIGIN = 'https://www.mychalsmp.net';
 
 const ROUTE_DEFS = [
   {
     aliases: ['/howto', '/join', '/jakhrat', '/help'],
     tab: 'join',
     path: '/howto',
-    title: 'Jak se připojit na MYCHAL SMP | mychalsmp.xyz',
-    description: 'Návod k připojení na český a slovenský Minecraft Java SMP server mychalsmp.xyz (verze 26.3, podpora 26.1–26.3) bez whitelistu a bez módů.'
+    title: 'Jak se připojit na MYCHAL SMP | mychalsmp.net',
+    description: 'Návod k připojení na český a slovenský Minecraft Java SMP server mychalsmp.net (verze 26.3, podpora 26.1–26.3) bez whitelistu a bez módů.'
   },
   {
     aliases: ['/launcher', '/download', '/klient', '/client', '/smpclient'],
@@ -159,6 +159,13 @@ function applyEdgeSeoRewrite(response, seo) {
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  const host = url.hostname.toLowerCase();
+
+  // 0. 301 přesměrování ze staré domény na kanonickou https://www.mychalsmp.net
+  if (host === 'join.mychalsmp.xyz' || host === 'mychalsmp.xyz' || host === 'www.mychalsmp.xyz') {
+    return Response.redirect(`https://www.mychalsmp.net${url.pathname}${url.search}`, 301);
+  }
+
   const pathname = url.pathname.toLowerCase();
   const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
 

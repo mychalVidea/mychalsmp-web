@@ -372,14 +372,14 @@ function executeTabSwitch(name, updateUrl = true) {
   // Dynamické SEO titulky a canonical URL pro jednotlivé SPA pohledy
   const routeSeo = {
     home: {
-      title: 'MYCHAL SMP — CZ/SK Minecraft 26.3 SMP ve stylu DonutSMP (mychalsmp.xyz)',
+      title: 'MYCHAL SMP — CZ/SK Minecraft 26.3 SMP ve stylu DonutSMP | www.mychalsmp.net',
       path: '/',
-      desc: 'MYCHAL SMP (mychalsmp.xyz) je český a slovenský Minecraft Java 26.3 SMP server ve stylu DonutSMP bez residencí a claimů. Podpora originálky (auto-login) i warez, vlastní ekonomika (/shop, /ah, /orders), /duel a stackovatelné spawnery.'
+      desc: 'MYCHAL SMP (www.mychalsmp.net, herní IP: mychalsmp.net) je český a slovenský Minecraft Java 26.3 SMP server ve stylu DonutSMP bez residencí a claimů. Podpora originálky (auto-login) i warez, vlastní ekonomika (/shop, /ah, /orders), /duel a stackovatelné spawnery.'
     },
     join: {
-      title: 'Jak se připojit na MYCHAL SMP | mychalsmp.xyz',
+      title: 'Jak se připojit na MYCHAL SMP | mychalsmp.net',
       path: '/howto',
-      desc: 'Návod k připojení na český a slovenský Minecraft Java SMP server mychalsmp.xyz (verze 26.3, podpora 26.1–26.3) bez whitelistu a bez módů.'
+      desc: 'Návod k připojení na český a slovenský Minecraft Java SMP server mychalsmp.net (verze 26.3, podpora 26.1–26.3) bez whitelistu a bez módů.'
     },
     launcher: {
       title: 'SMPClient Launcher — Stažení pro Windows & Linux | MYCHAL SMP',
@@ -436,7 +436,7 @@ function executeTabSwitch(name, updateUrl = true) {
   document.title = seoInfo.title;
   const canonicalEl = document.getElementById('canonical-link');
   if (canonicalEl) {
-    canonicalEl.setAttribute('href', 'https://join.mychalsmp.xyz' + seoInfo.path);
+    canonicalEl.setAttribute('href', 'https://www.mychalsmp.net' + seoInfo.path);
   }
   const metaDescEl = document.querySelector('meta[name="description"]');
   if (metaDescEl && seoInfo.desc) {
@@ -720,7 +720,7 @@ function copyIP(event) {
     if (typeof event.preventDefault === 'function') event.preventDefault();
   }
 
-  const ip = 'mychalsmp.xyz';
+  const ip = 'mychalsmp.net';
 
   // 1. Okamžitě najít tlačítko a kontejner pro hmatovou odezvu
   let btnToFeedback = null;
@@ -1923,7 +1923,7 @@ async function checkSmpPlusStatus() {
             </svg>
             <div>
               <strong style="color: #ffffff; display: block; margin-bottom: 4px;">Nemáš propojený Minecraft účet</strong>
-              <p class="smp-manage-desc">Pro získání role na Discordu a správu předplatného SMP+ musíš mít propojený účet. Připoj se na server <strong>mychalsmp.xyz</strong> a napiš do chatu:</p>
+              <p class="smp-manage-desc">Pro získání role na Discordu a správu předplatného SMP+ musíš mít propojený účet. Připoj se na server <strong>mychalsmp.net</strong> a napiš do chatu:</p>
             </div>
           </div>
           <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);">
@@ -2264,7 +2264,7 @@ async function checkMediaStatus() {
           <p>Tvoje žádost o Media Rank byla schválena. Rank je aktivní ve hře i na Discordu.</p>
           <div style="margin-top: 20px; padding: 15px; background: rgba(33, 222, 0, 0.06); border-left: 4px solid var(--green, #21DE00); border-radius: 8px; text-align: left;">
             <strong style="color: var(--green, #21DE00); display: block; margin-bottom: 8px;">UPOZORNĚNÍ:</strong>
-            Pro udržení Media ranku uváděj v popiscích IP <strong>mychalsmp.xyz</strong> a používej hashtag <strong>#mychalsmp</strong>.
+            Pro udržení Media ranku uváděj v popiscích IP <strong>mychalsmp.net</strong> a používej hashtag <strong>#mychalsmp</strong>.
           </div>
         </div>
       `;
@@ -2401,7 +2401,7 @@ function toggleMediaPreviewRank(type) {
     if (badge) {
       badge.innerHTML = `<span class="media-prefix-cam">${UI_ICONS.video}</span><span class="smp-preview-plus">+</span>`;
     }
-    if (msg) msg.textContent = 'Streamujeme projekt na mychalsmp.xyz #mychalsmp';
+    if (msg) msg.textContent = 'Streamujeme projekt na mychalsmp.net #mychalsmp';
   } else {
     if (singleBtn) singleBtn.classList.add('active');
     if (plusBtn) plusBtn.classList.remove('active');
@@ -2409,7 +2409,7 @@ function toggleMediaPreviewRank(type) {
     if (badge) {
       badge.innerHTML = `<span class="media-prefix-cam">${UI_ICONS.video}</span>`;
     }
-    if (msg) msg.textContent = 'Nové video z mychalsmp.xyz je online #mychalsmp';
+    if (msg) msg.textContent = 'Nové video z mychalsmp.net je online #mychalsmp';
   }
 
   updateMediaTogglePill(activeBtn);
@@ -4482,7 +4482,7 @@ function renderOnlinePlayersData(data) {
         <div class="empty-icon">${UI_ICONS.moon}</div>
         <div class="empty-text">
           <h4>Na serveru zrovna nikdo nehraje</h4>
-          <p>Připoj se na <strong>mychalsmp.xyz</strong>.</p>
+          <p>Připoj se na <strong>mychalsmp.net</strong>.</p>
         </div>
         <button type="button" class="btn-copy-ip-mini" onclick="copyIP(event)">
           ${UI_ICONS.copy} <span class="btn-copy-label">Zkopírovat IP</span>

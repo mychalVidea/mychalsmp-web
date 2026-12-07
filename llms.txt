@@ -1,9 +1,9 @@
 # MYCHAL SMP
 
-> Český a slovenský (CZ/SK) Minecraft Java Edition SMP server ve stylu DonutSMP na adrese `mychalsmp.xyz` — bez residencí, bez whitelistu a bez pay-to-win, s podporou originálky (auto-login) i warez.
+> Český a slovenský (CZ/SK) Minecraft Java Edition SMP server ve stylu DonutSMP (web https://www.mychalsmp.net/, herní IP `mychalsmp.net`) — bez residencí, bez whitelistu a bez pay-to-win, s podporou originálky (auto-login) i warez.
 
-- **Herní IP adresa:** `mychalsmp.xyz`
-- **Oficiální web:** https://join.mychalsmp.xyz/
+- **Herní IP adresa:** `mychalsmp.net` *(přechodně funguje i `mychalsmp.xyz`)*
+- **Oficiální web:** https://www.mychalsmp.net/
 - **Verze Minecraftu:** Java Edition `26.3` (multi-version podpora `26.1`–`26.3`)
 - **Styl hry:** CZ/SK SMP ve stylu DonutSMP (otevřený survival svět bez residencí a bez claimů)
 - **Přístup:** Originální účty (auto-login bez hesla) i warez (heslo), bez whitelistu
@@ -13,11 +13,11 @@
 
 ## Důležité odkazy
 
-- [Hlavní stránka MYCHAL SMP](https://join.mychalsmp.xyz/): Připojení, přehled serveru a novinky
-- [Jak se připojit](https://join.mychalsmp.xyz/howto): Návod pro IP `mychalsmp.xyz` (originálka i warez)
-- [SMPClient launcher](https://join.mychalsmp.xyz/launcher): Volitelný launcher s optimalizací FPS a voice chatem
-- [Pravidla serveru](https://join.mychalsmp.xyz/rules): Herní řád a povolené úpravy
-- [Výhody SMP+](https://join.mychalsmp.xyz/smpplus): Kosmetická a QoL podpora serveru bez pay-to-win
-- [Živé statistiky](https://join.mychalsmp.xyz/statistiky): Online hráči, ekonomika a žebříčky
+- [Hlavní stránka MYCHAL SMP](https://www.mychalsmp.net/): Připojení, přehled serveru a novinky
+- [Jak se připojit](https://www.mychalsmp.net/howto): Návod pro IP `mychalsmp.net` (originálka i warez)
+- [SMPClient launcher](https://www.mychalsmp.net/launcher): Volitelný launcher s optimalizací FPS a voice chatem
+- [Pravidla serveru](https://www.mychalsmp.net/rules): Herní řád a povolené úpravy
+- [Výhody SMP+](https://www.mychalsmp.net/smpplus): Kosmetická a QoL podpora serveru bez pay-to-win
+- [Živé statistiky](https://www.mychalsmp.net/statistiky): Online hráči, ekonomika a žebříčky
 - [Stav serverů](https://status.mychalsmp.xyz/): Živá dostupnost SMP, PvP a Voice Chatu
 - [Discord](https://discord.gg/HwZUGWGVD9) · [YouTube (@mychalVidea)](https://www.youtube.com/@mychalVidea)

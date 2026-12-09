@@ -46,7 +46,7 @@
   <link rel="preload" as="image" href="imgs/hero-bg-1440.webp"
     imagesrcset="imgs/hero-bg-960.webp 960w, imgs/hero-bg-1440.webp 1440w, imgs/2026-07-03_00.51.06.webp 1920w"
     imagesizes="100vw" fetchpriority="high" />
-  <link rel="stylesheet" href="style.css?v=20261209_mobile_v1" />
+  <link rel="stylesheet" href="style.css?v=20261209_mobile_v2" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -138,7 +138,7 @@
     <div class="nav-inner">
       <a href="#" class="nav-logo" onclick="showTab('home'); return false;">
         <img src="imgs/logo-80.webp?v=20261205_perf" alt="MYCHAL SMP Logo" class="nav-logo-img" width="36" height="36" decoding="async" />
-        <span class="nav-logo-text">MYCHAL <span class="nav-logo-accent">SMP</span></span>
+        <span class="nav-logo-text"><span class="nav-logo-accent">MYCHAL</span> SMP</span>
       </a>
       <div class="nav-links">
         <div class="nav-indicator" id="nav-active-pill" aria-hidden="true"></div>
@@ -453,40 +453,36 @@
       <div class="container">
         <div class="stats-row">
           <div class="stat-card">
-            <img src="imgs/icons/minecraft-world-icon-14.webp?v=20261205_perf" alt="World" class="stat-card-icon" width="32"
-              height="32" decoding="async">
+            <img src="imgs/icons/stat-world.webp?v=20261209_stats_v5" alt="Svět" class="stat-card-icon stat-card-icon--world" width="34"
+              height="34" decoding="async">
             <span class="stat-num" id="stat-whitelist" data-target="100">100+</span>
             <span class="stat-label">Návštěvníků</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-card">
-            <img src="imgs/icons/Discord2.webp?v=20261205_perf" alt="Discord" class="stat-card-icon stat-card-icon--discord" width="32"
-              height="32" decoding="async">
+            <img src="imgs/icons/stat-discord.webp?v=20261209_stats_v5" alt="Discord" class="stat-card-icon stat-card-icon--discord" width="34"
+              height="34" decoding="async">
             <span class="stat-num" id="stat-discord" data-target="300">300+</span>
             <span class="stat-label">Discord členů</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-card">
-            <img src="imgs/icons/trophy.webp?v=20261205_perf" alt="Trophy" class="stat-card-icon" width="32" height="32" decoding="async">
+            <img src="imgs/icons/stat-playtime.webp?v=20261209_stats_v5" alt="Odehraný čas" class="stat-card-icon stat-card-icon--playtime" width="34"
+              height="34" decoding="async">
             <span class="stat-num" id="stat-playtime" data-target="1500">1.5k+</span>
             <span class="stat-label">Odehraných hodin</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-card">
-            <img src="imgs/icons/Heart.webp?v=20261205_perf" alt="Heart" class="stat-card-icon" width="32" height="32" decoding="async">
+            <img src="imgs/icons/stat-deaths.webp?v=20261209_stats_v5" alt="Úmrtí" class="stat-card-icon stat-card-icon--deaths" width="34"
+              height="34" decoding="async">
             <span class="stat-num" id="stat-deaths" data-target="100">100</span>
             <span class="stat-label">Úmrtí</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-card">
-            <svg class="ui-icon-svg stat-card-icon" style="color: #21DE00; width: 32px; height: 32px;"
-              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <circle cx="8" cy="8" r="6" />
-              <path d="M18.09 10.37A6 6 0 1 1 10.34 18" />
-              <path d="M7 6h1v4" />
-              <path d="m16.71 13.88.7.71-2.82 2.82" />
-            </svg>
+            <img src="imgs/icons/stat-money.webp?v=20261209_stats_v5" alt="Peníze" class="stat-card-icon stat-card-icon--money" width="34"
+              height="34" decoding="async">
             <span class="stat-num" id="stat-money" data-target="644000000" style="color: #21DE00;">$644M</span>
             <span class="stat-label">Peněz</span>
           </div>
@@ -6420,7 +6416,6 @@
     </div>
 
     <div class="mobile-sheet-links">
-      <button type="button" class="mobile-sheet-subbtn" id="btn-nav-modtest" onclick="showTab('modtest'); closeMobileMoreSheet();">Nábor</button>
       <button type="button" class="mobile-sheet-subbtn" id="btn-nav-privacy" onclick="showTab('privacy'); closeMobileMoreSheet();">Soukromí</button>
       <button type="button" class="mobile-sheet-subbtn" id="btn-nav-terms" onclick="showTab('terms'); closeMobileMoreSheet();">Podmínky</button>
       <a href="https://discord.gg/HwZUGWGVD9" target="_blank" rel="noopener noreferrer" class="mobile-sheet-sublink">Discord</a>

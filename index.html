@@ -46,7 +46,7 @@
   <link rel="preload" as="image" href="imgs/hero-bg-1440.webp"
     imagesrcset="imgs/hero-bg-960.webp 960w, imgs/hero-bg-1440.webp 1440w, imgs/2026-07-03_00.51.06.webp 1920w"
     imagesizes="100vw" fetchpriority="high" />
-  <link rel="stylesheet" href="style.css?v=20261209_mcservery_v1" />
+  <link rel="stylesheet" href="style.css?v=20261209_mobile_v1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -131,6 +131,7 @@
 </head>
 
 <body>
+  <a href="#tab-home" class="skip-to-content" onclick="const active=document.querySelector('.tab-section.active'); if(active){active.setAttribute('tabindex','-1');active.focus();}">Přejít na hlavní obsah</a>
 
   <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
@@ -229,6 +230,29 @@
       <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
         <span></span><span></span><span></span>
       </button>
+      <div class="mobile-nav-actions">
+        <button type="button" class="mobile-nav-ip-btn" id="mobile-nav-ip-btn" onclick="copyMobileNavIp(this)" aria-label="Zkopírovat herní IP mychalsmp.net">
+          <svg class="ui-icon-svg ui-icon-svg--xs mobile-ip-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <svg class="ui-icon-svg ui-icon-svg--xs mobile-ip-check-icon" viewBox="0 0 24 24" fill="none" stroke="#21DE00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span class="mobile-nav-ip-label">mychalsmp.net</span>
+        </button>
+        <button type="button" class="mobile-nav-menu-btn" id="mobile-nav-menu-btn" onclick="toggleMobileMoreSheet()" aria-label="Otevřít mobilní navigaci" aria-expanded="false" aria-controls="mobile-more-sheet">
+          <svg class="ui-icon-svg mobile-menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="ui-icon-svg mobile-menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
     </div>
     <div class="mobile-menu" id="mobile-menu">
       <button class="nav-link" id="top-nav-home" onclick="showTab('home');toggleMenu()">
@@ -6254,9 +6278,10 @@
     </div>
   </footer>
 
-  <!-- MOBILE BOTTOM NAVIGATION -->
-  <div class="bottom-nav" id="bottom-nav">
-    <button class="bottom-nav-item active" id="btn-nav-home" onclick="showTab('home')">
+  <!-- MOBILE BOTTOM NAVIGATION (5 thumb-friendly primary items + More Sheet) -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Mobilní navigace">
+    <div class="bottom-nav-indicator" id="bottom-nav-indicator" aria-hidden="true"></div>
+    <button type="button" class="bottom-nav-item active" id="btn-nav-home" aria-current="page" onclick="showTab('home')">
       <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -6264,16 +6289,7 @@
       </svg>
       <span>Domů</span>
     </button>
-    <button class="bottom-nav-item" id="btn-nav-launcher" onclick="showTab('launcher')">
-      <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-        <polyline points="7 10 12 15 17 10" />
-        <line x1="12" y1="15" x2="12" y2="3" />
-      </svg>
-      <span>SMPClient</span>
-    </button>
-    <button class="bottom-nav-item" id="btn-nav-join" onclick="showTab('join')">
+    <button type="button" class="bottom-nav-item" id="btn-nav-join" onclick="showTab('join')">
       <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="10" />
@@ -6281,7 +6297,7 @@
       </svg>
       <span>Připojit</span>
     </button>
-    <button class="bottom-nav-item" id="btn-nav-smp-plus" onclick="showTab('smp-plus')">
+    <button type="button" class="bottom-nav-item bottom-nav-item--smp" id="btn-nav-smp-plus" onclick="showTab('smp-plus')">
       <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M2 5l3.5 11a1 1 0 0 0 1 .5h11a1 1 0 0 0 1-.5L22 5l-5.5 4.5L12 3 7.5 9.5 2 5z" />
@@ -6289,53 +6305,126 @@
       </svg>
       <span>SMP+</span>
     </button>
-    <button class="bottom-nav-item" id="btn-nav-stats" onclick="showTab('stats')">
+    <button type="button" class="bottom-nav-item" id="btn-nav-stats" onclick="showTab('stats')">
       <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="18" y1="20" x2="18" y2="9" />
         <line x1="12" y1="20" x2="12" y2="4" />
         <line x1="6" y1="20" x2="6" y2="14" />
       </svg>
-      <span>Stats</span>
+      <span>Statistiky</span>
     </button>
-    <button class="bottom-nav-item" id="btn-nav-napady" onclick="showTab('napady')">
+    <button type="button" class="bottom-nav-item" id="btn-nav-more" aria-expanded="false" aria-controls="mobile-more-sheet" onclick="toggleMobileMoreSheet()">
       <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9 18h6" />
-        <path d="M10 22h4" />
-        <path d="M12 2a7 7 0 0 0-4.5 12.3c.6.6.9 1.4 1 2.2h7c.1-.8.4-1.6 1-2.2A7 7 0 0 0 12 2z" />
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
       </svg>
-      <span>Nápady</span>
+      <span>Více</span>
     </button>
-    <button class="bottom-nav-item" id="btn-nav-bugs" onclick="showTab('bugs')">
-      <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect width="8" height="14" x="8" y="6" rx="4" />
-        <path d="m19 7-3 2" />
-        <path d="m5 7 3 2" />
-        <path d="m19 19-3-2" />
-        <path d="m5 19 3-2" />
-        <path d="M20 13h-4" />
-        <path d="M4 13h4" />
-      </svg>
-      <span>Bugy</span>
-    </button>
-    <button class="bottom-nav-item" id="btn-nav-media" onclick="showTab('media')">
-      <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2" y="5" width="13" height="14" rx="3" />
-        <path d="m15 10 5.5-3.5a1 1 0 0 1 1.5.85v9.3a1 1 0 0 1-1.5.85L15 14" />
-      </svg>
-      <span>Media</span>
-    </button>
-    <button class="bottom-nav-item" id="btn-nav-rules" onclick="showTab('rules')">
-      <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <polyline points="9 12 11 14 15 10" />
-      </svg>
-      <span>Pravidla</span>
-    </button>
+  </nav>
+
+  <!-- MOBILE MORE NAVIGATION SHEET -->
+  <div class="mobile-sheet-backdrop" id="mobile-more-backdrop" onclick="closeMobileMoreSheet()" aria-hidden="true"></div>
+  <div class="mobile-more-sheet" id="mobile-more-sheet" role="dialog" aria-modal="true" aria-labelledby="mobile-sheet-title" aria-hidden="true">
+    <div class="mobile-sheet-grab" aria-hidden="true"></div>
+    <div class="mobile-sheet-header">
+      <div class="mobile-sheet-title-wrap">
+        <span class="mobile-sheet-eyebrow">Navigace serveru</span>
+        <h2 class="mobile-sheet-title" id="mobile-sheet-title">Další sekce</h2>
+      </div>
+      <button type="button" class="mobile-sheet-close" onclick="closeMobileMoreSheet()" aria-label="Zavřít navigaci">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-sheet-grid">
+      <button type="button" class="mobile-sheet-item" id="btn-nav-launcher" onclick="showTab('launcher'); closeMobileMoreSheet();">
+        <span class="mobile-sheet-icon">
+          <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="4" />
+            <line x1="6" y1="12" x2="10" y2="12" />
+            <line x1="8" y1="10" x2="8" y2="14" />
+            <circle cx="15" cy="11" r=".5" fill="currentColor" />
+            <circle cx="17.5" cy="13" r=".5" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="mobile-sheet-text">
+          <strong>SMPClient</strong>
+          <small>Launcher pro PC</small>
+        </span>
+      </button>
+
+      <button type="button" class="mobile-sheet-item" id="btn-nav-napady" onclick="showTab('napady'); closeMobileMoreSheet();">
+        <span class="mobile-sheet-icon">
+          <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18h6" />
+            <path d="M10 22h4" />
+            <path d="M12 2a7 7 0 0 0-4.5 12.3c.6.6.9 1.4 1 2.2h7c.1-.8.4-1.6 1-2.2A7 7 0 0 0 12 2z" />
+          </svg>
+        </span>
+        <span class="mobile-sheet-text">
+          <strong>Nápady</strong>
+          <small>Návrhy komunity</small>
+        </span>
+      </button>
+
+      <button type="button" class="mobile-sheet-item" id="btn-nav-bugs" onclick="showTab('bugs'); closeMobileMoreSheet();">
+        <span class="mobile-sheet-icon">
+          <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="8" height="14" x="8" y="6" rx="4" />
+            <path d="m19 7-3 2" />
+            <path d="m5 7 3 2" />
+            <path d="m19 19-3-2" />
+            <path d="m5 19 3-2" />
+            <path d="M20 13h-4" />
+            <path d="M4 13h4" />
+          </svg>
+        </span>
+        <span class="mobile-sheet-text">
+          <strong>Bugy &amp; Unban</strong>
+          <small>Nahlášení chyby</small>
+        </span>
+      </button>
+
+      <button type="button" class="mobile-sheet-item" id="btn-nav-media" onclick="showTab('media'); closeMobileMoreSheet();">
+        <span class="mobile-sheet-icon">
+          <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="13" height="14" rx="3" />
+            <path d="m15 10 5.5-3.5a1 1 0 0 1 1.5.85v9.3a1 1 0 0 1-1.5.85L15 14" />
+          </svg>
+        </span>
+        <span class="mobile-sheet-text">
+          <strong>Media</strong>
+          <small>Tvůrci &amp; ranky</small>
+        </span>
+      </button>
+
+      <button type="button" class="mobile-sheet-item mobile-sheet-item--wide" id="btn-nav-rules" onclick="showTab('rules'); closeMobileMoreSheet();">
+        <span class="mobile-sheet-icon">
+          <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <polyline points="9 12 11 14 15 10" />
+          </svg>
+        </span>
+        <span class="mobile-sheet-text">
+          <strong>Pravidla serveru</strong>
+          <small>Fair-play a herní řád</small>
+        </span>
+      </button>
+    </div>
+
+    <div class="mobile-sheet-links">
+      <button type="button" class="mobile-sheet-subbtn" id="btn-nav-modtest" onclick="showTab('modtest'); closeMobileMoreSheet();">Nábor</button>
+      <button type="button" class="mobile-sheet-subbtn" id="btn-nav-privacy" onclick="showTab('privacy'); closeMobileMoreSheet();">Soukromí</button>
+      <button type="button" class="mobile-sheet-subbtn" id="btn-nav-terms" onclick="showTab('terms'); closeMobileMoreSheet();">Podmínky</button>
+      <a href="https://discord.gg/HwZUGWGVD9" target="_blank" rel="noopener noreferrer" class="mobile-sheet-sublink">Discord</a>
+    </div>
   </div>
 
   <!-- Submit Idea Modal -->
@@ -6444,7 +6533,7 @@
 
   <script src="nav-liquid-glass.js?v=20261126_switcher_glass_v1" defer></script>
   <script src="switcher-liquid-glass.js?v=20261126_switcher_glass_v14" defer></script>
-  <script src="script.js?v=20261207_net_v3" defer></script>
+  <script src="script.js?v=20261209_mobile_v1" defer></script>
   <script src="skin-morph-3d.js?v=20261206_morph_v5" defer></script>
 </body>
 

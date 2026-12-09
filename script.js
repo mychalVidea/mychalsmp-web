@@ -283,8 +283,11 @@ function executeTabSwitch(name, updateUrl = true) {
     s.classList.remove('active');
   });
 
-  // Remove active state from all nav links (both desktop and mobile bottom)
-  document.querySelectorAll('.nav-link, .bottom-nav-item').forEach(b => b.classList.remove('active'));
+  // Remove active state from all nav links (both desktop, mobile bottom, and more sheet)
+  document.querySelectorAll('.nav-link, .bottom-nav-item, .mobile-sheet-item, .mobile-sheet-subbtn').forEach(b => {
+    b.classList.remove('active');
+    b.removeAttribute('aria-current');
+  });
 
   const section = document.getElementById('tab-' + name);
   if (section) {
@@ -298,11 +301,29 @@ function executeTabSwitch(name, updateUrl = true) {
   const desktopBtn = document.getElementById('tab-btn-' + name);
   const topMobileBtn = document.getElementById('top-nav-' + name);
   const bottomNavBtn = document.getElementById('btn-nav-' + name);
-  if (desktopBtn) desktopBtn.classList.add('active');
-  if (topMobileBtn) topMobileBtn.classList.add('active');
-  if (bottomNavBtn) bottomNavBtn.classList.add('active');
+  if (desktopBtn) {
+    desktopBtn.classList.add('active');
+    desktopBtn.setAttribute('aria-current', 'page');
+  }
+  if (topMobileBtn) {
+    topMobileBtn.classList.add('active');
+    topMobileBtn.setAttribute('aria-current', 'page');
+  }
+  if (bottomNavBtn) {
+    bottomNavBtn.classList.add('active');
+    bottomNavBtn.setAttribute('aria-current', 'page');
+  }
+
+  // Highlight "Více" slot when an overflow/secondary tab is active on mobile
+  const primaryMobileTabs = new Set(['home', 'join', 'smp-plus', 'stats']);
+  const moreBtn = document.getElementById('btn-nav-more');
+  if (moreBtn && !primaryMobileTabs.has(name)) {
+    moreBtn.classList.add('active');
+    moreBtn.setAttribute('aria-current', 'page');
+  }
 
   updateMainNavPill(desktopBtn);
+  updateMobileBottomNavIndicator();
 
   window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 
@@ -449,12 +470,84 @@ function executeTabSwitch(name, updateUrl = true) {
   }, 150);
 }
 
-// ---- MOBILE MENU ----
+// ---- MOBILE MENU & BOTTOM SHEET ----
 function toggleMenu() {
   const ham = document.getElementById('hamburger');
   const menu = document.getElementById('mobile-menu');
-  ham.classList.toggle('open');
-  menu.classList.toggle('open');
+  if (ham) ham.classList.toggle('open');
+  if (menu) menu.classList.toggle('open');
+}
+
+function updateMobileBottomNavIndicator() {
+  const nav = document.getElementById('bottom-nav');
+  const indicator = document.getElementById('bottom-nav-indicator');
+  if (!nav || !indicator) return;
+  const navRect = nav.getBoundingClientRect();
+  if (navRect.width <= 0) return;
+
+  const activeItem = nav.querySelector('.bottom-nav-item.active');
+  if (!activeItem) {
+    indicator.style.opacity = '0';
+    return;
+  }
+
+  const itemRect = activeItem.getBoundingClientRect();
+  const x = itemRect.left - navRect.left + 4;
+  const w = Math.max(36, itemRect.width - 8);
+  indicator.style.width = `${w}px`;
+  indicator.style.transform = `translate3d(${x}px, 0, 0)`;
+  indicator.style.opacity = '1';
+}
+
+function setMobileMoreSheetOpen(open) {
+  const sheet = document.getElementById('mobile-more-sheet');
+  const backdrop = document.getElementById('mobile-more-backdrop');
+  const triggerBottom = document.getElementById('btn-nav-more');
+  const triggerTop = document.getElementById('mobile-nav-menu-btn');
+  if (!sheet || !backdrop) return;
+
+  sheet.classList.toggle('open', open);
+  backdrop.classList.toggle('open', open);
+  sheet.setAttribute('aria-hidden', open ? 'false' : 'true');
+  backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (triggerBottom) triggerBottom.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (triggerTop) {
+    triggerTop.classList.toggle('is-open', open);
+    triggerTop.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  document.body.classList.toggle('mobile-sheet-open', open);
+
+  if (open) {
+    const firstItem = sheet.querySelector('.mobile-sheet-item.active') || sheet.querySelector('.mobile-sheet-item');
+    if (firstItem) {
+      requestAnimationFrame(() => firstItem.focus({ preventScroll: true }));
+    }
+  }
+}
+
+function toggleMobileMoreSheet() {
+  const sheet = document.getElementById('mobile-more-sheet');
+  if (!sheet) return;
+  setMobileMoreSheetOpen(!sheet.classList.contains('open'));
+}
+
+function closeMobileMoreSheet() {
+  setMobileMoreSheetOpen(false);
+}
+
+let mobileNavIpTimer = null;
+function copyMobileNavIp(btn) {
+  copyTextToClipboard('mychalsmp.net').then(() => {
+    if (!btn) return;
+    const label = btn.querySelector('.mobile-nav-ip-label');
+    btn.classList.add('is-copied');
+    if (label) label.textContent = 'Zkopírováno';
+    if (mobileNavIpTimer) clearTimeout(mobileNavIpTimer);
+    mobileNavIpTimer = setTimeout(() => {
+      btn.classList.remove('is-copied');
+      if (label) label.textContent = 'mychalsmp.net';
+    }, 1800);
+  });
 }
 
 // ---- UNIVERSAL CLIPBOARD COPY HELPER (SECURE CONTEXT + FILE:/// FALLBACK) ----
@@ -1674,9 +1767,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Init SMP Tier position & window resize listener
   selectSmpTier(currentSmpTier);
+  updateMobileBottomNavIndicator();
   window.addEventListener('resize', () => {
     updateTierSliderPosition();
+    updateMobileBottomNavIndicator();
   }, { passive: true });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeMobileMoreSheet();
+    }
+  });
 
   // Trigger transition for default active tab
   const activeTab = document.querySelector('.tab-section.active');

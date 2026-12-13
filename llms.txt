@@ -10,6 +10,7 @@
 - **Požadované módy:** Žádné (čistá Vanilla), volitelně vlastní launcher SMPClient pro Windows a Linux
 - **Ekonomika & PvP:** Stackovatelné spawnery (až 500× na bloku), dynamický `/shop`, aukce `/ah`, zakázky `/orders`, bazar `/bazar`, odměny `/bounty` a arénové duely `/duel`
 - **Další svět:** Oddělený zimní survival `/permafrost` s tělesnou teplotou a vlastním inventářem
+- **Oficiální web:** https://www.mychalsmp.net/ *(web běží pouze na subdoméně `www.`, holá doména `mychalsmp.net` slouží čistě jako herní IP pro Minecraft)*
 
 ## Důležité odkazy
 

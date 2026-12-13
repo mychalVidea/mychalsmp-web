@@ -338,6 +338,10 @@ function executeTabSwitch(name, updateUrl = true) {
     document.body.classList.remove('has-dot-grid');
   }
 
+  if (typeof window.syncAmbientPlasmaTabs === 'function') {
+    window.syncAmbientPlasmaTabs(name);
+  }
+
   if (name === 'media') {
     checkMediaStatus();
   } else if (name === 'napady') {

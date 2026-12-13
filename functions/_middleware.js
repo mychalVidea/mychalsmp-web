@@ -6,7 +6,7 @@ const ROUTE_DEFS = [
     tab: 'join',
     path: '/howto',
     title: 'Jak se připojit na MYCHAL SMP | mychalsmp.net',
-    description: 'Návod k připojení na český a slovenský Minecraft Java SMP server mychalsmp.net (verze 26.3, podpora 26.1–26.3) bez whitelistu a bez módů.'
+    description: 'Návod k připojení na český a slovenský Minecraft Java SMP server mychalsmp.net (verze 26.3, podpora 26.1–26.4) bez whitelistu a bez módů.'
   },
   {
     aliases: ['/launcher', '/download', '/klient', '/client', '/smpclient'],

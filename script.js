@@ -400,7 +400,7 @@ function executeTabSwitch(name, updateUrl = true) {
     join: {
       title: 'Jak se připojit na MYCHAL SMP | mychalsmp.net',
       path: '/howto',
-      desc: 'Návod k připojení na český a slovenský Minecraft Java SMP server mychalsmp.net (verze 26.3, podpora 26.1–26.3) bez whitelistu a bez módů.'
+      desc: 'Návod k připojení na český a slovenský Minecraft Java SMP server mychalsmp.net (verze 26.3, podpora 26.1–26.4) bez whitelistu a bez módů.'
     },
     launcher: {
       title: 'SMPClient Launcher — Stažení pro Windows & Linux | MYCHAL SMP',

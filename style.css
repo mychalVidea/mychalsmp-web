@@ -9799,11 +9799,69 @@ body:has(#tab-napady.active) footer.footer {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 4px 12px 4px 4px;
+  padding: 4px;
   border-radius: 999px;
   white-space: nowrap;
   flex-shrink: 0;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ideas-logout-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+
+.ideas-logout-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition: color 180ms var(--ease-spring),
+    background-color 180ms var(--ease-spring),
+    border-color 180ms var(--ease-spring),
+    transform 100ms var(--ease-spring),
+    opacity 180ms var(--ease-spring);
+}
+
+.ideas-logout-btn .logout-arrow {
+  transition: transform 180ms var(--ease-spring);
+}
+
+.ideas-logout-btn:hover:not(:disabled) {
+  color: var(--red);
+  background: rgba(245, 21, 21, 0.12);
+  border-color: rgba(245, 21, 21, 0.24);
+}
+
+.ideas-logout-btn:hover:not(:disabled) .logout-arrow {
+  transform: translateX(2px);
+}
+
+.ideas-logout-btn:focus-visible {
+  outline: none;
+  color: var(--red);
+  border-color: rgba(245, 21, 21, 0.45);
+  box-shadow: 0 0 0 2px rgba(245, 21, 21, 0.22);
+}
+
+.ideas-logout-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.ideas-logout-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .ideas-user-avatar-sm {
@@ -19221,6 +19279,11 @@ body {
 
   .ideas-user-badge-sm {
     flex-shrink: 0;
+  }
+
+  .ideas-logout-btn {
+    min-width: 40px;
+    min-height: 40px;
   }
 
   .ideas-inline-input-wrapper {

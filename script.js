@@ -122,7 +122,8 @@ const UI_ICONS = {
   copy: '<svg class="ui-icon-svg ui-icon-svg--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
   gem: '<svg class="ui-icon-svg ui-icon-svg--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>',
   candle: '<svg class="ui-icon-svg ui-icon-svg--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1.5 2 3 3.8 3 6a3 3 0 1 1-6 0c0-2.2 1.5-4 3-6Z"/><rect x="9" y="12" width="6" height="10" rx="1"/></svg>',
-  question: '<svg class="ui-icon-svg ui-icon-svg--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+  question: '<svg class="ui-icon-svg ui-icon-svg--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  logout: '<svg class="ui-icon-svg ui-icon-svg--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><g class="logout-arrow"><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></g></svg>'
 };
 
 const APPLE_SPRING_EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
@@ -1927,9 +1928,38 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// ---- DISCORD LOGIN ----
+// ---- DISCORD LOGIN & LOGOUT ----
 function loginViaDiscord() {
   window.location.href = 'https://api.6767111.xyz/api/auth/discord?from=' + encodeURIComponent(window.location.href);
+}
+
+async function logoutFromWeb(btn) {
+  if (btn) btn.disabled = true;
+  const authHeaders = getAuthHeaders();
+
+  try {
+    if (authHeaders.Authorization) {
+      await napadyApiFetch('/api/auth/logout', {
+        method: 'POST',
+        headers: authHeaders
+      }, 4000);
+    }
+  } catch (err) {
+    console.warn('Logout request failed, clearing local session anyway:', err);
+  }
+
+  localStorage.removeItem('auth_token');
+  currentIdeasData = null;
+
+  await loadIdeasTab();
+  showInlineFeedback(getIdeasFeedbackAnchor(), 'Byl jsi odhlášen.', 'info');
+
+  if (document.getElementById('media-login-box') && typeof checkMediaStatus === 'function') {
+    checkMediaStatus();
+  }
+  if (document.getElementById('smp-manage-content') && typeof checkSmpPlusStatus === 'function') {
+    checkSmpPlusStatus();
+  }
 }
 
 // ---- GET AUTH HEADERS ----
@@ -3244,6 +3274,14 @@ async function loadIdeasTab() {
             <span class="ideas-user-name-sm">${escapeHtml(u.username)}</span>
             <span class="ideas-user-badge-sm">${UI_ICONS.star} ${escapeHtml(u.points)}</span>
             ${u.isMajitel ? `<span style="color:#f59e0b; display:inline-flex; align-items:center; margin-left:2px;" title="Majitel">${UI_ICONS.crown}</span>` : ''}
+            <span class="ideas-logout-divider" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="ideas-logout-btn"
+              onclick="logoutFromWeb(this)"
+              aria-label="Odhlásit se"
+              title="Odhlásit se"
+            >${UI_ICONS.logout}</button>
           </div>
           <div class="ideas-inline-input-wrapper">
             <input 

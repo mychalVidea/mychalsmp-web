@@ -46,7 +46,7 @@
   <link rel="preload" as="image" href="imgs/hero-bg-1440.webp"
     imagesrcset="imgs/hero-bg-960.webp 960w, imgs/hero-bg-1440.webp 1440w, imgs/2026-07-03_00.51.06.webp 1920w"
     imagesizes="100vw" fetchpriority="high" />
-  <link rel="stylesheet" href="style.css?v=20261219_logout_v1" />
+  <link rel="stylesheet" href="style.css?v=20261221_frost_v6" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -447,6 +447,84 @@
         <div class="scroll-arrow"></div>
       </div>
     </div>
+
+    <!-- INTERACTIVE WINTER FROST REVEAL (Main Page · Auto-expires 1. 1. 2027) -->
+    <section class="frost-promo-band" data-promo-band aria-label="Vánoční promokód na 20 % slevu">
+      <div class="container">
+        <div class="frost-promo-card" data-promo-scratch data-promo-code="VANOCE" data-revealed="false">
+          <canvas class="frost-promo-fx" data-promo-fx aria-hidden="true"></canvas>
+
+          <div class="frost-promo-stage-wrap">
+            <div class="frost-promo-stage" data-promo-slot>
+              <div class="frost-promo-under" aria-live="polite">
+                <span class="frost-promo-under-kicker">SLEVA 20 % · V KOŠÍKU</span>
+                <span class="frost-promo-under-code">VANOCE</span>
+              </div>
+              <canvas
+                class="frost-promo-canvas"
+                data-promo-canvas
+                width="1560"
+                height="312"
+                tabindex="0"
+                role="button"
+                aria-label="Setřít námrazu a odhalit vánoční promokód na 20 % slevu"
+              ></canvas>
+            </div>
+          </div>
+
+          <div class="frost-promo-footer">
+            <div class="frost-promo-meta">
+              <span class="frost-promo-meta-strong">Vánoční sleva −20 %</span>
+              <span class="frost-promo-meta-sep" aria-hidden="true"></span>
+              <span>SMP+ · SMP++ · SMP+++</span>
+              <span class="frost-promo-meta-sep" aria-hidden="true"></span>
+              <span>Uplatňuje se až v košíku</span>
+            </div>
+
+            <div class="frost-promo-actions">
+              <button
+                type="button"
+                class="frost-btn-reset"
+                data-promo-reset
+                aria-label="Znovu zamrazit"
+                title="Znovu zamrazit"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="frost-btn-copy"
+                data-promo-copy
+                aria-label="Zkopírovat promokód"
+                disabled
+              >
+                <svg class="frost-icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="2.5"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="frost-icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span data-promo-copy-label>Zkopírovat</span>
+              </button>
+              <button
+                type="button"
+                class="frost-btn-primary"
+                onclick="showTab('smp-plus')"
+              >
+                <span>Vybrat SMP+</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- STATS SECTION -->
     <div class="stats-section">
@@ -1969,6 +2047,46 @@
         <p class="smp-pricing-subtitle">
           Podpora serveru a férové kosmetické výhody bez pay-to-win.
         </p>
+      </div>
+
+      <!-- SYNCED WINTER FROST STRIP (SMP+ Tab · Auto-expires 1. 1. 2027) -->
+      <div class="frost-promo-mini" data-promo-scratch data-promo-code="VANOCE" data-revealed="false">
+        <div class="frost-promo-meta">
+          <span class="frost-promo-meta-strong">Vánoční sleva −20 %</span>
+          <span class="frost-promo-meta-sep" aria-hidden="true"></span>
+          <span>Uplatňuje se až v košíku</span>
+        </div>
+        <div class="frost-promo-mini-dock">
+          <div class="frost-promo-mini-slot" data-promo-slot>
+            <div class="frost-promo-under" aria-live="polite">
+              <span class="frost-promo-mini-code">VANOCE</span>
+            </div>
+            <canvas
+              class="frost-promo-canvas"
+              data-promo-canvas
+              width="336"
+              height="80"
+              tabindex="0"
+              role="button"
+              aria-label="Setřít námrazu a odhalit vánoční promokód"
+            ></canvas>
+          </div>
+          <button
+            type="button"
+            class="frost-btn-copy frost-btn-copy--icon"
+            data-promo-copy
+            aria-label="Zkopírovat promokód"
+            disabled
+          >
+            <svg class="frost-icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="12" height="12" rx="2.5"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg class="frost-icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+        </div>
       </div>
 
       <!-- 3 PRICING CARDS SIDE-BY-SIDE -->
@@ -6414,7 +6532,7 @@
   <script src="nav-liquid-glass.js?v=20261126_switcher_glass_v1" defer></script>
   <script src="switcher-liquid-glass.js?v=20261126_switcher_glass_v14" defer></script>
   <script src="plasma-ambient.js?v=20261213_plasma_v8" defer></script>
-  <script src="script.js?v=20261219_logout_v1" defer></script>
+  <script src="script.js?v=20261221_frost_v6" defer></script>
   <script src="skin-morph-3d.js?v=20261206_morph_v5" defer></script>
 </body>
 

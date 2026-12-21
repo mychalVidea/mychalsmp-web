@@ -6298,5 +6298,576 @@ async function tributeTombstone(btn) {
   }
 })();
 
+/* ==========================================================================
+   Winter Frost Promo Reveal (Pure Matte Obsidian · Auto-expires 2027-01-01)
+   Procedural crystalline frost wiping + ice-crystal dust + subtle bell chime
+   ========================================================================== */
+(() => {
+  const STORAGE_KEY = 'mychalsmp_promo_vanoce_revealed_v1';
+  const EXPIRES_AT_MS = Date.parse('2027-01-01T00:00:00+01:00');
+  const REVEAL_THRESHOLD = 0.40;
+
+  function isExpired() {
+    return Date.now() >= EXPIRES_AT_MS;
+  }
+
+  let audioCtx = null;
+  function getAudioCtx() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  let lastScratchSoundAt = 0;
+  function playFrostWipeTick() {
+    const now = performance.now();
+    if (now - lastScratchSoundAt < 65) return;
+    lastScratchSoundAt = now;
+    const ac = getAudioCtx();
+    if (!ac) return;
+    try {
+      const len = Math.floor(ac.sampleRate * 0.028);
+      const buf = ac.createBuffer(1, len, ac.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        ch[i] = (Math.random() * 2 - 1) * (1 - i / len) * 0.18;
+      }
+      const src = ac.createBufferSource();
+      src.buffer = buf;
+      const filter = ac.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 4600 + Math.random() * 1200;
+      filter.Q.value = 2.8;
+      const gain = ac.createGain();
+      gain.gain.setValueAtTime(0.035, ac.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.028);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ac.destination);
+      src.start();
+    } catch (_) {}
+  }
+
+  function playGlassChime() {
+    const ac = getAudioCtx();
+    if (!ac) return;
+    try {
+      const notes = [659.25, 880.0, 1318.5]; // E5, A5, E6 clean crystalline triad
+      const t0 = ac.currentTime;
+      notes.forEach((freq, idx) => {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t0 + idx * 0.055);
+        gain.gain.setValueAtTime(0.0001, t0 + idx * 0.055);
+        gain.gain.linearRampToValueAtTime(0.045, t0 + idx * 0.055 + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + idx * 0.055 + 0.48);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(t0 + idx * 0.055);
+        osc.stop(t0 + idx * 0.055 + 0.5);
+      });
+    } catch (_) {}
+  }
+
+  function drawCrystal(ctx, cx, cy, r, alpha) {
+    ctx.save();
+    ctx.strokeStyle = `rgba(226, 232, 240, ${alpha})`;
+    ctx.lineWidth = r >= 10 ? 1.1 : 0.8;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      const x2 = cx + Math.cos(a) * r;
+      const y2 = cy + Math.sin(a) * r;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      if (r >= 9) {
+        const bx = cx + Math.cos(a) * (r * 0.6);
+        const by = cy + Math.sin(a) * (r * 0.6);
+        const bLen = r * 0.28;
+        ctx.beginPath();
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(a + 0.62) * bLen, by + Math.sin(a + 0.62) * bLen);
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(a - 0.62) * bLen, by + Math.sin(a - 0.62) * bLen);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function setupPromoScratch() {
+    const bands = Array.from(document.querySelectorAll('[data-promo-band]'));
+    const cards = Array.from(document.querySelectorAll('[data-promo-scratch]'));
+    if (!cards.length && !bands.length) return;
+
+    if (isExpired()) {
+      bands.forEach((b) => b.remove());
+      cards.forEach((c) => c.remove());
+      return;
+    }
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const syncReveal = [];
+    const syncReset = [];
+    let revealed = false;
+
+    try {
+      revealed = localStorage.getItem(STORAGE_KEY) === '1';
+    } catch (_) {}
+
+    function revealAll(code, triggerFxCard) {
+      if (revealed) return;
+      revealed = true;
+      try {
+        localStorage.setItem(STORAGE_KEY, '1');
+      } catch (_) {}
+      if (triggerFxCard) playGlassChime();
+      syncReveal.forEach((fn) => fn(code, triggerFxCard));
+    }
+
+    function resetAll() {
+      revealed = false;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
+      syncReset.forEach((fn) => fn());
+    }
+
+    cards.forEach((card) => {
+      const slot = card.querySelector('[data-promo-slot]');
+      const canvas = card.querySelector('[data-promo-canvas]');
+      const fxCanvas = card.querySelector('[data-promo-fx]');
+      const copyBtn = card.querySelector('[data-promo-copy]');
+      const copyLabel = card.querySelector('[data-promo-copy-label]');
+      const resetBtn = card.querySelector('[data-promo-reset]');
+      if (!slot || !canvas || !copyBtn) return;
+
+      const isBig = card.classList.contains('frost-promo-card');
+      const brushRadius = isBig ? 32 : 14;
+      const code = (card.dataset.promoCode || 'VANOCE').trim();
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return;
+
+      const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
+      let particles = [];
+      let fxRaf = null;
+      let isDrawing = false;
+      let lastPt = null;
+      let copyResetTimer = null;
+      let lastRatioSample = 0;
+
+      function sizeFxCanvas() {
+        if (!fxCanvas || !fxCtx) return;
+        const r = card.getBoundingClientRect();
+        const w = Math.max(1, Math.round(r.width));
+        const h = Math.max(1, Math.round(r.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (fxCanvas.width !== w * dpr || fxCanvas.height !== h * dpr) {
+          fxCanvas.width = w * dpr;
+          fxCanvas.height = h * dpr;
+        }
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function stepParticles() {
+        if (!fxCanvas || !fxCtx) {
+          fxRaf = null;
+          return;
+        }
+        const r = card.getBoundingClientRect();
+        const w = r.width;
+        const h = r.height;
+        fxCtx.clearRect(0, 0, w, h);
+        const alive = [];
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.g;
+          p.vx *= 0.985;
+          p.rot += p.vrot;
+          p.life -= p.decay;
+          if (p.life <= 0) continue;
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(p.rot);
+          if (p.kind === 'crystal') {
+            drawCrystal(fxCtx, 0, 0, p.r, Math.min(1, p.life));
+          } else {
+            fxCtx.fillStyle = p.color;
+            fxCtx.beginPath();
+            fxCtx.arc(0, 0, p.r, 0, Math.PI * 2);
+            fxCtx.fill();
+          }
+          fxCtx.restore();
+          alive.push(p);
+        }
+        particles = alive;
+        if (particles.length > 0) {
+          fxRaf = requestAnimationFrame(stepParticles);
+        } else {
+          fxCtx.clearRect(0, 0, w, h);
+          fxRaf = null;
+        }
+      }
+
+      function ensureFxLoop() {
+        if (!fxRaf && particles.length > 0) {
+          fxRaf = requestAnimationFrame(stepParticles);
+        }
+      }
+
+      function spawnFrostDust(clientX, clientY, count) {
+        if (!fxCanvas || !fxCtx || prefersReduced) return;
+        sizeFxCanvas();
+        const cRect = card.getBoundingClientRect();
+        const ox = clientX - cRect.left;
+        const oy = clientY - cRect.top;
+        const palette = ['#ffffff', '#e2e8f0', '#cbd5e1', '#93c5fd'];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 0.6 + Math.random() * 2.2;
+          particles.push({
+            kind: Math.random() < 0.2 ? 'crystal' : 'dust',
+            x: ox + (Math.random() - 0.5) * 26,
+            y: oy + (Math.random() - 0.5) * 26,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed + 0.25,
+            g: 0.045,
+            r: Math.random() < 0.2 ? 4 + Math.random() * 3 : 1.1 + Math.random() * 1.6,
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 0.08,
+            life: 0.7 + Math.random() * 0.3,
+            decay: 0.02 + Math.random() * 0.016,
+            color: palette[Math.floor(Math.random() * palette.length)],
+          });
+        }
+        if (particles.length > 180) particles.splice(0, particles.length - 180);
+        ensureFxLoop();
+      }
+
+      function spawnFrostBurst() {
+        if (!fxCanvas || !fxCtx || prefersReduced) return;
+        sizeFxCanvas();
+        const cRect = card.getBoundingClientRect();
+        const sRect = slot.getBoundingClientRect();
+        const cx = sRect.left - cRect.left + sRect.width / 2;
+        const cy = sRect.top - cRect.top + sRect.height / 2;
+        const palette = ['#ffffff', '#e2e8f0', '#bfdbfe', '#cbd5e1'];
+        for (let i = 0; i < 42; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.2 + Math.random() * 4.4;
+          const isCrystal = i % 3 === 0;
+          particles.push({
+            kind: isCrystal ? 'crystal' : 'dust',
+            x: cx + (Math.random() - 0.5) * (sRect.width * 0.55),
+            y: cy + (Math.random() - 0.5) * (sRect.height * 0.45),
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.8,
+            g: 0.05,
+            r: isCrystal ? 5 + Math.random() * 5 : 1.4 + Math.random() * 2,
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 0.09,
+            life: 0.95,
+            decay: 0.015 + Math.random() * 0.012,
+            color: palette[Math.floor(Math.random() * palette.length)],
+          });
+        }
+        ensureFxLoop();
+      }
+
+      function applyRevealedUI(_, triggerFxCard) {
+        card.dataset.revealed = 'true';
+        copyBtn.disabled = false;
+        canvas.setAttribute('aria-label', `Promokód ${code} odhalen`);
+        canvas.setAttribute('tabindex', '-1');
+        if (triggerFxCard === card) {
+          card.classList.remove('just-revealed');
+          void card.offsetWidth;
+          card.classList.add('just-revealed');
+          spawnFrostBurst();
+        }
+      }
+
+      function applyResetUI() {
+        card.dataset.revealed = 'false';
+        card.classList.remove('just-revealed');
+        copyBtn.disabled = true;
+        copyBtn.classList.remove('is-copied');
+        if (copyLabel) copyLabel.textContent = 'Zkopírovat';
+        canvas.setAttribute('aria-label', 'Setřít námrazu a odhalit vánoční promokód na 20 % slevu');
+        canvas.setAttribute('tabindex', '0');
+        drawFrost();
+      }
+
+      syncReveal.push(applyRevealedUI);
+      syncReset.push(applyResetUI);
+
+      // Procedural matte winter frost on obsidian glass (zero red/green slop)
+      function drawFrost() {
+        const rect = slot.getBoundingClientRect();
+        const cssW = Math.max(120, Math.round(rect.width || (isBig ? 780 : 160)));
+        const cssH = Math.max(32, Math.round(rect.height || (isBig ? 156 : 36)));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+        canvas.style.width = `${cssW}px`;
+        canvas.style.height = `${cssH}px`;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+
+        // Cool matte frosted-slate base
+        const base = ctx.createLinearGradient(0, 0, cssW, cssH);
+        base.addColorStop(0, '#1e2430');
+        base.addColorStop(0.5, '#181c24');
+        base.addColorStop(1, '#14171f');
+        ctx.fillStyle = base;
+        ctx.fillRect(0, 0, cssW, cssH);
+
+        // Edge rime frost (denser white-blue frost hugging window borders)
+        const edgeL = ctx.createRadialGradient(0, cssH * 0.5, 4, 0, cssH * 0.5, cssW * 0.32);
+        edgeL.addColorStop(0, 'rgba(226, 232, 240, 0.22)');
+        edgeL.addColorStop(1, 'rgba(226, 232, 240, 0)');
+        ctx.fillStyle = edgeL;
+        ctx.fillRect(0, 0, cssW, cssH);
+
+        const edgeR = ctx.createRadialGradient(cssW, cssH * 0.5, 4, cssW, cssH * 0.5, cssW * 0.32);
+        edgeR.addColorStop(0, 'rgba(226, 232, 240, 0.2)');
+        edgeR.addColorStop(1, 'rgba(226, 232, 240, 0)');
+        ctx.fillStyle = edgeR;
+        ctx.fillRect(0, 0, cssW, cssH);
+
+        // Fine crystalline frost stipple (deterministic pattern so it looks crisp)
+        let seed = 1337;
+        const rand = () => {
+          seed = (seed * 16807) % 2147483647;
+          return (seed - 1) / 2147483646;
+        };
+        const speckCount = isBig ? 900 : 120;
+        for (let i = 0; i < speckCount; i++) {
+          const x = rand() * cssW;
+          const y = rand() * cssH;
+          const sz = rand() < 0.85 ? 1 : 1.5;
+          const a = 0.04 + rand() * 0.14;
+          ctx.fillStyle = `rgba(241, 245, 249, ${a.toFixed(3)})`;
+          ctx.fillRect(x, y, sz, sz);
+        }
+
+        // Delicate ice crystals etched in frost
+        if (isBig) {
+          drawCrystal(ctx, cssW * 0.12, cssH * 0.32, 16, 0.22);
+          drawCrystal(ctx, cssW * 0.21, cssH * 0.72, 10, 0.18);
+          drawCrystal(ctx, cssW * 0.88, cssH * 0.68, 18, 0.22);
+          drawCrystal(ctx, cssW * 0.79, cssH * 0.28, 11, 0.18);
+          drawCrystal(ctx, cssW * 0.06, cssH * 0.78, 8, 0.16);
+          drawCrystal(ctx, cssW * 0.94, cssH * 0.24, 9, 0.16);
+        } else {
+          drawCrystal(ctx, 20, cssH * 0.5, 6, 0.22);
+          drawCrystal(ctx, cssW - 20, cssH * 0.5, 6, 0.22);
+        }
+
+        // Subtle glass specular top hairline
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+        ctx.fillRect(0, 0, cssW, 1);
+
+        // Crisp centered typography on frost
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (isBig) {
+          ctx.font = '600 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+          ctx.fillStyle = 'rgba(248, 250, 252, 0.88)';
+          ctx.fillText('SETŘI NÁMRAZU', cssW / 2, cssH / 2 - 8);
+          ctx.font = '500 11px system-ui, -apple-system, sans-serif';
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
+          ctx.fillText('Vánoční promokód −20 % na všechna SMP+', cssW / 2, cssH / 2 + 12);
+        } else {
+          ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+          ctx.fillStyle = 'rgba(241, 245, 249, 0.85)';
+          ctx.fillText('SETŘI', cssW / 2, cssH / 2 + 0.5);
+        }
+      }
+
+      function getPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top,
+        };
+      }
+
+      // Soft radial melt brush (wipes frost cleanly like warm finger on frosted glass)
+      function wipeFrost(from, to) {
+        ctx.globalCompositeOperation = 'destination-out';
+        const dx = to.x - from.x;
+        const dy = to.y - from.y;
+        const dist = Math.hypot(dx, dy);
+        const steps = Math.max(1, Math.ceil(dist / (brushRadius * 0.35)));
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const x = from.x + dx * t;
+          const y = from.y + dy * t;
+          const g = ctx.createRadialGradient(x, y, brushRadius * 0.25, x, y, brushRadius);
+          g.addColorStop(0, 'rgba(0,0,0,1)');
+          g.addColorStop(0.65, 'rgba(0,0,0,0.85)');
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(x, y, brushRadius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function checkRevealRatio(force = false) {
+        if (revealed) return;
+        const now = performance.now();
+        if (!force && now - lastRatioSample < 50) return;
+        lastRatioSample = now;
+        const w = canvas.width;
+        const h = canvas.height;
+        if (w <= 0 || h <= 0) return;
+        let cleared = 0;
+        let total = 0;
+        try {
+          const data = ctx.getImageData(0, 0, w, h).data;
+          const step = 4 * 10;
+          for (let i = 3; i < data.length; i += step) {
+            total++;
+            if (data[i] < 140) cleared++;
+          }
+        } catch (_) {
+          revealAll(code, card);
+          return;
+        }
+        if (total > 0 && cleared / total >= REVEAL_THRESHOLD) {
+          revealAll(code, card);
+        }
+      }
+
+      if (revealed) {
+        applyRevealedUI(code, null);
+      } else {
+        drawFrost();
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (revealed) return;
+        isDrawing = true;
+        canvas.setPointerCapture?.(e.pointerId);
+        const pt = getPoint(e);
+        lastPt = pt;
+        wipeFrost(pt, pt);
+        playFrostWipeTick();
+        spawnFrostDust(e.clientX, e.clientY, isBig ? 5 : 2);
+        checkRevealRatio(true);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isDrawing || revealed) return;
+        const pt = getPoint(e);
+        wipeFrost(lastPt || pt, pt);
+        lastPt = pt;
+        playFrostWipeTick();
+        spawnFrostDust(e.clientX, e.clientY, isBig ? 3 : 1);
+        checkRevealRatio(false);
+      });
+
+      function endWipe() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        lastPt = null;
+        checkRevealRatio(true);
+      }
+
+      canvas.addEventListener('pointerup', endWipe);
+      canvas.addEventListener('pointercancel', endWipe);
+      canvas.addEventListener('keydown', (e) => {
+        if (revealed) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          revealAll(code, card);
+        }
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          resetAll();
+        });
+      }
+
+      let lastW = Math.round(slot.getBoundingClientRect().width || (isBig ? 780 : 160));
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => {
+          if (revealed) return;
+          const w = Math.round(slot.getBoundingClientRect().width || 0);
+          if (w >= 120 && Math.abs(w - lastW) > 4) {
+            lastW = w;
+            drawFrost();
+          }
+        });
+        ro.observe(slot);
+      }
+
+      window.addEventListener('resize', () => {
+        if (revealed) return;
+        const w = Math.round(slot.getBoundingClientRect().width || 0);
+        if (w >= 120 && Math.abs(w - lastW) > 4) {
+          lastW = w;
+          drawFrost();
+        }
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        if (!revealed) return;
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(code);
+            ok = true;
+          }
+        } catch (_) {}
+        if (!ok) {
+          const ta = document.createElement('textarea');
+          ta.value = code;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { ok = document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+        }
+        if (ok) {
+          copyBtn.classList.add('is-copied');
+          copyBtn.setAttribute('aria-label', 'Promokód zkopírován');
+          if (copyLabel) copyLabel.textContent = 'Zkopírováno';
+          if (copyResetTimer) window.clearTimeout(copyResetTimer);
+          copyResetTimer = window.setTimeout(() => {
+            copyBtn.classList.remove('is-copied');
+            copyBtn.setAttribute('aria-label', 'Zkopírovat promokód');
+            if (copyLabel) copyLabel.textContent = 'Zkopírovat';
+          }, 1800);
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupPromoScratch, { once: true });
+  } else {
+    setupPromoScratch();
+  }
+})();
+
 
 

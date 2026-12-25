@@ -2236,19 +2236,13 @@ async function checkMediaStatus() {
   showMediaView('status');
   statusBox.innerHTML = `
     <div class="media-status-loading-center">
-      <div class="media-pending-spinner-wrap">
-        <svg class="media-pending-svg" viewBox="0 0 88 88" width="88" height="88">
-          <circle class="media-spinner-track" cx="44" cy="44" r="38" />
-          <circle class="media-spinner-arc" cx="44" cy="44" r="38" />
+      <div class="media-pending-icon-inner">
+        <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
         </svg>
-        <div class="media-pending-icon-inner">
-          <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <polyline points="12 6 12 12 16 14"/>
-          </svg>
-        </div>
       </div>
-      <p style="text-align:center; color: var(--text-muted); font-size: 0.94rem;">Ověřuji stav žádosti...</p>
+      <p style="text-align:center; color: var(--text-muted); font-size: 0.92rem;">Ověřuji stav žádosti...</p>
     </div>
   `;
 
@@ -2291,95 +2285,70 @@ async function checkMediaStatus() {
     const daysLeft = data.daysLeft || 0;
 
     if (status === 'pending') {
+      const submittedSocials = [
+        youtubeUrl && {
+          label: 'YouTube',
+          url: youtubeUrl,
+          icon: `<svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="#ff0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`
+        },
+        kickUrl && {
+          label: 'Kick',
+          url: kickUrl,
+          icon: `<svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="#53fc18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`
+        },
+        tiktokUrl && {
+          label: 'TikTok',
+          url: tiktokUrl,
+          icon: `<svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="#00f2fe"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.98v8.63c-.02 2.45-.99 4.88-2.73 6.6-1.74 1.72-4.18 2.69-6.63 2.73-2.45-.02-4.89-.99-6.62-2.73C.34 21.52-.63 19.09-.61 16.64c.02-2.45.99-4.88 2.73-6.61 1.73-1.73 4.17-2.7 6.62-2.73.54.01 1.09.07 1.62.19v4.12c-.39-.12-.8-.19-1.21-.19-1.35-.01-2.69.52-3.66 1.48-.96.97-1.49 2.31-1.48 3.66.01 1.35.54 2.69 1.5 3.65.97.96 2.31 1.48 3.66 1.48 1.35-.01 2.69-.53 3.65-1.49.97-.96 1.49-2.3 1.48-3.65V.02z"/></svg>`
+        },
+        twitchUrl && {
+          label: 'Twitch',
+          url: twitchUrl,
+          icon: `<svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="#a970ff"><path d="M2.149 0L.537 4.119v16.836h5.731V24h3.224l3.045-3.045h4.657l6.269-6.269V0H2.149zm19.164 13.612l-3.582 3.582H12l-3.045 3.045v-3.045H4.119V2.149h17.194v11.463zm-3.582-7.343v6.269h-2.149V6.269h2.149zm-5.731 0v6.269H9.851V6.269h2.149z"/></svg>`
+        }
+      ].filter(Boolean);
+
+      const socialsHtml = submittedSocials.length > 0
+        ? submittedSocials.map((item) => `
+            <div class="media-social-spec-item is-connected">
+              <div class="media-social-spec-left">
+                ${item.icon}
+                <span>${item.label}</span>
+              </div>
+              <div class="media-social-spec-val">
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.url)}</a>
+              </div>
+            </div>
+          `).join('')
+        : `<div class="media-social-spec-item is-empty"><span class="text-muted">Žádné odkazy nebyly připojeny.</span></div>`;
+
       statusBox.innerHTML = `
         <div class="media-status-card media-status--pending">
-          <div class="media-pending-spinner-wrap">
-            <svg class="media-pending-svg" viewBox="0 0 88 88" width="88" height="88">
-              <circle class="media-spinner-track" cx="44" cy="44" r="38" />
-              <circle class="media-spinner-arc" cx="44" cy="44" r="38" />
-            </svg>
+          <div class="media-status-center">
             <div class="media-pending-icon-inner">
-              <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="ui-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"/>
-                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
-                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                <polyline points="12 6 12 12 16 14"/>
               </svg>
             </div>
           </div>
           <h3>Žádost se posuzuje</h3>
-          <p>Tvoje žádost o Media Rank byla odeslána a čeká na schválení administrátorem.</p>
-          
+          <p>Čeká na schválení administrátorem, obvykle do 24–48 hodin.</p>
+
           <div class="media-pending-details-card">
             <div class="media-pending-head-row">
               <div class="media-pending-user">
-                <img src="https://mc-heads.net/avatar/${encodeURIComponent(mcNick || 'MHF_Steve')}/36" class="media-pending-avatar" alt="${escapeHtml(mcNick || 'Nick')}" onerror="this.src='https://mc-heads.net/avatar/MHF_Steve/36'">
+                <img src="https://mc-heads.net/avatar/${encodeURIComponent(mcNick || 'MHF_Steve')}/32" class="media-pending-avatar" alt="${escapeHtml(mcNick || 'Nick')}" width="32" height="32" onerror="this.src='https://mc-heads.net/avatar/MHF_Steve/32'">
                 <div class="media-pending-user-info">
-                  <span class="media-pending-user-label">Minecraft Účet</span>
+                  <span class="media-pending-user-label">Minecraft účet</span>
                   <strong class="media-pending-nick">${escapeHtml(mcNick || 'Nezadáno')}</strong>
                 </div>
               </div>
-              <div class="media-pending-status-pill">
-                <span class="media-pending-pulse-dot"></span>
-                <span>Ve frontě</span>
-              </div>
+              <span class="media-pending-status-pill">Ve frontě</span>
             </div>
 
             <div class="media-pending-socials-grid">
-              <div class="media-social-spec-item ${youtubeUrl ? 'is-connected' : 'is-empty'}">
-                <div class="media-social-spec-left">
-                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="#ff0000">
-                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                  </svg>
-                  <span>YouTube</span>
-                </div>
-                <div class="media-social-spec-val">
-                  ${youtubeUrl ? `<a href="${escapeHtml(youtubeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(youtubeUrl)}</a>` : '<span class="text-muted">Nepřipojeno</span>'}
-                </div>
-              </div>
-
-              <div class="media-social-spec-item ${kickUrl ? 'is-connected' : 'is-empty'}">
-                <div class="media-social-spec-left">
-                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="#53fc18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                  </svg>
-                  <span>Kick</span>
-                </div>
-                <div class="media-social-spec-val">
-                  ${kickUrl ? `<a href="${escapeHtml(kickUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(kickUrl)}</a>` : '<span class="text-muted">Nepřipojeno</span>'}
-                </div>
-              </div>
-
-              <div class="media-social-spec-item ${tiktokUrl ? 'is-connected' : 'is-empty'}">
-                <div class="media-social-spec-left">
-                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="#00f2fe">
-                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.98v8.63c-.02 2.45-.99 4.88-2.73 6.6-1.74 1.72-4.18 2.69-6.63 2.73-2.45-.02-4.89-.99-6.62-2.73C.34 21.52-.63 19.09-.61 16.64c.02-2.45.99-4.88 2.73-6.61 1.73-1.73 4.17-2.7 6.62-2.73.54.01 1.09.07 1.62.19v4.12c-.39-.12-.8-.19-1.21-.19-1.35-.01-2.69.52-3.66 1.48-.96.97-1.49 2.31-1.48 3.66.01 1.35.54 2.69 1.5 3.65.97.96 2.31 1.48 3.66 1.48 1.35-.01 2.69-.53 3.65-1.49.97-.96 1.49-2.3 1.48-3.65V.02z"/>
-                  </svg>
-                  <span>TikTok</span>
-                </div>
-                <div class="media-social-spec-val">
-                  ${tiktokUrl ? `<a href="${escapeHtml(tiktokUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tiktokUrl)}</a>` : '<span class="text-muted">Nepřipojeno</span>'}
-                </div>
-              </div>
-
-              <div class="media-social-spec-item ${twitchUrl ? 'is-connected' : 'is-empty'}">
-                <div class="media-social-spec-left">
-                  <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="#a970ff">
-                    <path d="M2.149 0L.537 4.119v16.836h5.731V24h3.224l3.045-3.045h4.657l6.269-6.269V0H2.149zm19.164 13.612l-3.582 3.582H12l-3.045 3.045v-3.045H4.119V2.149h17.194v11.463zm-3.582-7.343v6.269h-2.149V6.269h2.149zm-5.731 0v6.269H9.851V6.269h2.149z"/>
-                  </svg>
-                  <span>Twitch</span>
-                </div>
-                <div class="media-social-spec-val">
-                  ${twitchUrl ? `<a href="${escapeHtml(twitchUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(twitchUrl)}</a>` : '<span class="text-muted">Nepřipojeno</span>'}
-                </div>
-              </div>
-            </div>
-
-            <div class="media-pending-footer-note">
-              <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <span>Administrátoři prověřují žádosti obvykle do 24–48 hodin.</span>
+              ${socialsHtml}
             </div>
           </div>
         </div>
@@ -2599,7 +2568,7 @@ async function submitMediaApplication(event) {
           <circle class="media-spinner-track" cx="44" cy="44" r="38" />
           <circle class="media-spinner-arc" cx="44" cy="44" r="38" />
         </svg>
-        <div class="media-pending-icon-inner" style="width: 48px; height: 48px;">
+        <div class="media-pending-icon-inner" style="width: 48px; height: 48px; border-radius: 50%; corner-shape: round;">
           <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="23 7 16 12 23 17 23 7" />
             <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />

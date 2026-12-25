@@ -46,7 +46,7 @@
   <link rel="preload" as="image" href="imgs/hero-bg-1440.webp"
     imagesrcset="imgs/hero-bg-960.webp 960w, imgs/hero-bg-1440.webp 1440w, imgs/2026-07-03_00.51.06.webp 1920w"
     imagesizes="100vw" fetchpriority="high" />
-  <link rel="stylesheet" href="style.css?v=20261221_frost_v6" />
+  <link rel="stylesheet" href="style.css?v=20261225_v2641_rating" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -112,7 +112,7 @@
             "name": "Jaká je IP adresa a podporovaná verze Minecraftu?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Oficiální herní IP adresa serveru je mychalsmp.net (web s návodem a statistikami je na www.mychalsmp.net). Doporučená verze je Minecraft Java Edition 26.3 s podporou verzí 26.1 až 26.4."
+              "text": "Oficiální herní IP adresa serveru je mychalsmp.net (web s návodem a statistikami je na www.mychalsmp.net). Doporučená verze je Minecraft Java Edition 26.3 s podporou verzí 26.1 až 26.4.1."
             }
           },
           {
@@ -441,6 +441,37 @@
             </svg>
             <span>Discord</span>
           </a>
+        </div>
+
+        <!-- Quiet inline rating summary (loaded from anonymous /api/feedback/stats, CLS = 0) -->
+        <div class="hero-rating-wrap" id="hero-rating-wrap" data-state="loading">
+          <button type="button" class="hero-rating-trigger" id="hero-rating-trigger" aria-expanded="false" aria-controls="hero-rating-popover">
+            <svg class="hero-rating-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.4l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.29l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z" />
+            </svg>
+            <span class="hero-rating-score" id="hero-rating-score">—</span>
+            <span class="hero-rating-sep" aria-hidden="true"></span>
+            <span class="hero-rating-count" id="hero-rating-count">Hodnocení hráčů</span>
+          </button>
+          <div class="hero-rating-popover" id="hero-rating-popover" role="region" aria-label="Přehled hodnocení serveru">
+            <div class="hero-rating-pop-head">
+              <div class="hero-rating-pop-stat">
+                <span class="hero-rating-pop-label">Průměr</span>
+                <span class="hero-rating-pop-val" id="hero-rating-avg">—</span>
+              </div>
+              <div class="hero-rating-pop-divider" aria-hidden="true"></div>
+              <div class="hero-rating-pop-stat">
+                <span class="hero-rating-pop-label">Medián</span>
+                <span class="hero-rating-pop-val" id="hero-rating-median">—</span>
+              </div>
+              <div class="hero-rating-pop-divider" aria-hidden="true"></div>
+              <div class="hero-rating-pop-stat">
+                <span class="hero-rating-pop-label">Zpětných vazeb</span>
+                <span class="hero-rating-pop-val" id="hero-rating-total">—</span>
+              </div>
+            </div>
+            <div class="hero-rating-bars" id="hero-rating-bars"></div>
+          </div>
         </div>
       </div>
       <div class="scroll-hint">
@@ -1022,7 +1053,7 @@
                 SMP</span></h2>
             <div class="vote-spec-bar">
               <span class="vote-spec-item">
-                <span>Minecraft Java <code>26.1–26.4</code></span>
+                <span>Minecraft Java <code>26.1–26.4.1</code></span>
               </span>
               <span class="vote-spec-sep" aria-hidden="true"></span>
               <span class="vote-spec-item">
@@ -1062,7 +1093,7 @@
                 <h3 class="home-faq-q">Jaká je IP adresa a podporovaná verze Minecraftu?</h3>
                 <p class="home-faq-a">Oficiální herní IP adresa serveru je <code>mychalsmp.net</code> (web s návodem
                   a statistikami je na <code>www.mychalsmp.net</code>). Doporučená verze je Minecraft Java Edition
-                  <code>26.3</code> s podporou verzí <code>26.1</code> až <code>26.4</code>.
+                  <code>26.3</code> s podporou verzí <code>26.1</code> až <code>26.4.1</code>.
                 </p>
               </article>
               <article class="home-faq-row">
@@ -1117,7 +1148,7 @@
                 <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
                 <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
               </svg>
-              <span>Java <strong>26.1 – 26.4</strong> (doporučeno <strong>26.3</strong>)</span>
+              <span>Java <strong>26.1 – 26.4.1</strong> (doporučeno <strong>26.3</strong>)</span>
             </div>
             <div class="join-spec-divider"></div>
             <div class="join-spec-item">
@@ -1168,7 +1199,7 @@
                 <span class="join-step-index">01</span>
                 <h3 class="join-rail-title">Spusť Minecraft 26.3</h3>
               </div>
-              <p class="join-rail-desc">Podpora verzí <strong>26.1 – 26.4</strong> (doporučeno <strong>26.3</strong>). V menu vyber <strong>Multiplayer</strong>.</p>
+              <p class="join-rail-desc">Podpora verzí <strong>26.1 – 26.4.1</strong> (doporučeno <strong>26.3</strong>). V menu vyber <strong>Multiplayer</strong>.</p>
             </div>
 
             <div class="join-rail-step" data-join-step="1" tabindex="0" role="button" aria-pressed="false">
@@ -1277,7 +1308,7 @@
             </svg>
           </button>
           <div class="faq-content">
-            <p>Whitelist není potřeba. Server je veřejný — zadej IP <code>mychalsmp.net</code> ve verzi 26.1 až 26.4,
+            <p>Whitelist není potřeba. Server je veřejný — zadej IP <code>mychalsmp.net</code> ve verzi 26.1 až 26.4.1,
               doporučená je 26.3.
             </p>
           </div>
@@ -1291,7 +1322,7 @@
             </svg>
           </button>
           <div class="faq-content">
-            <p>Server běží na verzi <strong>26.3</strong> s podporou verzí <strong>26.1 až 26.4</strong>. Doporučujeme verzi <strong>26.3</strong>.</p>
+            <p>Server běží na verzi <strong>26.3</strong> s podporou verzí <strong>26.1 až 26.4.1</strong>. Doporučujeme verzi <strong>26.3</strong>.</p>
           </div>
         </div>
         <div class="faq-card">
@@ -6109,7 +6140,7 @@
             </div>
             <h3 class="feature-card-title">Integrovaný Modrinth Katalog</h3>
             <p class="feature-card-desc">Vyhledávání a instalace módů přímo v klientu bez prohlížeče. Automatická
-              kontrola kompatibility pro Fabric 26.1 až 26.4.</p>
+              kontrola kompatibility pro Fabric 26.1 až 26.4.1.</p>
           </div>
 
           <div class="launcher-feature-card">
@@ -6534,7 +6565,7 @@
   <script src="nav-liquid-glass.js?v=20261126_switcher_glass_v1" defer></script>
   <script src="switcher-liquid-glass.js?v=20261126_switcher_glass_v14" defer></script>
   <script src="plasma-ambient.js?v=20261213_plasma_v8" defer></script>
-  <script src="script.js?v=20261221_frost_v6" defer></script>
+  <script src="script.js?v=20261225_v2641_rating" defer></script>
   <script src="skin-morph-3d.js?v=20261206_morph_v5" defer></script>
 </body>
 

@@ -405,7 +405,7 @@ function executeTabSwitch(name, updateUrl = true) {
     join: {
       title: 'Jak se připojit na MYCHAL SMP | mychalsmp.net',
       path: '/howto',
-      desc: 'Návod k připojení na český a slovenský Minecraft Java SMP server mychalsmp.net (verze 26.3, podpora 26.1–26.4) bez whitelistu a bez módů.'
+      desc: 'Návod k připojení na český a slovenský Minecraft Java SMP server mychalsmp.net (verze 26.3, podpora 26.1–26.4.1) bez whitelistu a bez módů.'
     },
     launcher: {
       title: 'SMPClient Launcher — Stažení pro Windows & Linux | MYCHAL SMP',
@@ -6866,6 +6866,113 @@ async function tributeTombstone(btn) {
     document.addEventListener('DOMContentLoaded', setupPromoScratch, { once: true });
   } else {
     setupPromoScratch();
+  }
+})();
+
+// Anonymous feedback rating summary in Hero (strictly live data from /api/feedback/stats)
+(function initHeroFeedbackRating() {
+  function formatCzDecimal(num, digits) {
+    return Number(num).toFixed(digits).replace('.', ',');
+  }
+
+  function formatFeedbackCount(n) {
+    if (n === 1) return '1 hodnocení';
+    if (n >= 2 && n <= 4) return `${n} hodnocení`;
+    return `${n} hodnocení`;
+  }
+
+  function applyStats(data) {
+    const wrap = document.getElementById('hero-rating-wrap');
+    const scoreEl = document.getElementById('hero-rating-score');
+    const countEl = document.getElementById('hero-rating-count');
+    const avgEl = document.getElementById('hero-rating-avg');
+    const medEl = document.getElementById('hero-rating-median');
+    const totEl = document.getElementById('hero-rating-total');
+    const barsEl = document.getElementById('hero-rating-bars');
+    if (!wrap || !scoreEl || !countEl) return;
+
+    const count = Number(data && data.count) || 0;
+    const avg = Number(data && data.average) || 0;
+    const med = Number(data && data.median) || 0;
+    if (count <= 0 || avg <= 0) return;
+
+    scoreEl.textContent = `${formatCzDecimal(avg, 1)} / 5`;
+    countEl.textContent = formatFeedbackCount(count);
+    if (avgEl) avgEl.textContent = formatCzDecimal(avg, 2);
+    if (medEl) medEl.textContent = Number.isInteger(med) ? `${med} / 5` : `${formatCzDecimal(med, 1)} / 5`;
+    if (totEl) totEl.textContent = String(count);
+
+    if (barsEl && data.distribution) {
+      barsEl.innerHTML = '';
+      for (let star = 5; star >= 1; star--) {
+        const c = Number(data.distribution[star] || 0);
+        const pct = Math.max(0, Math.min(100, (c / count) * 100));
+        const row = document.createElement('div');
+        row.className = 'hero-rating-bar-row';
+        row.innerHTML =
+          `<span>${star}</span>` +
+          `<div class="hero-rating-bar-track"><div class="hero-rating-bar-fill" style="width:${pct.toFixed(1)}%"></div></div>` +
+          `<span class="hero-rating-bar-count">${c}</span>`;
+        barsEl.appendChild(row);
+      }
+    }
+
+    wrap.setAttribute('data-state', 'ready');
+  }
+
+  function wireInteractions() {
+    const wrap = document.getElementById('hero-rating-wrap');
+    const trigger = document.getElementById('hero-rating-trigger');
+    if (!wrap || !trigger) return;
+
+    const close = () => {
+      wrap.classList.remove('is-open');
+      trigger.setAttribute('aria-expanded', 'false');
+    };
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = wrap.classList.toggle('is-open');
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  }
+
+  async function loadStats() {
+    const wrap = document.getElementById('hero-rating-wrap');
+    if (!wrap) return;
+    wireInteractions();
+
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 6000) : null;
+    try {
+      const res = await fetch('https://api.6767111.xyz/api/feedback/stats', {
+        signal: controller ? controller.signal : undefined,
+        headers: { Accept: 'application/json' }
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.success) {
+        applyStats(data);
+      }
+    } catch (_) {
+      // Quiet fallback: reserved slot remains empty with zero layout shift
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadStats, { once: true });
+  } else {
+    loadStats();
   }
 })();
 

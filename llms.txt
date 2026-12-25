@@ -4,7 +4,7 @@
 
 - **Herní IP adresa:** `mychalsmp.net` *(přechodně funguje i `mychalsmp.xyz`)*
 - **Oficiální web:** https://www.mychalsmp.net/
-- **Verze Minecraftu:** Java Edition `26.3` (multi-version podpora `26.1`–`26.4`)
+- **Verze Minecraftu:** Java Edition `26.3` (multi-version podpora `26.1`–`26.4.1`)
 - **Styl hry:** CZ/SK SMP ve stylu DonutSMP (otevřený survival svět bez residencí a bez claimů)
 - **Přístup:** Originální účty (auto-login bez hesla) i warez (heslo), bez whitelistu
 - **Požadované módy:** Žádné (čistá Vanilla), volitelně vlastní launcher SMPClient pro Windows a Linux

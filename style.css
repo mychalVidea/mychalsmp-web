@@ -21024,3 +21024,190 @@ body.has-legacy-domain-banner .tab-section {
     scroll-behavior: auto !important;
   }
 }
+
+/* Hero inline feedback rating (Anti-AI Slop: hairline, tabular-nums, squircle, zero glow) */
+.hero-rating-wrap {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 24px;
+  margin-top: 16px;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 20;
+}
+
+.hero-rating-wrap[data-state="ready"] {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hero-rating-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  min-height: 32px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  corner-shape: squircle;
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-rating-trigger:hover,
+.hero-rating-trigger:focus-visible {
+  color: #f8fafc;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.hero-rating-trigger:focus-visible {
+  outline: 1px solid #0a67e5;
+  outline-offset: 2px;
+}
+
+.hero-rating-trigger:active {
+  transform: scale(0.975);
+}
+
+.hero-rating-star {
+  width: 13px;
+  height: 13px;
+  color: #0a67e5;
+  flex-shrink: 0;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-rating-trigger:hover .hero-rating-star {
+  transform: scale(1.08);
+}
+
+.hero-rating-score {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.hero-rating-sep {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.hero-rating-count {
+  color: #94a3b8;
+}
+
+.hero-rating-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: 248px;
+  padding: 12px;
+  background: #121215;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  corner-shape: squircle;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 18px 45px rgba(0, 0, 0, 0.65);
+  color: #e2e8f0;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translate(-50%, -4px) scale(0.98);
+  transform-origin: top center;
+  pointer-events: none;
+  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-rating-wrap:hover .hero-rating-popover,
+.hero-rating-wrap:focus-within .hero-rating-popover,
+.hero-rating-wrap.is-open .hero-rating-popover {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  pointer-events: auto;
+  transition-duration: 220ms;
+}
+
+.hero-rating-pop-head {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hero-rating-pop-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.hero-rating-pop-label {
+  font-size: 10px;
+  line-height: 1.2;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hero-rating-pop-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.hero-rating-pop-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.hero-rating-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-rating-bar-row {
+  display: grid;
+  grid-template-columns: 16px 1fr 22px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #94a3b8;
+}
+
+.hero-rating-bar-track {
+  position: relative;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.hero-rating-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #0a67e5;
+  border-radius: 2px;
+  transform-origin: left center;
+}
+
+.hero-rating-bar-count {
+  text-align: right;
+  color: #cbd5e1;
+}

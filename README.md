@@ -4,7 +4,7 @@
 
 - **Oficiální web:** [https://www.mychalsmp.net/](https://www.mychalsmp.net/)
 - **Herní IP adresa:** `mychalsmp.net`
-- **Podporovaná verze:** Minecraft Java Edition `26.3` (podpora `26.1`–`26.4`)
+- **Podporovaná verze:** Minecraft Java Edition `26.3` (podpora `26.1`–`26.4.1`)
 - **Stav serverů:** [https://status.mychalsmp.xyz/](https://status.mychalsmp.xyz/)
 - **Discord komunita:** [discord.gg/HwZUGWGVD9](https://discord.gg/HwZUGWGVD9)
 - **YouTube kanál:** [@mychalVidea](https://www.youtube.com/@mychalVidea)
@@ -36,6 +36,6 @@ Tento repozitář obsahuje statický frontend oficiálního webu **[www.mychalsm
 
 ## Připojení do hry
 
-1. Otevři **Minecraft Java Edition `26.3`** (podporovány jsou verze `26.1`–`26.4`).
+1. Otevři **Minecraft Java Edition `26.3`** (podporovány jsou verze `26.1`–`26.4.1`).
 2. V sekci **Multiplayer → Add Server** zadej IP adresu **`mychalsmp.net`**.
 3. Připoj se — originální účty se ověří automaticky, warez hráči se registrují přímo ve hře. Podrobný postup najdeš na [www.mychalsmp.net/howto](https://www.mychalsmp.net/howto).

@@ -9764,24 +9764,26 @@ body:has(#tab-napady.active) footer.footer {
   font-size: 1rem;
 }
 
-/* Floating Control Container inside Board */
+/* Control Container inside Board (Anti-AI Slop Concentric Squircle) */
 .ideas-user-bar {
-  position: sticky;
-  top: 85px;
-  z-index: 100;
+  position: relative;
+  top: 0;
+  z-index: 10;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   background: rgba(18, 18, 21, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  corner-shape: squircle;
+  padding: 8px;
   margin: 0 auto 36px auto;
   max-width: 960px;
   box-shadow: var(--shadow-md);
-  gap: 10px;
+  gap: 8px;
+  box-sizing: border-box;
   transition: border-color 200ms var(--ease-spring), box-shadow 200ms var(--ease-spring);
 }
 
@@ -9790,20 +9792,29 @@ body:has(#tab-napady.active) footer.footer {
   box-shadow: var(--shadow-lg);
 }
 
-/* Compact User Info Pill */
+/* Compact User Info Slot (concentric: 20px - 8px = 12px) */
 .ideas-user-info-compact {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  height: 46px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 4px;
-  border-radius: 999px;
+  border-radius: 12px;
+  corner-shape: squircle;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-sizing: border-box;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.ideas-user-crown {
+  color: #f59e0b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .ideas-logout-divider {
@@ -9811,13 +9822,14 @@ body:has(#tab-napady.active) footer.footer {
   height: 16px;
   background: rgba(255, 255, 255, 0.12);
   flex-shrink: 0;
-  margin-left: 2px;
+  margin: 0;
 }
 
 .ideas-logout-btn {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  corner-shape: squircle;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted);
@@ -9856,7 +9868,7 @@ body:has(#tab-napady.active) footer.footer {
 }
 
 .ideas-logout-btn:active:not(:disabled) {
-  transform: scale(0.94);
+  transform: scale(0.975);
 }
 
 .ideas-logout-btn:disabled {
@@ -9865,52 +9877,67 @@ body:has(#tab-napady.active) footer.footer {
 }
 
 .ideas-user-avatar-sm {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 2px solid var(--blue);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  corner-shape: squircle;
+  border: 1px solid rgba(10, 103, 229, 0.65);
   object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  box-sizing: border-box;
 }
 
 .ideas-user-name-sm {
   font-weight: 700;
   font-size: 0.9rem;
+  line-height: 1;
   color: var(--white);
   letter-spacing: -0.01em;
 }
 
 .ideas-user-badge-sm {
-  background: rgba(245, 158, 11, 0.18);
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: transparent;
+  border: none;
   color: #fbbf24;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
 }
 
-/* Glassmorphic Inline Input Field */
+/* Inline Input Field (exact 46px height & concentric 12px radius) */
 .ideas-inline-input-wrapper {
   display: flex;
   align-items: center;
   flex: 1;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
+  gap: 8px;
+  height: 46px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  corner-shape: squircle;
   padding: 4px 4px 4px 16px;
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08), 0 4px 16px rgba(0, 0, 0, 0.25);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 180ms var(--ease-spring),
+    background-color 180ms var(--ease-spring),
+    box-shadow 180ms var(--ease-spring);
+}
+
+.ideas-inline-input-wrapper:hover:not(:focus-within) {
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .ideas-inline-input-wrapper:focus-within {
-  border-color: var(--blue);
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 0 0 2px rgba(10, 103, 229, 0.22);
+  border-color: #0a67e5;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 0 0 2px rgba(10, 103, 229, 0.22);
 }
 
 .ideas-inline-input {
@@ -9920,34 +9947,59 @@ body:has(#tab-napady.active) footer.footer {
   outline: none;
   color: #fff;
   font-family: var(--font);
-  font-size: 0.95rem;
-  padding: 8px 0;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  height: 36px;
+  padding: 0;
+  margin: 0;
 }
 
 .ideas-inline-input::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.42);
 }
 
 .ideas-inline-send-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--blue), #024ab7);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  corner-shape: squircle;
+  background: #0a67e5;
   border: none;
   color: #fff;
   font-size: 1rem;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.25s ease;
+  padding: 0;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(10, 103, 229, 0.35);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(10, 103, 229, 0.22);
+  transition: background-color 180ms var(--ease-spring),
+    box-shadow 180ms var(--ease-spring),
+    transform 100ms var(--ease-spring),
+    opacity 180ms var(--ease-spring);
+}
+
+.ideas-inline-send-btn svg {
+  transition: transform 180ms var(--ease-spring);
 }
 
 .ideas-inline-send-btn:hover:not(:disabled) {
   background: var(--blue-light);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(10, 103, 229, 0.28);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.3), 0 4px 14px rgba(10, 103, 229, 0.26);
+}
+
+.ideas-inline-send-btn:hover:not(:disabled) svg {
+  transform: translate(1px, -1px);
+}
+
+.ideas-inline-send-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.ideas-inline-send-btn:focus-visible {
+  outline: none;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 0 0 2px rgba(10, 103, 229, 0.45);
 }
 
 .ideas-inline-send-btn:disabled {
@@ -9957,7 +10009,13 @@ body:has(#tab-napady.active) footer.footer {
 }
 
 .ideas-user-bar-guest {
-  justify-content: space-between;
+  align-items: center;
+  padding: 8px 8px 8px 16px;
+}
+
+.ideas-user-bar-guest .btn-discord {
+  border-radius: 12px;
+  corner-shape: squircle;
 }
 
 .ideas-guest-hint {
@@ -10864,25 +10922,7 @@ body {
   object-fit: contain !important;
 }
 
-/* 13. Squircle Design for Nápady User Bar */
-.ideas-user-bar {
-  position: relative !important;
-  top: 0 !important;
-  z-index: 10 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  background: rgba(18, 18, 21, 0.75) !important;
-  backdrop-filter: blur(28px) !important;
-  -webkit-backdrop-filter: blur(28px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 999px !important;
-  padding: 6px !important;
-  margin: 10px auto 36px auto !important;
-  max-width: 960px !important;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1) !important;
-  gap: 10px !important;
-}
+/* 13. Concentric Squircle rules for .ideas-user-bar live in the main block above */
 
 /* ==========================================================================
    STATISTIKY (STATS) TAB & INTERACTIVE LINE CHART
@@ -19240,20 +19280,21 @@ body {
   }
 
   .ideas-user-bar {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    padding: 10px !important;
-    gap: 10px !important;
-    margin: 6px auto 18px auto !important;
-    border-radius: 22px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 8px;
+    gap: 8px;
+    margin: 8px auto 16px auto;
+    border-radius: 20px;
+    corner-shape: squircle;
+    width: 100%;
+    max-width: 100%;
   }
 
   .ideas-user-bar.ideas-user-bar-guest {
     text-align: center;
+    padding: 12px 8px 8px 8px;
   }
 
   .ideas-user-bar-guest .btn-discord {
@@ -19265,11 +19306,19 @@ body {
     width: 100%;
     max-width: 100%;
     min-width: 0;
+    height: 50px;
     overflow: hidden;
-    white-space: normal;
     flex-wrap: nowrap;
     gap: 8px;
     justify-content: flex-start;
+    padding: 4px;
+    border-radius: 12px;
+    corner-shape: squircle;
+  }
+
+  .ideas-user-avatar-sm {
+    width: 40px;
+    height: 40px;
   }
 
   .ideas-user-name-sm {
@@ -19282,32 +19331,36 @@ body {
   }
 
   .ideas-logout-btn {
-    min-width: 40px;
-    min-height: 40px;
+    width: 40px;
+    height: 40px;
   }
 
   .ideas-inline-input-wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    flex: 0 0 auto !important;
-    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 50px;
+    flex: 0 0 auto;
+    padding: 4px 4px 4px 12px;
+    border-radius: 12px;
+    corner-shape: squircle;
   }
 
   .ideas-inline-input {
-    min-width: 0 !important;
-    width: 100% !important;
-    font-size: 16px !important;
-    line-height: 1.4;
-    padding: 8px 4px;
-    user-select: text !important;
-    -webkit-user-select: text !important;
+    min-width: 0;
+    width: 100%;
+    height: 40px;
+    font-size: 16px;
+    line-height: 1.25;
+    padding: 0;
+    user-select: text;
+    -webkit-user-select: text;
   }
 
   .ideas-inline-send-btn {
     flex-shrink: 0;
-    min-width: 40px;
-    min-height: 44px;
+    width: 40px;
+    height: 40px;
   }
 
   .ideas-feedback-host .inline-feedback-msg {

@@ -3270,10 +3270,10 @@ async function loadIdeasTab() {
         userBar.className = 'ideas-user-bar';
         userBar.innerHTML = `
           <div class="ideas-user-info-compact" title="${Number(u.pendingCount) || 0}/10 neschválených nápadů">
-            <img src="${escapeHtml(u.avatar) || 'https://cdn.discordapp.com/embed/avatars/0.png'}" class="ideas-user-avatar-sm" alt="${escapeHtml(u.username)}" width="28" height="28" onerror="this.onerror=null; this.src='https://cdn.discordapp.com/embed/avatars/0.png';" />
+            <img src="${escapeHtml(u.avatar) || 'https://cdn.discordapp.com/embed/avatars/0.png'}" class="ideas-user-avatar-sm" alt="${escapeHtml(u.username)}" width="36" height="36" onerror="this.onerror=null; this.src='https://cdn.discordapp.com/embed/avatars/0.png';" />
             <span class="ideas-user-name-sm">${escapeHtml(u.username)}</span>
             <span class="ideas-user-badge-sm">${UI_ICONS.star} ${escapeHtml(u.points)}</span>
-            ${u.isMajitel ? `<span style="color:#f59e0b; display:inline-flex; align-items:center; margin-left:2px;" title="Majitel">${UI_ICONS.crown}</span>` : ''}
+            ${u.isMajitel ? `<span class="ideas-user-crown" title="Majitel">${UI_ICONS.crown}</span>` : ''}
             <span class="ideas-logout-divider" aria-hidden="true"></span>
             <button
               type="button"

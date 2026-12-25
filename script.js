@@ -6885,22 +6885,15 @@ async function tributeTombstone(btn) {
     const wrap = document.getElementById('hero-rating-wrap');
     const scoreEl = document.getElementById('hero-rating-score');
     const countEl = document.getElementById('hero-rating-count');
-    const avgEl = document.getElementById('hero-rating-avg');
-    const medEl = document.getElementById('hero-rating-median');
-    const totEl = document.getElementById('hero-rating-total');
     const barsEl = document.getElementById('hero-rating-bars');
     if (!wrap || !scoreEl || !countEl) return;
 
     const count = Number(data && data.count) || 0;
     const avg = Number(data && data.average) || 0;
-    const med = Number(data && data.median) || 0;
     if (count <= 0 || avg <= 0) return;
 
     scoreEl.textContent = `${formatCzDecimal(avg, 1)} / 5`;
     countEl.textContent = formatFeedbackCount(count);
-    if (avgEl) avgEl.textContent = formatCzDecimal(avg, 2);
-    if (medEl) medEl.textContent = Number.isInteger(med) ? `${med} / 5` : `${formatCzDecimal(med, 1)} / 5`;
-    if (totEl) totEl.textContent = String(count);
 
     if (barsEl && data.distribution) {
       barsEl.innerHTML = '';

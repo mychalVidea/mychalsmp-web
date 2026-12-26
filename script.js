@@ -6938,5 +6938,38 @@ async function tributeTombstone(btn) {
   }
 })();
 
+// ── SMPClient vs OneClient Benchmark Bar Reveal ────────────────────────────
+(function initLauncherBenchmarkReveal() {
+  const setup = () => {
+    const block = document.getElementById('launcher-benchmarks');
+    if (!block) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      block.classList.add('is-in-view');
+      return;
+    }
+    if (typeof IntersectionObserver === 'undefined') {
+      block.classList.add('is-in-view');
+      return;
+    }
+    block.classList.add('bench-animate-ready');
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          block.classList.add('is-in-view');
+          io.disconnect();
+          break;
+        }
+      }
+    }, { threshold: 0.15 });
+    io.observe(block);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup, { once: true });
+  } else {
+    setup();
+  }
+})();
+
 
 

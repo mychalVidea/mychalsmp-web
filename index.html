@@ -46,7 +46,7 @@
   <link rel="preload" as="image" href="imgs/hero-bg-1440.webp"
     imagesrcset="imgs/hero-bg-960.webp 960w, imgs/hero-bg-1440.webp 1440w, imgs/2026-07-03_00.51.06.webp 1920w"
     imagesizes="100vw" fetchpriority="high" />
-  <link rel="stylesheet" href="style.css?v=20261225_v2641_media_v1" />
+  <link rel="stylesheet" href="style.css?v=20261226_bench_v1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -6156,6 +6156,196 @@
             </p>
           </div>
         </div>
+
+        <!-- Benchmark Comparison: SMPClient vs OneClient (Hairline Spec & Real F3 Measurements) -->
+        <section class="launcher-bench-block" id="launcher-benchmarks" aria-labelledby="launcher-bench-heading">
+          <div class="launcher-bench-head">
+            <div class="launcher-bench-title-group">
+              <h2 class="launcher-bench-title" id="launcher-bench-heading">Měření výkonu · SMPClient vs OneClient</h2>
+              <div class="launcher-bench-spec-bar" aria-label="Testovací sestava">
+                <span class="launcher-bench-spec-item">MC <code>26.3</code> Fabric</span>
+                <span class="launcher-bench-spec-sep" aria-hidden="true"></span>
+                <span class="launcher-bench-spec-item">Vulkan 1.4</span>
+                <span class="launcher-bench-spec-sep" aria-hidden="true"></span>
+                <span class="launcher-bench-spec-item">Ryzen 7 7700 · RTX 4070</span>
+                <span class="launcher-bench-spec-sep" aria-hidden="true"></span>
+                <span class="launcher-bench-spec-item">1920×1080</span>
+              </div>
+            </div>
+            <div class="launcher-bench-legend" aria-label="Legenda grafů">
+              <span class="bench-legend-item">
+                <span class="bench-legend-swatch bench-legend-swatch--smp" aria-hidden="true"></span>
+                <span>SMPClient</span>
+              </span>
+              <span class="bench-legend-item">
+                <span class="bench-legend-swatch bench-legend-swatch--other" aria-hidden="true"></span>
+                <span>OneClient</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="launcher-bench-grid">
+            <!-- FPS Panel -->
+            <div class="launcher-bench-panel">
+              <div class="bench-panel-head">
+                <span class="bench-panel-kicker">Snímková frekvence</span>
+                <span class="bench-panel-unit">Více je lépe · FPS</span>
+              </div>
+
+              <div class="bench-metric-list">
+                <div class="bench-metric">
+                  <div class="bench-metric-head">
+                    <span class="bench-metric-label">Medián · p50</span>
+                    <span class="bench-metric-delta bench-metric-delta--pos">+1,1 %</span>
+                  </div>
+                  <div class="bench-bars">
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name bench-bar-name--smp">SMPClient</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 1;"></div>
+                      </div>
+                      <span class="bench-bar-val bench-bar-val--smp">2 492</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">OneClient</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.9896;"></div>
+                      </div>
+                      <span class="bench-bar-val">2 466</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bench-metric">
+                  <div class="bench-metric-head">
+                    <span class="bench-metric-label">2 % low · p98</span>
+                    <span class="bench-metric-delta bench-metric-delta--pos">+4,0 %</span>
+                  </div>
+                  <div class="bench-bars">
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name bench-bar-name--smp">SMPClient</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 0.738;"></div>
+                      </div>
+                      <span class="bench-bar-val bench-bar-val--smp">1 839</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">OneClient</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.7099;"></div>
+                      </div>
+                      <span class="bench-bar-val">1 769</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bench-metric">
+                  <div class="bench-metric-head">
+                    <span class="bench-metric-label">0,5 % low · p99.5</span>
+                    <span class="bench-metric-delta bench-metric-delta--strong">+38,9 %</span>
+                  </div>
+                  <div class="bench-bars">
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name bench-bar-name--smp">SMPClient</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 0.451;"></div>
+                      </div>
+                      <span class="bench-bar-val bench-bar-val--smp">1 124</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">OneClient</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.3246;"></div>
+                      </div>
+                      <span class="bench-bar-val">809</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Memory Panel -->
+            <div class="launcher-bench-panel">
+              <div class="bench-panel-head">
+                <span class="bench-panel-kicker">Paměťová stopa</span>
+                <span class="bench-panel-unit">Méně je lépe · MB</span>
+              </div>
+
+              <div class="bench-metric-list">
+                <div class="bench-metric">
+                  <div class="bench-metric-head">
+                    <span class="bench-metric-label">Využitá RAM</span>
+                    <span class="bench-metric-delta bench-metric-delta--strong">−72,5 %</span>
+                  </div>
+                  <div class="bench-bars">
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name bench-bar-name--smp">SMPClient</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 0.2746;"></div>
+                      </div>
+                      <span class="bench-bar-val bench-bar-val--smp">770 MB</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">OneClient</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 1;"></div>
+                      </div>
+                      <span class="bench-bar-val">2 804 MB</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bench-metric">
+                  <div class="bench-metric-head">
+                    <span class="bench-metric-label">Alokovaná RAM</span>
+                    <span class="bench-metric-delta bench-metric-delta--strong">−49,4 %</span>
+                  </div>
+                  <div class="bench-bars">
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name bench-bar-name--smp">SMPClient</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 0.5062;"></div>
+                      </div>
+                      <span class="bench-bar-val bench-bar-val--smp">2 037 MB</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">OneClient</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 1;"></div>
+                      </div>
+                      <span class="bench-bar-val">4 024 MB</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bench-metric">
+                  <div class="bench-metric-head">
+                    <span class="bench-metric-label">Off-Heap paměť</span>
+                    <span class="bench-metric-delta bench-metric-delta--pos">−28,8 %</span>
+                  </div>
+                  <div class="bench-bars">
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name bench-bar-name--smp">SMPClient</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 0.7122;"></div>
+                      </div>
+                      <span class="bench-bar-val bench-bar-val--smp">386 MB</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">OneClient</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 1;"></div>
+                      </div>
+                      <span class="bench-bar-val">542 MB</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="launcher-bench-footnote">Měřeno na stejné scéně, souřadnicích i nastavení vykreslování · Sodium 0.9.4 · ModernFix · ImmediatelyFast · Java 25.</p>
+        </section>
       </div>
     </div>
   </section>
@@ -6515,7 +6705,7 @@
   <script src="nav-liquid-glass.js?v=20261126_switcher_glass_v1" defer></script>
   <script src="switcher-liquid-glass.js?v=20261126_switcher_glass_v14" defer></script>
   <script src="plasma-ambient.js?v=20261213_plasma_v8" defer></script>
-  <script src="script.js?v=20261225_v2641_media_v1" defer></script>
+  <script src="script.js?v=20261226_bench_v1" defer></script>
   <script src="skin-morph-3d.js?v=20261206_morph_v5" defer></script>
 </body>
 

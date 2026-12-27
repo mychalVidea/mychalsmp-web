@@ -6938,11 +6938,97 @@ async function tributeTombstone(btn) {
   }
 })();
 
-// ── SMPClient vs OneClient Benchmark Bar Reveal ────────────────────────────
+// ── SMPClient vs Other Clients Benchmark Reveal & Cross-Chart Hover ───────
 (function initLauncherBenchmarkReveal() {
+  const DEFAULT_HINT = '<span class="bench-readout-hint">Najeď na řádek a zvýrazní se stejný klient napříč všemi grafy</span>';
+
+  const bindCrossChartHover = (block) => {
+    const metrics = Array.from(block.querySelectorAll('.bench-metric'));
+    const rows = Array.from(block.querySelectorAll('.bench-bar-row'));
+    const readout = document.getElementById('benchHoverReadout');
+    if (!rows.length) return;
+
+    const shortKeys = ['Průměr', '1 % low', '0,1 % low', 'RAM', 'Špička', 'Off-Heap'];
+    const clientData = new Map();
+
+    metrics.forEach((metric, mIdx) => {
+      metric.querySelectorAll('.bench-bar-row').forEach((row) => {
+        const nameEl = row.querySelector('.bench-bar-name');
+        const valEl = row.querySelector('.bench-bar-val');
+        const fillEl = row.querySelector('.bench-bar-fill');
+        const clientName = nameEl ? nameEl.textContent.trim() : '';
+        if (!clientName) return;
+        const scale = fillEl ? parseFloat(fillEl.style.getPropertyValue('--bar-scale')) || 0 : 0;
+        row.dataset.client = clientName;
+        row.dataset.metricIndex = String(mIdx);
+        row.dataset.scale = String(scale);
+
+        if (!clientData.has(clientName)) clientData.set(clientName, []);
+        clientData.get(clientName)[mIdx] = valEl ? valEl.textContent.trim() : '—';
+      });
+    });
+
+    const clearHover = () => {
+      block.classList.remove('has-hover-client');
+      rows.forEach((r) => r.classList.remove('is-hovered-client'));
+      block.querySelectorAll('.bench-bar-track').forEach((t) => {
+        t.style.removeProperty('--guide-x');
+      });
+      if (readout) readout.innerHTML = DEFAULT_HINT;
+    };
+
+    const setHoverClient = (clientName) => {
+      if (!clientName) {
+        clearHover();
+        return;
+      }
+      block.classList.add('has-hover-client');
+      const guides = new Map();
+      rows.forEach((r) => {
+        const match = r.dataset.client === clientName;
+        r.classList.toggle('is-hovered-client', match);
+        if (match) guides.set(r.dataset.metricIndex, parseFloat(r.dataset.scale) || 0);
+      });
+
+      metrics.forEach((metric, mIdx) => {
+        const pct = Math.max(0, Math.min(100, (guides.get(String(mIdx)) || 0) * 100));
+        metric.querySelectorAll('.bench-bar-track').forEach((track) => {
+          track.style.setProperty('--guide-x', `${pct.toFixed(2)}%`);
+        });
+      });
+
+      if (readout) {
+        const vals = clientData.get(clientName) || [];
+        const isSmp = clientName === 'SMPClient';
+        const parts = shortKeys.map((label, idx) => {
+          const val = vals[idx] || '—';
+          return `<span class="bench-readout-item"><span class="bench-readout-key">${label}:</span><span class="bench-readout-val${isSmp ? ' bench-readout-val--smp' : ''}">${val}</span></span>`;
+        });
+        readout.innerHTML = `<span class="bench-readout-client"><span class="bench-readout-swatch${isSmp ? ' bench-readout-swatch--smp' : ''}"></span>${clientName}</span><span class="bench-readout-sep" aria-hidden="true"></span>${parts.join('')}`;
+      }
+    };
+
+    rows.forEach((row) => {
+      row.setAttribute('tabindex', '0');
+      row.addEventListener('pointerenter', () => setHoverClient(row.dataset.client));
+      row.addEventListener('focus', () => setHoverClient(row.dataset.client));
+      row.addEventListener('blur', clearHover);
+    });
+
+    const grid = block.querySelector('.launcher-bench-grid');
+    if (grid) {
+      grid.addEventListener('pointerleave', clearHover);
+    } else {
+      block.addEventListener('pointerleave', clearHover);
+    }
+  };
+
   const setup = () => {
     const block = document.getElementById('launcher-benchmarks');
     if (!block) return;
+
+    bindCrossChartHover(block);
+
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       block.classList.add('is-in-view');
       return;

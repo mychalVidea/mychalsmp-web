@@ -21367,6 +21367,15 @@ body.has-legacy-domain-banner .tab-section {
   color: #e2e8f0;
 }
 
+.bench-metric-sub {
+  margin-left: 6px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .bench-metric-delta {
   font-size: 0.78rem;
   font-weight: 700;
@@ -21390,20 +21399,154 @@ body.has-legacy-domain-banner .tab-section {
 
 .bench-bar-row {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) 70px;
+  grid-template-columns: 102px minmax(0, 1fr) 70px;
   align-items: center;
   gap: 12px;
+  padding: 2px 6px;
+  margin: 0 -6px;
+  border-radius: 6px;
+  corner-shape: squircle;
+  cursor: pointer;
+  transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bench-bar-row--smp {
+  background: transparent;
+  box-shadow: none;
+}
+
+.bench-bar-row--smp .bench-bar-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.launcher-bench-block.has-hover-client .bench-bar-row:not(.is-hovered-client) {
+  opacity: 0.32;
+}
+
+.launcher-bench-block.has-hover-client .bench-bar-row.is-hovered-client {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.launcher-bench-block.has-hover-client .bench-bar-row.is-hovered-client .bench-bar-name {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.launcher-bench-block.has-hover-client .bench-bar-row--smp.is-hovered-client .bench-bar-name {
+  font-weight: 700;
+}
+
+.launcher-bench-block.has-hover-client .bench-bar-row.is-hovered-client .bench-bar-val {
+  color: #ffffff;
+}
+
+.launcher-bench-block.has-hover-client .bench-bar-row.is-hovered-client .bench-bar-fill--other {
+  background: rgba(255, 255, 255, 0.34);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+}
+
+.launcher-bench-block.has-hover-client .bench-bar-row--smp.is-hovered-client .bench-bar-fill--smp {
+  background: #1a78f5;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.42);
+}
+
+.bench-bar-track::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--guide-x, -10px);
+  width: 1px;
+  background: rgba(255, 255, 255, 0.65);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, left 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.launcher-bench-block.has-hover-client .bench-bar-track::after {
+  opacity: 0.7;
 }
 
 .bench-bar-name {
+  text-align: left;
   font-size: 0.75rem;
   color: #94a3b8;
   white-space: nowrap;
+  transition: color 160ms ease;
 }
 
 .bench-bar-name--smp {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.launcher-bench-readout {
+  margin-top: 12px;
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 9px;
+  corner-shape: squircle;
+  background: #0f0f13;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.76rem;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-readout-hint {
+  color: #64748b;
+}
+
+.bench-readout-client {
+  color: #ffffff;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bench-readout-swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.bench-readout-swatch--smp {
+  background: #0a67e5;
+}
+
+.bench-readout-sep {
+  width: 1px;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.bench-readout-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.bench-readout-key {
+  color: #64748b;
+}
+
+.bench-readout-val {
   color: #e2e8f0;
   font-weight: 600;
+}
+
+.bench-readout-val--smp {
+  color: #ffffff;
 }
 
 .bench-bar-track {
@@ -21449,7 +21592,8 @@ body.has-legacy-domain-banner .tab-section {
 }
 
 .bench-bar-val--smp {
-  color: #f8fafc;
+  color: #ffffff;
+  font-weight: 700;
 }
 
 .launcher-bench-footnote {
@@ -21471,7 +21615,7 @@ body.has-legacy-domain-banner .tab-section {
 
 @media (max-width: 480px) {
   .bench-bar-row {
-    grid-template-columns: 64px minmax(0, 1fr) 62px;
+    grid-template-columns: 92px minmax(0, 1fr) 62px;
     gap: 8px;
   }
 }

@@ -46,7 +46,7 @@
   <link rel="preload" as="image" href="imgs/hero-bg-1440.webp"
     imagesrcset="imgs/hero-bg-960.webp 960w, imgs/hero-bg-1440.webp 1440w, imgs/2026-07-03_00.51.06.webp 1920w"
     imagesizes="100vw" fetchpriority="high" />
-  <link rel="stylesheet" href="style.css?v=20261226_bench_v1" />
+  <link rel="stylesheet" href="style.css?v=20261227_bench_v6" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -6157,11 +6157,11 @@
           </div>
         </div>
 
-        <!-- Benchmark Comparison: SMPClient vs OneClient (Hairline Spec & Real F3 Measurements) -->
+        <!-- Benchmark Comparison: SMPClient vs Other Clients -->
         <section class="launcher-bench-block" id="launcher-benchmarks" aria-labelledby="launcher-bench-heading">
           <div class="launcher-bench-head">
             <div class="launcher-bench-title-group">
-              <h2 class="launcher-bench-title" id="launcher-bench-heading">Měření výkonu · SMPClient vs OneClient</h2>
+              <h2 class="launcher-bench-title" id="launcher-bench-heading">Měření výkonu · SMPClient vs ostatní klienty</h2>
               <div class="launcher-bench-spec-bar" aria-label="Testovací sestava">
                 <span class="launcher-bench-spec-item">MC <code>26.3</code> Fabric</span>
                 <span class="launcher-bench-spec-sep" aria-hidden="true"></span>
@@ -6179,7 +6179,7 @@
               </span>
               <span class="bench-legend-item">
                 <span class="bench-legend-swatch bench-legend-swatch--other" aria-hidden="true"></span>
-                <span>OneClient</span>
+                <span>Ostatní klienty</span>
               </span>
             </div>
           </div>
@@ -6195,11 +6195,11 @@
               <div class="bench-metric-list">
                 <div class="bench-metric">
                   <div class="bench-metric-head">
-                    <span class="bench-metric-label">Průměr bez F3</span>
-                    <span class="bench-metric-delta bench-metric-delta--strong">+4,7 %</span>
+                    <span class="bench-metric-label">Průměrné FPS</span>
+                    <span class="bench-metric-delta bench-metric-delta--strong">+67,9 % vs Vanilla</span>
                   </div>
                   <div class="bench-bars">
-                    <div class="bench-bar-row">
+                    <div class="bench-bar-row bench-bar-row--smp">
                       <span class="bench-bar-name bench-bar-name--smp">SMPClient</span>
                       <div class="bench-bar-track">
                         <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 1;"></div>
@@ -6209,55 +6209,139 @@
                     <div class="bench-bar-row">
                       <span class="bench-bar-name">OneClient</span>
                       <div class="bench-bar-track">
-                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.9549;"></div>
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.8876;"></div>
                       </div>
-                      <span class="bench-bar-val">3 261</span>
+                      <span class="bench-bar-val">3 031</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Dawn</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.7274;"></div>
+                      </div>
+                      <span class="bench-bar-val">2 484</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Fabulously Opt.</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.6114;"></div>
+                      </div>
+                      <span class="bench-bar-val">2 088</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Vanilla</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.5956;"></div>
+                      </div>
+                      <span class="bench-bar-val">2 034</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Lunar Client</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.5953;"></div>
+                      </div>
+                      <span class="bench-bar-val">2 033</span>
                     </div>
                   </div>
                 </div>
 
                 <div class="bench-metric">
                   <div class="bench-metric-head">
-                    <span class="bench-metric-label">2 % low · p98</span>
-                    <span class="bench-metric-delta bench-metric-delta--pos">+4,0 %</span>
+                    <span class="bench-metric-label">FPS při akci <span class="bench-metric-sub">1 % low · p99</span></span>
+                    <span class="bench-metric-delta bench-metric-delta--strong">+21,1 % vs Vanilla</span>
                   </div>
                   <div class="bench-bars">
                     <div class="bench-bar-row">
+                      <span class="bench-bar-name">Dawn</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.4707;"></div>
+                      </div>
+                      <span class="bench-bar-val">1 608</span>
+                    </div>
+                    <div class="bench-bar-row bench-bar-row--smp">
                       <span class="bench-bar-name bench-bar-name--smp">SMPClient</span>
                       <div class="bench-bar-track">
-                        <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 0.5385;"></div>
+                        <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 0.4459;"></div>
                       </div>
-                      <span class="bench-bar-val bench-bar-val--smp">1 839</span>
+                      <span class="bench-bar-val bench-bar-val--smp">1 523</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Fabulously Opt.</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.4239;"></div>
+                      </div>
+                      <span class="bench-bar-val">1 448</span>
                     </div>
                     <div class="bench-bar-row">
                       <span class="bench-bar-name">OneClient</span>
                       <div class="bench-bar-track">
-                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.5180;"></div>
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.4216;"></div>
                       </div>
-                      <span class="bench-bar-val">1 769</span>
+                      <span class="bench-bar-val">1 440</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Vanilla</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.3682;"></div>
+                      </div>
+                      <span class="bench-bar-val">1 257</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Lunar Client</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.2286;"></div>
+                      </div>
+                      <span class="bench-bar-val">781</span>
                     </div>
                   </div>
                 </div>
 
                 <div class="bench-metric">
                   <div class="bench-metric-head">
-                    <span class="bench-metric-label">0,5 % low · p99.5</span>
-                    <span class="bench-metric-delta bench-metric-delta--strong">+38,9 %</span>
+                    <span class="bench-metric-label">Nejnižší záseky <span class="bench-metric-sub">0,1 % low · p99.9</span></span>
+                    <span class="bench-metric-delta bench-metric-delta--strong">+8,2 % vs Vanilla</span>
                   </div>
                   <div class="bench-bars">
-                    <div class="bench-bar-row">
+                    <div class="bench-bar-row bench-bar-row--smp">
                       <span class="bench-bar-name bench-bar-name--smp">SMPClient</span>
                       <div class="bench-bar-track">
-                        <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 0.3291;"></div>
+                        <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 0.2028;"></div>
                       </div>
-                      <span class="bench-bar-val bench-bar-val--smp">1 124</span>
+                      <span class="bench-bar-val bench-bar-val--smp">693</span>
                     </div>
                     <div class="bench-bar-row">
                       <span class="bench-bar-name">OneClient</span>
                       <div class="bench-bar-track">
-                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.2369;"></div>
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.1960;"></div>
                       </div>
-                      <span class="bench-bar-val">809</span>
+                      <span class="bench-bar-val">669</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Vanilla</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.1875;"></div>
+                      </div>
+                      <span class="bench-bar-val">640</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Dawn</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.1797;"></div>
+                      </div>
+                      <span class="bench-bar-val">614</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Fabulously Opt.</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.1646;"></div>
+                      </div>
+                      <span class="bench-bar-val">562</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Lunar Client</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.1421;"></div>
+                      </div>
+                      <span class="bench-bar-val">485</span>
                     </div>
                   </div>
                 </div>
@@ -6274,62 +6358,146 @@
               <div class="bench-metric-list">
                 <div class="bench-metric">
                   <div class="bench-metric-head">
-                    <span class="bench-metric-label">Průměrně využitá RAM</span>
-                    <span class="bench-metric-delta bench-metric-delta--strong">−62,5 %</span>
+                    <span class="bench-metric-label">Využitá paměť RAM <span class="bench-metric-sub">průměr</span></span>
+                    <span class="bench-metric-delta bench-metric-delta--strong">−84,0 % vs Vanilla</span>
                   </div>
                   <div class="bench-bars">
                     <div class="bench-bar-row">
+                      <span class="bench-bar-name">Dawn</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.0698;"></div>
+                      </div>
+                      <span class="bench-bar-val">409 MB</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Fabulously Opt.</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.0986;"></div>
+                      </div>
+                      <span class="bench-bar-val">578 MB</span>
+                    </div>
+                    <div class="bench-bar-row bench-bar-row--smp">
                       <span class="bench-bar-name bench-bar-name--smp">SMPClient</span>
                       <div class="bench-bar-track">
-                        <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 0.3746;"></div>
+                        <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 0.1602;"></div>
                       </div>
                       <span class="bench-bar-val bench-bar-val--smp">939 MB</span>
                     </div>
                     <div class="bench-bar-row">
                       <span class="bench-bar-name">OneClient</span>
                       <div class="bench-bar-track">
-                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 1;"></div>
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.4277;"></div>
                       </div>
                       <span class="bench-bar-val">2 507 MB</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Lunar Client</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.4490;"></div>
+                      </div>
+                      <span class="bench-bar-val">2 632 MB</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Vanilla</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 1;"></div>
+                      </div>
+                      <span class="bench-bar-val">5 862 MB</span>
                     </div>
                   </div>
                 </div>
 
                 <div class="bench-metric">
                   <div class="bench-metric-head">
-                    <span class="bench-metric-label">Špička využití RAM</span>
-                    <span class="bench-metric-delta bench-metric-delta--strong">−64,7 %</span>
+                    <span class="bench-metric-label">Nejvyšší zátěž RAM <span class="bench-metric-sub">špička</span></span>
+                    <span class="bench-metric-delta bench-metric-delta--strong">−83,7 % vs Vanilla</span>
                   </div>
                   <div class="bench-bars">
                     <div class="bench-bar-row">
+                      <span class="bench-bar-name">Fabulously Opt.</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.1220;"></div>
+                      </div>
+                      <span class="bench-bar-val">948 MB</span>
+                    </div>
+                    <div class="bench-bar-row bench-bar-row--smp">
                       <span class="bench-bar-name bench-bar-name--smp">SMPClient</span>
                       <div class="bench-bar-track">
-                        <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 0.3529;"></div>
+                        <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 0.1426;"></div>
                       </div>
                       <span class="bench-bar-val bench-bar-val--smp">1 108 MB</span>
                     </div>
                     <div class="bench-bar-row">
+                      <span class="bench-bar-name">Dawn</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.2635;"></div>
+                      </div>
+                      <span class="bench-bar-val">2 048 MB</span>
+                    </div>
+                    <div class="bench-bar-row">
                       <span class="bench-bar-name">OneClient</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.4040;"></div>
+                      </div>
+                      <span class="bench-bar-val">3 140 MB</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Vanilla</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.8739;"></div>
+                      </div>
+                      <span class="bench-bar-val">6 792 MB</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Lunar Client</span>
                       <div class="bench-bar-track">
                         <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 1;"></div>
                       </div>
-                      <span class="bench-bar-val">3 140 MB</span>
+                      <span class="bench-bar-val">7 772 MB</span>
                     </div>
                   </div>
                 </div>
 
                 <div class="bench-metric">
                   <div class="bench-metric-head">
-                    <span class="bench-metric-label">Off-Heap paměť</span>
-                    <span class="bench-metric-delta bench-metric-delta--strong">−37,4 %</span>
+                    <span class="bench-metric-label">Paměť mimo hru <span class="bench-metric-sub">off-heap</span></span>
+                    <span class="bench-metric-delta">+86,8 % vs Vanilla</span>
                   </div>
                   <div class="bench-bars">
                     <div class="bench-bar-row">
+                      <span class="bench-bar-name">Vanilla</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.3350;"></div>
+                      </div>
+                      <span class="bench-bar-val">205 MB</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Fabulously Opt.</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.4641;"></div>
+                      </div>
+                      <span class="bench-bar-val">284 MB</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Dawn</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.5098;"></div>
+                      </div>
+                      <span class="bench-bar-val">312 MB</span>
+                    </div>
+                    <div class="bench-bar-row bench-bar-row--smp">
                       <span class="bench-bar-name bench-bar-name--smp">SMPClient</span>
                       <div class="bench-bar-track">
                         <div class="bench-bar-fill bench-bar-fill--smp" style="--bar-scale: 0.6258;"></div>
                       </div>
                       <span class="bench-bar-val bench-bar-val--smp">383 MB</span>
+                    </div>
+                    <div class="bench-bar-row">
+                      <span class="bench-bar-name">Lunar Client</span>
+                      <div class="bench-bar-track">
+                        <div class="bench-bar-fill bench-bar-fill--other" style="--bar-scale: 0.6503;"></div>
+                      </div>
+                      <span class="bench-bar-val">398 MB</span>
                     </div>
                     <div class="bench-bar-row">
                       <span class="bench-bar-name">OneClient</span>
@@ -6343,8 +6511,9 @@
               </div>
             </div>
           </div>
-
-          <p class="launcher-bench-footnote">Průměr z opakovaných měření na stejné scéně, souřadnicích i nastavení · Sodium 0.9.4 · Vulkan · SMP-JRE 25 · GraalVM CE.</p>
+          <div class="launcher-bench-readout" id="benchHoverReadout" aria-live="polite">
+            <span class="bench-readout-hint">Najeď na řádek a zvýrazní se stejný klient napříč všemi grafy</span>
+          </div>
         </section>
       </div>
     </div>
@@ -6705,7 +6874,7 @@
   <script src="nav-liquid-glass.js?v=20261126_switcher_glass_v1" defer></script>
   <script src="switcher-liquid-glass.js?v=20261126_switcher_glass_v14" defer></script>
   <script src="plasma-ambient.js?v=20261213_plasma_v8" defer></script>
-  <script src="script.js?v=20261226_bench_v1" defer></script>
+  <script src="script.js?v=20261227_bench_v2" defer></script>
   <script src="skin-morph-3d.js?v=20261206_morph_v5" defer></script>
 </body>
 

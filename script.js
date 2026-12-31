@@ -91,6 +91,12 @@ function handleUrlRouting() {
     executeTabSwitch('privacy', false);
   } else if (route === 'terms' || route === 'tos' || route === 'podminky') {
     executeTabSwitch('terms', false);
+  } else if (route === 'enchanty' || route === 'enchants' || route === 'custom-enchants') {
+    executeTabSwitch('home', false);
+    setTimeout(() => {
+      const sec = document.getElementById('custom-enchants');
+      if (sec) sec.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    }, 120);
   } else if (route === 'home' || route === '' || route === 'index.html') {
     executeTabSwitch('home', false);
   }
@@ -367,12 +373,15 @@ function executeTabSwitch(name, updateUrl = true) {
   }
 
   if (typeof updateAllSegmentedPills === 'function') updateAllSegmentedPills();
+  if (name === 'home' && typeof window.__syncEnchantsShowcase === 'function') window.__syncEnchantsShowcase();
   setTimeout(() => {
     if (typeof updateAllSegmentedPills === 'function') updateAllSegmentedPills();
+    if (name === 'home' && typeof window.__syncEnchantsShowcase === 'function') window.__syncEnchantsShowcase();
     if (window.__switcherLiquidGlass) window.__switcherLiquidGlass.resetAllHidden();
   }, 40);
   setTimeout(() => {
     if (typeof updateAllSegmentedPills === 'function') updateAllSegmentedPills();
+    if (name === 'home' && typeof window.__syncEnchantsShowcase === 'function') window.__syncEnchantsShowcase();
   }, 280);
 
   if (updateUrl && window.location.protocol !== 'file:') {
@@ -3141,11 +3150,27 @@ async function submitBugReport(e) {
       const ticketUserAvatar = document.getElementById('ticket-user-avatar');
       const ticketUserName = document.getElementById('ticket-user-name');
       const ticketTitle = document.getElementById('ticket-success-title');
+      const ticketSubtitle = document.getElementById('ticket-success-subtitle');
+      const ticketRewardBanner = document.getElementById('ticket-reward-banner');
+      const ticketUnbanDiscord = document.getElementById('ticket-unban-discord');
+      const ticketDiscordCta = document.getElementById('ticket-discord-cta');
+      const ticketUserNote = document.getElementById('ticket-user-note');
+      const ticketAgainText = document.getElementById('ticket-again-text');
 
       if (ticketIdEl) ticketIdEl.textContent = ticketNum;
       if (ticketUserAvatar) ticketUserAvatar.src = `https://mc-heads.net/avatar/${encodeURIComponent(nick)}/48`;
       if (ticketUserName) ticketUserName.textContent = nick;
       if (ticketTitle) ticketTitle.textContent = isUnban ? 'Žádost o unban byla odeslána' : 'Nahlášení bylo odesláno';
+      if (ticketSubtitle) ticketSubtitle.textContent = isUnban ? 'Žádost byla předána admin týmu na Discordu.' : 'Zpráva byla předána admin týmu na Discordu.';
+      if (ticketRewardBanner) ticketRewardBanner.style.display = isUnban ? 'none' : '';
+      if (ticketUnbanDiscord) ticketUnbanDiscord.style.display = isUnban ? '' : 'none';
+      if (ticketDiscordCta) ticketDiscordCta.style.display = isUnban ? '' : 'none';
+      if (ticketUserNote) {
+        ticketUserNote.textContent = isUnban
+          ? 'Na webový formulář nelze odepisovat. Pro další komunikaci si založ ticket na Discordu.'
+          : 'Díky za nahlášení. Po ověření chyby dostaneš ve hře odměnu podle závažnosti.';
+      }
+      if (ticketAgainText) ticketAgainText.textContent = isUnban ? 'Zpět na formulář' : 'Nahlásit další problém';
 
       // Smooth switch to ticket confirmation
       const cardFront = document.getElementById('bug-card-front');

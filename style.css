@@ -9235,11 +9235,14 @@ select:focus {
   align-items: center;
 }
 
-.ticket-reward-banner {
+.ticket-reward-banner,
+.ticket-unban-discord {
   background: rgba(10, 103, 229, 0.12);
   border: 1px solid rgba(10, 103, 229, 0.35);
-  border-radius: var(--radius-sm);
-  padding: 10px 16px;
+  border-radius: 12px;
+  corner-shape: squircle;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  padding: 12px 16px;
   margin-bottom: 20px;
   display: flex;
   align-items: center;
@@ -9247,7 +9250,51 @@ select:focus {
   gap: 10px;
   color: var(--blue-light);
   font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.ticket-unban-discord .ui-icon-svg {
+  flex-shrink: 0;
+}
+
+.ticket-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-ticket-discord {
+  background: #0a67e5;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(10, 103, 229, 0.22);
+  color: #ffffff;
+  min-height: 44px;
+  padding: 11px 22px;
+  border-radius: 12px;
+  corner-shape: squircle;
   font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-ticket-discord:hover {
+  background: #1474f5;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-ticket-discord:active {
+  transform: scale(0.975);
 }
 
 .bug-reward-pill {
@@ -9318,24 +9365,32 @@ select:focus {
 }
 
 .btn-ticket-again {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #18181c;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
   color: #f8fafc;
-  padding: 11px 24px;
+  min-height: 44px;
+  padding: 11px 22px;
   border-radius: 12px;
+  corner-shape: squircle;
   font-weight: 700;
   font-size: 0.92rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: all 0.2s ease;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-ticket-again:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.25);
-  transform: translateY(-1px);
+  background: #202026;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.btn-ticket-again:active {
+  transform: scale(0.975);
 }
 
 /* ==========================================
@@ -19803,35 +19858,124 @@ body {
   margin-top: 48px;
 }
 
-.home-faq-header {
+.home-faq-shell {
+  border-radius: 16px;
+  corner-shape: squircle;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-faq-shell:hover {
+  border-color: var(--border-hover);
+}
+
+.home-faq-summary {
+  list-style: none;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 16px;
+  padding: 16px 20px;
+  cursor: pointer;
+  user-select: none;
+  background: var(--surface);
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.home-faq-summary::marker {
+  content: '';
+}
+
+.home-faq-summary:hover {
+  background: var(--surface2);
+}
+
+.home-faq-summary:active {
+  transform: scale(0.994);
+}
+
+.home-faq-summary:focus-visible {
+  outline: 2px solid #0a67e5;
+  outline-offset: -2px;
+}
+
+.home-faq-summary-left {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
   flex-wrap: wrap;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .home-faq-title {
-  font-size: 1.25rem;
+  margin: 0;
+  font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text);
   line-height: 1.25;
 }
 
-.home-faq-shell {
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--border);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
+.home-faq-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  corner-shape: squircle;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--text-muted);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-faq-shell[open] .home-faq-chevron {
+  transform: rotate(180deg);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Smooth progressive-enhancement dropdown reveal (zero JS required) */
+.home-faq-shell::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition: block-size 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    content-visibility 300ms allow-discrete;
+}
+
+.home-faq-shell[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .home-faq-shell {
+    interpolate-size: allow-keywords;
+  }
 }
 
 .home-faq-grid {
   display: grid;
   grid-template-columns: 1fr;
+  border-top: 1px solid var(--border);
   gap: 1px;
+  background: var(--border);
 }
 
 .home-faq-row {
@@ -19871,8 +20015,20 @@ body {
     margin-top: 32px;
   }
 
+  .home-faq-summary {
+    padding: 14px 16px;
+  }
+
   .home-faq-row {
     padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-faq-shell::details-content,
+  .home-faq-chevron,
+  .home-faq-summary {
+    transition: none;
   }
 }
 
@@ -21626,5 +21782,627 @@ body.has-legacy-domain-banner .tab-section {
   }
   .launcher-bench-block.bench-animate-ready:not(.is-in-view) .bench-bar-fill {
     transform: scaleX(var(--bar-scale, 1));
+  }
+}
+
+/* =============================================
+   CUSTOM ENCHANTS EDITORIAL SHOWCASE
+   Desktop: Seamless Page-Embedded Apple Scrollytelling (Zero Outer Box)
+   Mobile (<= 960px): Compact Contained Matte Obsidian Card
+   ============================================= */
+
+.enchants-showcase-block {
+  --enchant-accent: #21DE00;
+  margin-top: 96px;
+  margin-bottom: 32px;
+}
+
+/* Apple-style Editorial Header with Scroll Reveal */
+.enchants-editorial-head {
+  max-width: 68ch;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.enchants-editorial-head.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.enchants-title {
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.enchants-lead {
+  margin: 0;
+  font-size: 1rem;
+  color: #94a3b8;
+  line-height: 1.55;
+  max-width: 58ch;
+}
+
+/* Sticky Floating Chapter Rail (Desktop) */
+.enchants-sticky-rail {
+  position: sticky;
+  top: 76px;
+  z-index: 30;
+  margin-bottom: 32px;
+}
+
+/* Pixel-Exact Concentric Pill Bar:
+   Outer border-box radius 16px - 1px border = 15px padding-box radius
+   15px - 4px padding = 11px exact inner concentric radius */
+.enchants-selector {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  box-sizing: border-box;
+  background: rgba(12, 12, 15, 0.82);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  corner-shape: squircle;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.enchants-selector-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  box-sizing: border-box;
+  background: #1a1a20;
+  border-radius: 11px;
+  corner-shape: squircle;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, width;
+}
+
+.enchants-tab-btn {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  margin: 0;
+  border: 0;
+  box-sizing: border-box;
+  background: transparent;
+  border-radius: 11px;
+  corner-shape: squircle;
+  color: #94a3b8;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.enchants-tab-btn:hover {
+  color: #f8fafc;
+}
+
+.enchants-tab-btn:active {
+  transform: scale(0.975);
+}
+
+.enchants-tab-btn.active {
+  color: #ffffff;
+}
+
+.enchants-tab-icon {
+  width: 22px;
+  height: 22px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  flex-shrink: 0;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.enchants-tab-btn.active .enchants-tab-icon {
+  transform: scale(1.08);
+}
+
+.enchants-tab-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =============================================
+   DESKTOP EMBEDDED 2-COLUMN EDITORIAL GRID (Zero Box Container!)
+   ============================================= */
+.enchants-showcase-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(340px, 0.92fr);
+  gap: 48px;
+  align-items: start;
+}
+
+/* Sticky Left Stage — Floating Seamlessly on Page Background */
+.enchants-sticky-stage {
+  position: sticky;
+  top: 152px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Pixel-Exact Concentric Level Switcher:
+   Outer 10px - 1px border - 3px padding = 6px exact inner radius */
+.enchant-level-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  box-sizing: border-box;
+  background: #0f0f13;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  corner-shape: squircle;
+}
+
+.enchant-level-switch[hidden] {
+  display: none;
+}
+
+.enchant-level-pill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border: 0;
+  box-sizing: border-box;
+  background: #0a67e5;
+  border-radius: 6px;
+  corner-shape: squircle;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.enchant-level-btn {
+  position: relative;
+  z-index: 2;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 8px;
+  margin: 0;
+  border: 0;
+  box-sizing: border-box;
+  background: transparent;
+  border-radius: 6px;
+  corner-shape: squircle;
+  color: #94a3b8;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.enchant-level-btn:hover {
+  color: #ffffff;
+}
+
+.enchant-level-btn:active {
+  transform: scale(0.95);
+}
+
+.enchant-level-btn.active {
+  color: #ffffff;
+}
+
+/* Seamless borderless canvas: generous vertical room so 3D scenes never clip */
+.enchants-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(480px, 64vh, 620px);
+  overflow: visible;
+}
+
+@keyframes enchantStageReveal {
+  from {
+    opacity: 0.45;
+    transform: scale(0.985) translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.enchants-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* =============================================
+   RIGHT COLUMN: OPEN EDITORIAL SCROLL CHAPTERS
+   ============================================= */
+.enchants-chapters {
+  display: flex;
+  flex-direction: column;
+}
+
+.enchant-chapter {
+  min-height: 64vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  opacity: 0.32;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.enchant-chapter:last-child {
+  border-bottom: none;
+}
+
+.enchant-chapter:hover {
+  opacity: 0.72;
+}
+
+.enchant-chapter.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  cursor: default;
+}
+
+.enchant-chapter-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.enchant-chapter-idx {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--enchant-accent);
+}
+
+.enchant-chapter-ns {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.enchant-chapter-headrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.enchant-chapter-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #f8fafc;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+.enchant-chapter-headrow .enchant-chapter-title {
+  margin-bottom: 0;
+}
+
+.enchant-chapter-headrow + .enchant-chapter-desc {
+  margin-top: 12px;
+}
+
+.enchant-chapter-desc {
+  margin: 0 0 24px;
+  font-size: 0.94rem;
+  color: #94a3b8;
+  line-height: 1.6;
+  max-width: 52ch;
+}
+
+/* Embedded Texture-Pack Book Specimen + Authentic MC Tooltip */
+.enchant-specimen-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.enchant-book-pedestal {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  corner-shape: squircle;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.enchant-pixel-sprite {
+  display: block;
+  width: 68px;
+  height: 68px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55));
+}
+
+.enchant-pixel-mini {
+  width: 20px;
+  height: 20px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  flex-shrink: 0;
+}
+
+.enchant-glint-layer {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  pointer-events: none;
+  -webkit-mask-size: 68px 68px;
+  mask-size: 68px 68px;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  mix-blend-mode: screen;
+  opacity: 0.52;
+  overflow: hidden;
+}
+
+.enchant-glint-layer::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  background: linear-gradient(
+    118deg,
+    transparent 34%,
+    rgba(168, 85, 247, 0.45) 45%,
+    rgba(216, 180, 254, 0.85) 50%,
+    rgba(168, 85, 247, 0.45) 55%,
+    transparent 66%
+  );
+  transform: translate3d(-65%, 0, 0);
+  animation: enchantBookGlint 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes enchantBookGlint {
+  0%, 20% {
+    transform: translate3d(-70%, 0, 0);
+  }
+  72%, 100% {
+    transform: translate3d(70%, 0, 0);
+  }
+}
+
+/* Authentic Minecraft Tooltip */
+.enchant-mc-tooltip {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 12px 14px;
+  background: rgba(16, 0, 18, 0.92);
+  border: 2px solid #2b0664;
+  outline: 1px solid #09000c;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 0 rgba(160, 96, 255, 0.32), 0 8px 22px rgba(0, 0, 0, 0.45);
+  font-family: var(--font-minecraft);
+  letter-spacing: 0.02em;
+}
+
+.mc-tt-title {
+  font-size: 0.9rem;
+  color: #ffff55;
+  text-shadow: 2px 2px 0 #3f3f15;
+  line-height: 1.35;
+}
+
+.mc-tt-ench {
+  margin-top: 4px;
+  font-size: 0.86rem;
+  color: #c4c4cc;
+  text-shadow: 2px 2px 0 #2a2a2e;
+  line-height: 1.35;
+}
+
+.mc-tt-target {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  line-height: 1.3;
+}
+
+/* Unboxed Hairline Spec Rows */
+.enchant-spec-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.enchant-spec-row {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  align-items: baseline;
+}
+
+.enchant-spec-row:last-child {
+  border-bottom: none;
+}
+
+.enchant-spec-row dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.enchant-spec-row dd {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  line-height: 1.48;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =============================================
+   MOBILE (<= 960px): CLEAN CONTAINED MATTE OBSIDIAN CARD
+   ============================================= */
+@media (max-width: 960px) {
+  .enchants-showcase-block {
+    margin-top: 48px;
+  }
+
+  .enchants-editorial-head {
+    opacity: 1;
+    transform: none;
+    margin-bottom: 16px;
+  }
+
+  .enchants-sticky-rail {
+    position: static;
+    margin-bottom: 12px;
+  }
+
+  .enchants-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: #0f0f13;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Contained card wrapper on mobile only */
+  .enchants-showcase-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+    background: #121215;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    corner-shape: squircle;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 18px 45px rgba(0, 0, 0, 0.55);
+  }
+
+  .enchants-sticky-stage {
+    position: static;
+    background: #0c0c0f;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .enchants-canvas-wrap {
+    height: 380px;
+    overflow: hidden;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* Only show the active chapter cleanly inside the mobile card */
+  .enchant-chapter {
+    display: none;
+    min-height: 0;
+    opacity: 1;
+    transform: none;
+    padding: 20px 16px;
+    border-bottom: none;
+    cursor: default;
+  }
+
+  .enchant-chapter:first-child,
+  .enchant-chapter:last-child {
+    padding: 20px 16px;
+  }
+
+  .enchant-chapter.is-active {
+    display: block;
+    animation: enchantStageReveal 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@media (max-width: 560px) {
+  .enchants-selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .enchants-canvas-wrap {
+    height: 340px;
+  }
+
+  .enchant-specimen-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .enchant-book-pedestal {
+    margin: 0 auto;
+  }
+
+  .enchant-spec-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enchants-editorial-head {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .enchant-glint-layer::before {
+    animation: none;
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  .enchants-selector-pill,
+  .enchant-level-pill,
+  .enchant-chapter {
+    transition: none;
   }
 }

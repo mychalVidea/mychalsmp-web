@@ -48,11 +48,23 @@ function showTab(name) {
 }
 
 function handleUrlRouting() {
-  const path = window.location.pathname.toLowerCase().replace(/\/$/, '');
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
   const hash = window.location.hash.toLowerCase().replace(/^#/, '');
-  const route = hash || path.split('/').pop();
+  const pathParts = path.split('/').filter(Boolean);
+  const route = hash || pathParts[pathParts.length - 1] || '';
   const urlParams = new URLSearchParams(window.location.search);
   const tierParam = (urlParams.get('tier') || '').toLowerCase();
+  const enchantParam = (urlParams.get('enchant') || '').toLowerCase().replace(/-/g, '_');
+  const ENCHANT_SLUGS = new Set(['harvester', 'delving', 'cleaving', 'dampening', 'resurgence', 'second_wind']);
+  const firstSegment = pathParts[0] || '';
+  const isEnchantPath = firstSegment === 'enchanty' || firstSegment === 'enchants' || firstSegment === 'custom-enchants';
+  const subEnchantSlug = isEnchantPath && pathParts[1] ? pathParts[1].replace(/-/g, '_') : '';
+  const hashEnchantSlug = hash ? hash.replace(/-/g, '_') : '';
+  const targetEnchantSlug =
+    (ENCHANT_SLUGS.has(enchantParam) && enchantParam) ||
+    (ENCHANT_SLUGS.has(subEnchantSlug) && subEnchantSlug) ||
+    (ENCHANT_SLUGS.has(hashEnchantSlug) && hashEnchantSlug) ||
+    '';
 
   if (route === 'smp_ppp' || route === 'smpppp' || route === 'smp+++' || tierParam === 'smp_ppp' || tierParam === 'smpppp' || tierParam === 'smp+++') {
     selectSmpTier('smp_ppp');
@@ -91,12 +103,25 @@ function handleUrlRouting() {
     executeTabSwitch('privacy', false);
   } else if (route === 'terms' || route === 'tos' || route === 'podminky') {
     executeTabSwitch('terms', false);
-  } else if (route === 'enchanty' || route === 'enchants' || route === 'custom-enchants') {
-    executeTabSwitch('home', false);
-    setTimeout(() => {
+  } else if (isEnchantPath || route === 'enchanty' || route === 'enchants' || route === 'custom-enchants' || targetEnchantSlug) {
+    executeTabSwitch('home', false, { skipScrollTop: true, seoKey: 'enchanty' });
+    const scrollToEnchants = () => {
+      if (targetEnchantSlug && typeof window.__focusEnchantShowcase === 'function') {
+        window.__focusEnchantShowcase(targetEnchantSlug);
+        return;
+      }
+      if (typeof window.__syncEnchantsShowcase === 'function') window.__syncEnchantsShowcase();
       const sec = document.getElementById('custom-enchants');
-      if (sec) sec.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-    }, 120);
+      if (sec) {
+        const navOffset = 84;
+        const targetTop = Math.max(0, window.scrollY + sec.getBoundingClientRect().top - navOffset);
+        window.scrollTo({ top: targetTop, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      }
+    };
+    setTimeout(scrollToEnchants, 80);
+    setTimeout(() => {
+      if (typeof window.__syncEnchantsShowcase === 'function') window.__syncEnchantsShowcase();
+    }, 380);
   } else if (route === 'home' || route === '' || route === 'index.html') {
     executeTabSwitch('home', false);
   }
@@ -280,7 +305,7 @@ function updateMainNavPill(targetBtn) {
 
 let currentActiveTab = 'home';
 
-function executeTabSwitch(name, updateUrl = true) {
+function executeTabSwitch(name, updateUrl = true, opts = {}) {
   currentActiveTab = name;
   document.body.style.overflow = ''; // Unlock vertical page scroll
   // Deactivate current active tab immediately with animation reset
@@ -332,7 +357,9 @@ function executeTabSwitch(name, updateUrl = true) {
   updateMainNavPill(desktopBtn);
   updateMobileBottomNavIndicator();
 
-  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  if (!opts.skipScrollTop) {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }
 
   const footer = document.querySelector('footer.footer');
   if (footer) {
@@ -465,9 +492,14 @@ function executeTabSwitch(name, updateUrl = true) {
       title: 'Nábor moderátorů | MYCHAL SMP',
       path: '/modtest',
       desc: 'Zkouška a přihláška do moderátorského týmu serveru MYCHAL SMP.'
+    },
+    enchanty: {
+      title: 'Vlastní enchanty | MYCHAL SMP',
+      path: '/enchanty',
+      desc: 'Přehled všech 6 vlastních enchantů na serveru MYCHAL SMP (Harvester, Delving, Cleaving, Dampening, Resurgence, Second Wind) včetně animací a kde je získat.'
     }
   };
-  const seoInfo = routeSeo[name] || routeSeo.home;
+  const seoInfo = routeSeo[opts.seoKey || name] || routeSeo.home;
   document.title = seoInfo.title;
   const canonicalEl = document.getElementById('canonical-link');
   if (canonicalEl) {
@@ -3217,6 +3249,7 @@ function resetBugCardState() {
 }
 
 window.addEventListener('popstate', handleUrlRouting);
+window.addEventListener('hashchange', handleUrlRouting);
 
 // ---- NÁPADY / WHITEBOARD TAB ----
 let currentIdeasData = null;

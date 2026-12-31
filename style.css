@@ -21795,6 +21795,7 @@ body.has-legacy-domain-banner .tab-section {
   --enchant-accent: #21DE00;
   margin-top: 96px;
   margin-bottom: 32px;
+  scroll-margin-top: 84px;
 }
 
 /* Apple-style Editorial Header with Scroll Reveal */

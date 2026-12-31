@@ -77,6 +77,13 @@ const ROUTE_DEFS = [
     path: '/modtest',
     title: 'Nábor moderátorů | MYCHAL SMP',
     description: 'Zkouška a přihláška do moderátorského týmu serveru MYCHAL SMP.'
+  },
+  {
+    aliases: ['/enchanty', '/enchants', '/custom-enchants'],
+    tab: 'home',
+    path: '/enchanty',
+    title: 'Vlastní enchanty | MYCHAL SMP',
+    description: 'Přehled všech 6 vlastních enchantů na serveru MYCHAL SMP (Harvester, Delving, Cleaving, Dampening, Resurgence, Second Wind) včetně animací a kde je získat.'
   }
 ];
 
@@ -240,6 +247,9 @@ export async function onRequest(context) {
 
   // 4. Pro aplikační SPA cesty obsloužit index.html s per-route Edge SEO hlavičkami a aktivní sekcí
   const res = await context.next();
-  const matchedSeo = ROUTE_BY_PATH.get(normalizedPath);
+  let matchedSeo = ROUTE_BY_PATH.get(normalizedPath);
+  if (!matchedSeo && /^\/(?:enchanty|enchants|custom-enchants)\/[a-z0-9_-]+$/.test(normalizedPath)) {
+    matchedSeo = ROUTE_BY_PATH.get('/enchanty');
+  }
   return applyEdgeSeoRewrite(res, matchedSeo);
 }

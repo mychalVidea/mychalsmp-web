@@ -2435,6 +2435,28 @@
       if (isInView) startLoop();
     };
 
+    window.__focusEnchantShowcase = function (rawId) {
+      const normalized = String(rawId || '').trim().toLowerCase().replace(/-/g, '_');
+      resizeCanvas();
+      if (ENCHANTS[normalized]) {
+        setActiveEnchant(normalized, { scrollToChapter: true });
+        if (isMobileMode()) {
+          const navOffset = 84;
+          const targetTop = Math.max(0, window.scrollY + root.getBoundingClientRect().top - navOffset);
+          window.scrollTo({ top: targetTop, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        }
+      } else {
+        const navOffset = 84;
+        const targetTop = Math.max(0, window.scrollY + root.getBoundingClientRect().top - navOffset);
+        window.scrollTo({ top: targetTop, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      }
+      const header = root.querySelector('.enchants-editorial-head');
+      if (header) header.classList.add('is-revealed');
+      syncSelectorPill();
+      syncChapterLevelPills();
+      if (isInView) startLoop();
+    };
+
     // ---- Init ----
     initChapterBookMasks();
     resizeCanvas();

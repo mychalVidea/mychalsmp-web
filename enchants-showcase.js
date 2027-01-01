@@ -9,12 +9,12 @@
   'use strict';
 
   const ENCHANTS = {
-    harvester:   { id: 'harvester',   accent: '#21DE00', maxLevel: 1, defaultLevel: 1, books: { 1: 'imgs/enchants/harvester_1.png' } },
-    delving:     { id: 'delving',     accent: '#f59e0b', maxLevel: 1, defaultLevel: 1, books: { 1: 'imgs/enchants/delving_1.png' } },
-    cleaving:    { id: 'cleaving',    accent: '#38bdf8', maxLevel: 1, defaultLevel: 1, books: { 1: 'imgs/enchants/cleaving_1.png' } },
-    dampening:   { id: 'dampening',   accent: '#818cf8', maxLevel: 3, defaultLevel: 3, books: { 1: 'imgs/enchants/dampening_1.png', 2: 'imgs/enchants/dampening_1.png', 3: 'imgs/enchants/dampening_1.png' } },
-    resurgence:  { id: 'resurgence',  accent: '#eab308', maxLevel: 1, defaultLevel: 1, books: { 1: 'imgs/enchants/resurgence_1.png' } },
-    second_wind: { id: 'second_wind', accent: '#22d3ee', maxLevel: 2, defaultLevel: 2, books: { 1: 'imgs/enchants/second_wind_1.png', 2: 'imgs/enchants/second_wind_2.png' } }
+    harvester:   { id: 'harvester',   accent: '#21DE00', maxLevel: 1, defaultLevel: 1, books: { 1: 'imgs/enchants/harvester_1.png?v=20270101_books_v3' } },
+    delving:     { id: 'delving',     accent: '#f59e0b', maxLevel: 1, defaultLevel: 1, books: { 1: 'imgs/enchants/delving_1.png?v=20270101_books_v3' } },
+    cleaving:    { id: 'cleaving',    accent: '#38bdf8', maxLevel: 1, defaultLevel: 1, books: { 1: 'imgs/enchants/cleaving_1.png?v=20270101_books_v3' } },
+    dampening:   { id: 'dampening',   accent: '#818cf8', maxLevel: 3, defaultLevel: 3, books: { 1: 'imgs/enchants/dampening_1.png?v=20270101_books_v3', 2: 'imgs/enchants/dampening_1.png?v=20270101_books_v3', 3: 'imgs/enchants/dampening_1.png?v=20270101_books_v3' } },
+    resurgence:  { id: 'resurgence',  accent: '#eab308', maxLevel: 1, defaultLevel: 1, books: { 1: 'imgs/enchants/resurgence_1.png?v=20270101_books_v3' } },
+    second_wind: { id: 'second_wind', accent: '#22d3ee', maxLevel: 2, defaultLevel: 2, books: { 1: 'imgs/enchants/second_wind_1.png?v=20270101_books_v3', 2: 'imgs/enchants/second_wind_2.png?v=20270101_books_v3' } }
   };
 
   const ROMAN = ['', 'I', 'II', 'III'];
@@ -66,10 +66,10 @@
     food_empty: V + 'food_empty.png',
     food_full: V + 'food_full.png',
     food_half: V + 'food_half.png',
-    book_damp: 'imgs/enchants/dampening_1.png',
-    book_res: 'imgs/enchants/resurgence_1.png',
-    book_sw1: 'imgs/enchants/second_wind_1.png',
-    book_sw2: 'imgs/enchants/second_wind_2.png'
+    book_damp: 'imgs/enchants/dampening_1.png?v=20270101_books_v3',
+    book_res: 'imgs/enchants/resurgence_1.png?v=20270101_books_v3',
+    book_sw1: 'imgs/enchants/second_wind_1.png?v=20270101_books_v3',
+    book_sw2: 'imgs/enchants/second_wind_2.png?v=20270101_books_v3'
   };
 
   const TEX = {};

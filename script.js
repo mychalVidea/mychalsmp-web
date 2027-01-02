@@ -2101,7 +2101,7 @@ async function checkSmpPlusStatus() {
               <p class="smp-manage-desc">Pro získání role na Discordu a správu předplatného SMP+ musíš mít propojený účet. Připoj se na server <strong>mychalsmp.net</strong> a napiš do chatu:</p>
             </div>
           </div>
-          <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);">
+          <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: var(--radius-control); border: 1px solid rgba(255,255,255,0.06);">
             <code class="dlink-code-badge" onclick="copyDlinkCmd(this)" aria-label="Zkopírovat příkaz /dlink" style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
               <span>/dlink</span>
               <svg class="ui-icon-svg" style="width: 13px; height: 13px; color: #0a67e5;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -2406,7 +2406,7 @@ async function checkMediaStatus() {
           </div>
           <h3>Žádost schválena</h3>
           <p>Tvoje žádost o Media Rank byla schválena. Rank je aktivní ve hře i na Discordu.</p>
-          <div style="margin-top: 20px; padding: 15px; background: rgba(33, 222, 0, 0.06); border-left: 4px solid var(--green, #21DE00); border-radius: 8px; text-align: left;">
+          <div style="margin-top: 20px; padding: 15px; background: rgba(33, 222, 0, 0.06); border-left: 4px solid var(--green, #21DE00); border-radius: var(--radius-control); text-align: left;">
             <strong style="color: var(--green, #21DE00); display: block; margin-bottom: 8px;">UPOZORNĚNÍ:</strong>
             Pro udržení Media ranku uváděj v popiscích IP <strong>mychalsmp.net</strong> a používej hashtag <strong>#mychalsmp</strong>.
           </div>
@@ -2453,7 +2453,7 @@ async function checkMediaStatus() {
           <p>Tvůj Media rank byl odebrán administrátorem.</p>
           ${reason ? `<div class="reject-reason"><strong>Důvod:</strong> ${escapeHtml(reason)}</div>` : ''}
           <div style="margin-top:16px;">
-            <button type="button" class="btn-primary" onclick="showMediaView('form')" style="padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem;">
+            <button type="button" class="btn-primary" onclick="showMediaView('form')" style="padding: 12px 24px; border-radius: var(--radius-control); font-weight: 600; cursor: pointer; font-size: 0.95rem;">
               <svg class="ui-icon-svg ui-icon-svg--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
                 <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
               </svg>
@@ -2725,7 +2725,7 @@ async function submitMediaApplication(event) {
           <p style="color: #f51515; font-weight: 600; margin-bottom: 12px;">${escapeHtml(data.error) || 'Nebyly splněny požadavky pro Media Rank.'}</p>
           <p style="color: var(--text-muted); font-size: 0.92rem;">Zkontroluj počet odběratelů nebo sledujících a správnost odkazů.</p>
           ${checksDetails ? `<div class="media-checks-list" style="margin-top: 14px; text-align:left;">${checksDetails}</div>` : ''}
-          ${data && data.raw ? `<pre style="text-align:left; margin-top:10px; background:rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.06); padding:10px; border-radius:8px; overflow:auto; max-height:180px; font-size:0.8rem;">${escapeHtml(JSON.stringify(data.raw, null, 2))}</pre>` : ''}
+          ${data && data.raw ? `<pre style="text-align:left; margin-top:10px; background:rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.06); padding:10px; border-radius:var(--radius-sm); overflow:auto; max-height:180px; font-size:0.8rem;">${escapeHtml(JSON.stringify(data.raw, null, 2))}</pre>` : ''}
           <button type="button" onclick="resetMediaForm()" class="btn-primary" style="margin-top: 25px; width: 100%;">
             <span>Zpět na formulář</span>
           </button>

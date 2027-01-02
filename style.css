@@ -35,11 +35,38 @@
   --font: 'Outfit', sans-serif;
   --font-minecraft: 'Minecraft', sans-serif;
   --mono: 'JetBrains Mono', monospace;
-  --radius-xs: 8px;
-  --radius-sm: 10px;
-  --radius: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 26px;
+
+  /* ── Dynamic Concentric Apple Squircle & Radius System (AGENTS.md) ──
+     Fallback (circular n=2 on Safari/Firefox): 7 / 10 / 16 / 22 px
+     @supports (corner-shape: squircle) (superellipse n=4 on Chromium/Edge):
+     ~1.6x Apple HIG continuous-corner optical compensation -> 11 / 16 / 22 / 28 px */
+  --corner-shape: squircle;
+  --r-unit: 1px;
+  --radius-sm: 7px;
+  /* Chipy, badge, seg-pill-indicator, drobné vnitřní ikony, code bloky (Apple ~7pt continuous) */
+  --radius-control: 10px;
+  /* Tlačítka, inputy, dropdowny, 36–44px app-icon dlaždice, vnitřní panely (Apple ~10pt continuous) */
+  --radius-card: calc(var(--radius-control) + var(--r-unit) * 6);
+  /* Karty a vnořené řádky s 6px paddingem kolem kontrolů (16px fallback / 22px squircle) */
+  --radius-panel: calc(var(--radius-card) + var(--r-unit) * 6);
+  /* Vnější panely, okna, sheety, modaly a shelly (22px fallback / 28px squircle) */
+  --radius-pill: 999px;
+  /* Full-capsule progress tracky, Liquid Glass navigace a switchery */
+  --radius-dot: 50%;
+  /* Status tečky, avatary, pulse kruhy, spinnery, window dots */
+
+  /* Shared Segmented Menu Tokens (R_outer = R_inner + pad + border) */
+  --seg-pad: 4px;
+  --seg-border: 1px;
+  --seg-inner-r: var(--radius-sm);
+  --seg-outer-r: calc(var(--seg-inner-r) + var(--r-unit) * 5);
+
+  /* Legacy aliases mapped to the unified concentric scale */
+  --radius-xs: var(--radius-sm);
+  --radius: var(--radius-control);
+  --radius-lg: var(--radius-card);
+  --radius-xl: var(--radius-panel);
+
   --nav-h: 68px;
   --trans: 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   --ease-network: cubic-bezier(0.05, 1, 1, 0.55);
@@ -52,12 +79,120 @@
   --shadow-lg: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 18px 45px rgba(0, 0, 0, 0.65);
 }
 
+/* Apple HIG optical compensation for CSS corner-shape: squircle (superellipse n=4).
+   At 45deg, n=4 cuts 0.159*R vs circular 0.293*R (~1.84x tighter), so ~1.6x nominal radius
+   matches native macOS/iOS continuous corners (7pt/10pt/13.5pt/17pt -> 11/16/22/28px).
+   --radius-card, --radius-panel and --seg-outer-r auto-adapt concentrically! */
+@supports (corner-shape: squircle) {
+  :root {
+    --radius-sm: 11px;
+    --radius-control: 16px;
+  }
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  corner-shape: var(--corner-shape, squircle);
+}
+
+*::before,
+*::after {
+  corner-shape: inherit;
+}
+
+/* Keep true circles, full-capsule Liquid Glass switchers (matching WebGL sdRoundedBox),
+   progress bars, tombstone arches, paper notes & authentic MC tooltips on round corners. */
+.hero-ip-dot,
+.hero-live-dot,
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next,
+.smp-swatch,
+.btn-spinner,
+.join-timeline-num,
+.banned-spinner,
+.banned-paper-pin,
+.rule-bullet-list li::before,
+.quiz-number,
+.quiz-option-indicator,
+.spinner-circle,
+.step-icon-status,
+.join-timeline-glow-head,
+.join-timeline-dot,
+.ticket-check-ring,
+.idea-card-avatar,
+.chart-point-dot,
+.chart-focus-dot,
+.online-pulse-indicator .pulse-dot,
+.online-pulse-indicator .pulse-ring,
+.smp-status-dot,
+.legal-status-dot,
+.legal-list li::before,
+.badge-live-pulse-blue,
+.badge-live-pulse-cyan,
+.join-window-dots .dot,
+.modtest-opt-indicator,
+.archive-modal-close,
+.launcher-release-pill .pill-dot,
+.os-net-pulse,
+.term-dot,
+.nav-indicator,
+.nav-links-indicator,
+.tab-indicator,
+.segmented-indicator,
+.nav-link,
+.smp-preview-modes,
+.smp-mode-indicator,
+.smp-mode-btn,
+.rules-filter-bar,
+.rules-filter-indicator,
+.rules-filter-btn,
+.bug-category-chips,
+.bug-cat-indicator,
+.bug-cat-chip,
+.idea-vote-box,
+.idea-vote-btn,
+.idea-mode-switch-btn,
+.idea-ai-badge,
+.idea-card-actions,
+.idea-btn-action,
+.stats-metric-selector,
+.stats-metric-indicator,
+.stats-metric-btn,
+.stats-timeframe-selector,
+.timeframe-indicator,
+.timeframe-btn,
+.mobile-sheet-grab,
+.legal-nav-switch,
+.legal-nav-indicator,
+.legal-nav-btn,
+.hero-ip-bar,
+.hero-copy-btn,
+.join-compact-ip-box,
+.join-compact-copy-btn,
+.os-selector-nav,
+.os-nav-indicator,
+.os-nav-tab,
+.smp-compare-toggle-btn,
+.rules-quiz-progress-track,
+.rules-quiz-progress-bar,
+.legal-progress-bar-container,
+.legal-progress-bar,
+.hero-rating-bar-track,
+.hero-rating-bar-fill,
+.bench-bar-track,
+.bench-bar-fill,
+.gamemode-card--tombstone,
+.gamemode-card--architectural,
+.banned-paper-note,
+.enchant-mc-tooltip,
+.hamburger span,
+.iron-chain span {
+  corner-shape: round;
 }
 
 html {
@@ -179,7 +314,8 @@ button:active,
 
 ::-webkit-scrollbar-thumb {
   background: var(--surface2);
-  border-radius: var(--radius-xs, 8px);
+  border-radius: var(--radius-pill);
+  corner-shape: round;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -1146,7 +1282,7 @@ button:active,
 .info-img {
   position: absolute;
   object-fit: cover;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   cursor: pointer;
   transition: transform var(--trans), box-shadow var(--trans);
   box-shadow: 0 12px 40px rgba(0, 0, 0, .4);
@@ -1269,7 +1405,7 @@ button:active,
   width: 100%;
   aspect-ratio: 16/9;
   object-fit: cover;
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   cursor: pointer;
   transition: transform var(--trans), filter var(--trans);
 }
@@ -1349,8 +1485,8 @@ button:active,
   position: relative;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape, squircle);
   background: var(--surface2, #18181c);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
@@ -1368,8 +1504,8 @@ button:active,
 .status-approved-icon {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape, squircle);
   background: var(--surface2);
   border: 1px solid rgba(33, 222, 0, 0.3);
   color: var(--green, #21DE00);
@@ -1381,8 +1517,8 @@ button:active,
 .status-rejected-icon {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape, squircle);
   background: var(--surface2);
   border: 1px solid rgba(245, 21, 21, 0.3);
   color: var(--red, #f51515);
@@ -1454,8 +1590,8 @@ button:active,
 .media-pending-avatar {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: #18181c;
   flex-shrink: 0;
@@ -1573,7 +1709,7 @@ button:active,
   font-size: 0.86rem;
   padding: 6px 10px;
   background: rgba(255, 255, 255, 0.02);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   margin-bottom: 6px;
   border: 1px solid rgba(255, 255, 255, 0.04);
 }
@@ -1768,7 +1904,7 @@ button:active,
   background: rgba(255, 255, 255, .07);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, .12);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   padding: 14px 24px;
 }
 
@@ -1898,7 +2034,7 @@ button:active,
   background: rgba(0, 0, 0, .35);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, .12);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   padding: 14px 18px;
   display: flex;
   flex-direction: column;
@@ -1984,7 +2120,7 @@ button:active,
   cursor: pointer;
   font-size: 1rem;
   padding: 2px 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   transition: background var(--trans);
 }
 
@@ -1997,7 +2133,7 @@ button:active,
   position: relative;
   width: 100%;
   height: 320px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
   overflow: hidden;
   margin: 0 0 64px;
 }
@@ -2063,7 +2199,7 @@ button:active,
 .faq-item {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   overflow: hidden;
 }
 
@@ -2164,7 +2300,7 @@ button:active,
 
 .gallery-item {
   position: relative;
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   overflow: hidden;
   cursor: pointer;
   aspect-ratio: 16/9;
@@ -2202,7 +2338,7 @@ button:active,
   text-align: center;
   background: linear-gradient(135deg, var(--surface), var(--surface2));
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
   padding: 40px 24px;
   display: flex;
   flex-direction: column;
@@ -2235,7 +2371,7 @@ button:active,
 .lightbox img {
   max-width: 90vw;
   max-height: 88vh;
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   box-shadow: 0 20px 80px rgba(0, 0, 0, .6);
   object-fit: contain;
 }
@@ -2584,7 +2720,7 @@ button:active,
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 4px 18px rgba(0, 0, 0, 0.35);
-  border-radius: 18px;
+  border-radius: var(--radius-card);
   padding: 28px 24px;
   display: flex;
   flex-direction: column;
@@ -2704,7 +2840,7 @@ button:active,
 .btn-tier-select {
   width: 100%;
   padding: 11px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   font-family: inherit;
   font-size: 0.88rem;
   font-weight: 700;
@@ -2834,7 +2970,7 @@ button:active,
   width: 100%;
   max-width: 580px;
   padding: 24px 22px;
-  border-radius: 20px;
+  border-radius: var(--radius-panel);
   box-sizing: border-box;
   background: var(--surface, #121215);
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
@@ -2931,7 +3067,7 @@ button:active,
   width: 100%;
   box-sizing: border-box;
   padding: 16px 20px;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   text-decoration: none;
   background: var(--surface, #121215);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -2965,7 +3101,7 @@ button:active,
 .smp-manage-jump-icon {
   width: 42px;
   height: 42px;
-  border-radius: 11px;
+  border-radius: var(--radius-control);
   background: rgba(10, 103, 229, 0.12);
   border: 1px solid rgba(10, 103, 229, 0.28);
   display: flex;
@@ -3021,7 +3157,7 @@ button:active,
 .smp-manage-jump-arrow {
   width: 34px;
   height: 34px;
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
@@ -3056,7 +3192,7 @@ button:active,
   .smp-manage-jump-icon {
     width: 36px;
     height: 36px;
-    border-radius: 9px;
+    border-radius: var(--radius-sm);
   }
   .smp-manage-jump-icon svg {
     width: 18px;
@@ -3091,7 +3227,7 @@ button:active,
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 18px 45px rgba(0, 0, 0, 0.65);
-  border-radius: var(--radius);
+  border-radius: var(--radius-panel);
   padding: 28px 24px;
   width: 100%;
   box-sizing: border-box;
@@ -3112,7 +3248,7 @@ button:active,
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 18px 45px rgba(0, 0, 0, 0.65);
-  border-radius: var(--radius);
+  border-radius: var(--radius-panel);
   padding: 28px 24px;
   width: 100%;
   box-sizing: border-box;
@@ -3154,7 +3290,7 @@ button:active,
   padding: 10px 12px;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   font-size: 0.76rem;
   color: #94a3b8;
   line-height: 1.4;
@@ -3192,7 +3328,7 @@ button:active,
 .smp-testbed-spec-cell {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding: 8px 10px;
   display: flex;
   flex-direction: column;
@@ -3479,7 +3615,7 @@ button:active,
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 4px 16px rgba(0, 0, 0, 0.35);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
@@ -3652,7 +3788,7 @@ button:active,
 .smp-chat-preview {
   background: #09090b;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 12px 16px;
   font-family: var(--font-minecraft), monospace;
   font-size: 0.92rem;
@@ -3726,7 +3862,7 @@ button:active,
 .smp-tablist-preview {
   background: #09090b;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 12px 14px;
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
 }
@@ -3739,7 +3875,7 @@ button:active,
   font-size: 0.88rem;
   background: rgba(255, 255, 255, 0.03);
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -3765,7 +3901,7 @@ button:active,
 .smp-nametag-preview {
   background: #09090b;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 14px;
   display: flex;
   justify-content: center;
@@ -3795,7 +3931,7 @@ button:active,
 .mc-avatar-nametag {
   width: 42px;
   height: 42px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   image-rendering: pixelated;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
 }
@@ -3917,7 +4053,7 @@ button:active,
   width: 100%;
   background: #0f0f13;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 13px 16px;
   color: #ffffff;
   font-size: 0.95rem;
@@ -3986,7 +4122,7 @@ button:active,
   width: 100%;
   background: linear-gradient(180deg, #2ae908 0%, #21DE00 55%, #1cb500 100%);
   border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 14px 20px;
   cursor: pointer;
   display: flex;
@@ -4124,7 +4260,7 @@ button:active,
 .smp-compare-table-wrap {
   background: #121215;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 16px 40px rgba(0, 0, 0, 0.35);
@@ -4386,7 +4522,7 @@ button:active,
 .rank-card {
   background: #121215;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   padding: 22px 20px;
   display: flex;
   flex-direction: column;
@@ -4481,7 +4617,7 @@ button:active,
 .rank-card-preview {
   background: rgba(10, 10, 12, 0.95);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 10px 14px;
   font-family: var(--font-minecraft), monospace;
   font-size: 0.88rem;
@@ -4548,7 +4684,7 @@ button:active,
   margin-bottom: 22px;
   background: rgba(18, 20, 31, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   padding: 16px 18px;
 }
 
@@ -4558,8 +4694,8 @@ button:active,
   align-items: center;
   background: var(--bg2, #0f0f13);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  corner-shape: squircle;
+  border-radius: calc(var(--radius-sm) + var(--r-unit) * 4);
+  corner-shape: var(--corner-shape, squircle);
   padding: 3px;
   gap: 2px;
 }
@@ -4572,8 +4708,8 @@ button:active,
   width: 0;
   background: var(--surface2, #202026);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 7px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
   transition: transform 220ms var(--ease-spring), width 220ms var(--ease-spring);
   pointer-events: none;
@@ -4590,8 +4726,8 @@ button:active,
   font-size: 0.76rem;
   font-weight: 600;
   padding: 5px 12px;
-  border-radius: 7px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   cursor: pointer;
   white-space: nowrap;
   transition: color 180ms var(--ease-spring), transform 100ms var(--ease-spring);
@@ -4625,7 +4761,7 @@ button:active,
 .smp-guar-card {
   background: #121215;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   padding: 28px 24px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
   transition: transform var(--trans), border-color var(--trans), background var(--trans), box-shadow var(--trans);
@@ -4698,7 +4834,7 @@ button:active,
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-panel);
   padding: 14px 28px;
   cursor: pointer;
   transition: transform 100ms var(--ease-spring), border-color 200ms var(--ease-spring), box-shadow 200ms var(--ease-spring), background-color 200ms var(--ease-spring);
@@ -4809,7 +4945,7 @@ button:active,
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   padding: 30px 28px;
   flex-grow: 1;
   box-shadow: var(--shadow-md);
@@ -4851,7 +4987,7 @@ button:active,
   background: rgba(10, 10, 12, 0.5);
   border: 1px solid var(--border);
   padding: 12px 20px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-control);
   margin-top: 20px;
   cursor: pointer;
   transition: border-color var(--trans);
@@ -4903,7 +5039,7 @@ button:active,
 .faq-card {
   background: rgba(30, 30, 42, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   overflow: hidden;
   transition: border-color var(--trans), background var(--trans);
 }
@@ -4972,7 +5108,7 @@ button:active,
 .rules-intro-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
   padding: 32px;
   margin-bottom: 40px;
   text-align: center;
@@ -5010,7 +5146,7 @@ button:active,
 .rules-pillar-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   padding: 22px 20px;
   display: flex;
   align-items: center;
@@ -5029,7 +5165,7 @@ button:active,
 .rules-pillar-icon {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5086,7 +5222,7 @@ button:active,
 .rules-compare-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: var(--radius-panel);
   padding: 32px 28px;
   box-shadow: var(--shadow-md);
   position: relative;
@@ -5130,7 +5266,7 @@ button:active,
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 5px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   margin-bottom: 12px;
 }
 
@@ -5171,7 +5307,7 @@ button:active,
 .rules-compare-icon-wrap {
   width: 26px;
   height: 26px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: var(--surface2);
   border: 1px solid var(--border);
   display: flex;
@@ -5335,7 +5471,7 @@ button:active,
   border: 10px solid #201208;
   outline: 2px solid #54331a;
   outline-offset: -5px;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.75),
     inset 0 0 50px rgba(0, 0, 0, 0.65),
@@ -5400,7 +5536,7 @@ button:active,
 .banned-board-header {
   background: rgba(18, 10, 5, 0.75);
   border: 1px solid rgba(138, 86, 47, 0.35);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 20px 24px;
   margin-bottom: 24px;
   backdrop-filter: blur(8px);
@@ -5467,7 +5603,7 @@ button:active,
   gap: 10px;
   background: rgba(10, 6, 3, 0.85);
   border: 1px solid rgba(160, 110, 65, 0.35);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 8px 14px;
   flex: 1;
   min-width: 240px;
@@ -5525,7 +5661,7 @@ button:active,
   font-size: 0.85rem;
   font-weight: 600;
   padding: 8px 16px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -5578,7 +5714,7 @@ button:active,
   font-size: 0.95rem;
   background: rgba(0, 0, 0, 0.25);
   border: 1px dashed rgba(160, 110, 65, 0.35);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
 }
 
 /* Notes Grid */
@@ -5844,7 +5980,7 @@ button:active,
 .rule-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: var(--radius-card);
   padding: 28px;
   display: flex;
   flex-direction: column;
@@ -5984,7 +6120,7 @@ button:active,
 .rules-quiz-container {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
   padding: 48px 36px;
   margin-top: 50px;
   margin-bottom: 60px;
@@ -6130,7 +6266,7 @@ button:active,
 .quiz-question-box {
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 18px;
+  border-radius: var(--radius-card);
   padding: 26px;
   transform-style: preserve-3d;
   will-change: transform, opacity;
@@ -6238,7 +6374,7 @@ button:active,
   gap: 14px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 14px 18px;
   text-align: left;
   cursor: pointer;
@@ -6346,7 +6482,7 @@ button:active,
 .quiz-feedback-box {
   margin-top: 14px;
   padding: 14px 18px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   font-size: 0.9rem;
   line-height: 1.5;
   display: none;
@@ -6385,7 +6521,7 @@ button:active,
 .quiz-success-card {
   background: linear-gradient(180deg, rgba(33, 222, 0, 0.1) 0%, rgba(10, 103, 229, 0.08) 100%);
   border: 1px solid rgba(33, 222, 0, 0.4);
-  border-radius: 20px;
+  border-radius: var(--radius-panel);
   padding: 36px 28px;
   text-align: center;
   margin-top: 10px;
@@ -6408,7 +6544,7 @@ button:active,
 .quiz-success-badge {
   width: 56px;
   height: 56px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--surface2);
   border: 1px solid rgba(33, 222, 0, 0.4);
   display: flex;
@@ -6445,7 +6581,7 @@ button:active,
 .rules-footer-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
   padding: 36px 40px;
   display: flex;
   align-items: center;
@@ -6475,7 +6611,7 @@ button:active,
   background: rgba(245, 21, 21, 0.1);
   border: 1px solid rgba(245, 21, 21, 0.25);
   padding: 4px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
   margin-bottom: 14px;
 }
@@ -6585,7 +6721,7 @@ button:active,
     width: 38px;
     height: 38px;
     font-size: 1.1rem;
-    border-radius: 10px;
+    border-radius: var(--radius-control);
   }
 
   .smp-details-container {
@@ -6688,7 +6824,7 @@ button:active,
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border, rgba(255, 255, 255, 0.07));
-  border-radius: 20px;
+  border-radius: var(--radius-panel);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 18px 45px rgba(0, 0, 0, 0.65);
   overflow: hidden;
 }
@@ -6794,7 +6930,7 @@ button:active,
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 8px 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   font-size: 0.88rem;
   font-weight: 600;
   color: #e2e8f0;
@@ -6848,7 +6984,7 @@ button:active,
 .media-req-card {
   background: var(--surface, #121215);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   padding: 26px 20px;
   text-align: center;
   display: flex;
@@ -6866,7 +7002,7 @@ button:active,
 .media-req-icon-wrap {
   width: 54px;
   height: 54px;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6939,7 +7075,7 @@ button:active,
 .media-rules-banner {
   background: rgba(10, 103, 229, 0.06);
   border: 1px solid rgba(10, 103, 229, 0.2);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   padding: 18px 22px;
   display: flex;
   align-items: flex-start;
@@ -6990,7 +7126,7 @@ button:active,
   position: relative;
   background: var(--surface, #121215);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   padding: 28px 24px;
   display: flex;
   flex-direction: column;
@@ -7012,7 +7148,7 @@ button:active,
   text-transform: uppercase;
   letter-spacing: 0.5px;
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--text-muted, #94a3b8);
@@ -7033,7 +7169,7 @@ button:active,
 .media-benefit-icon-box {
   width: 46px;
   height: 46px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: rgba(10, 103, 229, 0.1);
   border: 1px solid rgba(10, 103, 229, 0.25);
   display: flex;
@@ -7065,7 +7201,7 @@ button:active,
   margin: 0 auto 60px;
   background: var(--surface, #121215);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  border-radius: var(--radius-panel);
   padding: 36px;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
   transition: border-color 0.25s ease;
@@ -7113,7 +7249,7 @@ button:active,
   font-weight: 700;
   font-size: 1rem;
   padding: 14px 28px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   text-decoration: none;
   transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
@@ -7173,7 +7309,7 @@ button:active,
   gap: 12px;
   background: rgba(0, 0, 0, 0.28);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 6px 12px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -7186,7 +7322,7 @@ button:active,
 .media-avatar-container {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   background: rgba(255, 255, 255, 0.05);
   display: flex;
@@ -7251,7 +7387,7 @@ button:active,
   width: 100%;
   background: rgba(0, 0, 0, 0.28);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 12px 16px;
   color: #ffffff;
   font-family: var(--font, Outfit);
@@ -7305,7 +7441,7 @@ button:active,
   font-size: 1rem;
   padding: 15px;
   border: none;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   transition: all 0.25s ease;
   box-shadow: 0 6px 18px rgba(10, 103, 229, 0.35);
@@ -7355,7 +7491,7 @@ button:active,
   padding: 10px 14px;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   transition: all 0.2s var(--ease-spring);
 }
 
@@ -7446,7 +7582,7 @@ button:active,
   margin-top: 25px;
   background: rgba(10, 10, 12, 0.5);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   padding: 20px;
   text-align: left;
   display: flex;
@@ -7461,7 +7597,7 @@ button:active,
   background: rgba(239, 68, 68, 0.08);
   border: 1px solid rgba(239, 68, 68, 0.2);
   color: #ef4444;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 15px;
   margin-top: 15px;
   text-align: left;
@@ -7598,7 +7734,7 @@ button:active,
   font-weight: 600;
   font-size: 0.9rem;
   padding: 10px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 8px 24px rgba(0, 0, 0, 0.6);
   transition: top 140ms var(--ease-spring);
@@ -7808,7 +7944,7 @@ select:focus {
     gap: 6px;
     min-height: 44px;
     padding: 0 12px;
-    border-radius: 10px;
+    border-radius: var(--radius-control);
     background: var(--surface2, #18181c);
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
@@ -7845,7 +7981,7 @@ select:focus {
     justify-content: center;
     width: 44px;
     height: 44px;
-    border-radius: 10px;
+    border-radius: var(--radius-control);
     background: var(--surface, #121215);
     border: 1px solid var(--border);
     box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
@@ -8010,7 +8146,7 @@ select:focus {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   padding: 35px 30px;
   transition: transform var(--trans), box-shadow var(--trans), border-color var(--trans);
   overflow: hidden;
@@ -8032,7 +8168,7 @@ select:focus {
   font-size: 0.75rem;
   font-weight: 800;
   padding: 5px 12px;
-  border-radius: 20px;
+  border-radius: var(--radius-sm);
   letter-spacing: 0.05em;
 }
 
@@ -8070,7 +8206,7 @@ select:focus {
   background: rgba(0, 0, 0, 0.4);
   color: var(--blue-light);
   padding: 2px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 0.85rem;
 }
@@ -8149,7 +8285,7 @@ select:focus {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   padding: 20px 22px;
   display: flex;
   flex-direction: column;
@@ -8338,7 +8474,7 @@ select:focus {
   width: 85%;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
   padding: 32px;
   position: relative;
   transition: border-color 220ms var(--ease-spring), box-shadow 220ms var(--ease-spring), background-color 220ms var(--ease-spring);
@@ -8373,7 +8509,7 @@ select:focus {
 .join-step-img {
   width: 100%;
   max-width: 100%;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   border: 1px solid rgba(255, 255, 255, 0.14);
   margin-top: 14px;
   cursor: pointer;
@@ -8475,7 +8611,7 @@ select:focus {
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 16px 38px rgba(0, 0, 0, 0.65);
   color: #fff;
   padding: 12px 20px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   font-family: var(--font);
   font-size: 0.92rem;
   font-weight: 600;
@@ -8676,7 +8812,7 @@ select:focus {
 .bug-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   padding: 28px;
   position: relative;
   overflow: hidden;
@@ -8735,7 +8871,7 @@ select:focus {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 4px 10px;
-  border-radius: 20px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -8754,7 +8890,7 @@ select:focus {
   font-size: 0.9rem;
   font-weight: 700;
   padding: 8px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -8850,7 +8986,7 @@ select:focus {
 .bug-card-face {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: var(--radius-panel);
   padding: 32px;
   backdrop-filter: blur(16px);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 20px 45px rgba(0, 0, 0, 0.45);
@@ -8949,7 +9085,7 @@ select:focus {
 .bug-avatar-container {
   width: 46px;
   height: 46px;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   overflow: hidden;
   background: #121215;
   border: 1.5px solid rgba(255, 255, 255, 0.12);
@@ -8973,7 +9109,7 @@ select:focus {
   width: 100%;
   background: rgba(18, 18, 21, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   padding: 12px 16px;
   color: #f8fafc;
   font-size: 0.95rem;
@@ -8997,7 +9133,7 @@ select:focus {
 
 .bug-dropzone {
   border: 1.5px dashed rgba(255, 255, 255, 0.15);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   padding: 22px 18px;
   text-align: center;
   cursor: pointer;
@@ -9061,7 +9197,7 @@ select:focus {
   background: var(--surface2);
   border: 1px solid var(--border);
   padding: 4px 10px 4px 6px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 0.82rem;
   color: #cbd5e1;
 }
@@ -9127,7 +9263,7 @@ select:focus {
   color: #ffffff;
   border: none;
   padding: 12px 26px;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
@@ -9239,8 +9375,8 @@ select:focus {
 .ticket-unban-discord {
   background: rgba(10, 103, 229, 0.12);
   border: 1px solid rgba(10, 103, 229, 0.35);
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape, squircle);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   padding: 12px 16px;
   margin-bottom: 20px;
@@ -9274,8 +9410,8 @@ select:focus {
   color: #ffffff;
   min-height: 44px;
   padding: 11px 22px;
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape, squircle);
   font-weight: 700;
   font-size: 0.92rem;
   text-decoration: none;
@@ -9332,7 +9468,7 @@ select:focus {
   gap: 14px;
   background: rgba(18, 18, 21, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   padding: 14px 18px;
   margin-bottom: 24px;
   text-align: left;
@@ -9341,7 +9477,7 @@ select:focus {
 .ticket-user-avatar-img {
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   image-rendering: pixelated;
   flex-shrink: 0;
   border: 1.5px solid rgba(255, 255, 255, 0.15);
@@ -9371,8 +9507,8 @@ select:focus {
   color: #f8fafc;
   min-height: 44px;
   padding: 11px 22px;
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape, squircle);
   font-weight: 700;
   font-size: 0.92rem;
   cursor: pointer;
@@ -9403,7 +9539,7 @@ select:focus {
 .quickstart-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
   padding: 40px 32px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
   position: relative;
@@ -9428,7 +9564,7 @@ select:focus {
 .quickstart-step {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   padding: 24px 20px;
   display: flex;
   flex-direction: column;
@@ -9828,13 +9964,13 @@ body:has(#tab-napady.active) footer.footer {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  corner-shape: squircle;
-  padding: 8px;
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape, squircle);
+  padding: 6px;
   margin: 0 auto 36px auto;
   max-width: 960px;
   box-shadow: var(--shadow-md);
-  gap: 8px;
+  gap: 6px;
   box-sizing: border-box;
   transition: border-color 200ms var(--ease-spring), box-shadow 200ms var(--ease-spring);
 }
@@ -9844,7 +9980,7 @@ body:has(#tab-napady.active) footer.footer {
   box-shadow: var(--shadow-lg);
 }
 
-/* Compact User Info Slot (concentric: 20px - 8px = 12px) */
+/* Compact User Info Slot (concentric: R_card - 6px pad = R_control) */
 .ideas-user-info-compact {
   display: flex;
   align-items: center;
@@ -9853,8 +9989,8 @@ body:has(#tab-napady.active) footer.footer {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 4px;
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape, squircle);
   white-space: nowrap;
   flex-shrink: 0;
   box-sizing: border-box;
@@ -9880,8 +10016,8 @@ body:has(#tab-napady.active) footer.footer {
 .ideas-logout-btn {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
-  corner-shape: squircle;
+  border-radius: calc(var(--radius-control) - var(--r-unit) * 5);
+  corner-shape: var(--corner-shape, squircle);
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted);
@@ -9931,8 +10067,8 @@ body:has(#tab-napady.active) footer.footer {
 .ideas-user-avatar-sm {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
-  corner-shape: squircle;
+  border-radius: calc(var(--radius-control) - var(--r-unit) * 5);
+  corner-shape: var(--corner-shape, squircle);
   border: 1px solid rgba(10, 103, 229, 0.65);
   object-fit: cover;
   display: block;
@@ -9963,7 +10099,7 @@ body:has(#tab-napady.active) footer.footer {
   flex-shrink: 0;
 }
 
-/* Inline Input Field (exact 46px height & concentric 12px radius) */
+/* Inline Input Field (exact 46px height & concentric R_control radius) */
 .ideas-inline-input-wrapper {
   display: flex;
   align-items: center;
@@ -9972,8 +10108,8 @@ body:has(#tab-napady.active) footer.footer {
   height: 46px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape, squircle);
   padding: 4px 4px 4px 16px;
   box-sizing: border-box;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
@@ -10013,8 +10149,8 @@ body:has(#tab-napady.active) footer.footer {
 .ideas-inline-send-btn {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
-  corner-shape: squircle;
+  border-radius: calc(var(--radius-control) - var(--r-unit) * 5);
+  corner-shape: var(--corner-shape, squircle);
   background: #0a67e5;
   border: none;
   color: #fff;
@@ -10062,12 +10198,12 @@ body:has(#tab-napady.active) footer.footer {
 
 .ideas-user-bar-guest {
   align-items: center;
-  padding: 8px 8px 8px 16px;
+  padding: 6px 6px 6px 16px;
 }
 
 .ideas-user-bar-guest .btn-discord {
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape, squircle);
 }
 
 .ideas-guest-hint {
@@ -10107,7 +10243,7 @@ body:has(#tab-napady.active) footer.footer {
   position: relative;
   background: var(--surface, #121215);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 18px;
+  border-radius: var(--radius-card);
   padding: 18px;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.32);
   transform: none;
@@ -10404,7 +10540,7 @@ body:has(#tab-napady.active) footer.footer {
   right: 0;
   background: #141418;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 10px 12px;
   font-size: 0.82rem;
   color: #94a3b8;
@@ -10511,7 +10647,7 @@ body:has(#tab-napady.active) footer.footer {
 .idea-modal-content {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
   width: 100%;
   max-width: 540px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
@@ -10554,7 +10690,7 @@ body:has(#tab-napady.active) footer.footer {
   height: 130px;
   background: var(--bg2);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 14px;
   color: var(--text);
   font-family: var(--font);
@@ -10712,7 +10848,7 @@ body {
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   border: 1px solid var(--border) !important;
-  border-radius: var(--radius-lg) !important;
+  border-radius: var(--radius-card) !important;
   box-shadow: var(--shadow-sm) !important;
   overflow: hidden;
 }
@@ -10735,7 +10871,7 @@ body {
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   border: 1px solid var(--border) !important;
-  border-radius: 20px !important;
+  border-radius: var(--radius-card) !important;
   box-shadow: var(--shadow-sm) !important;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
 }
@@ -10766,7 +10902,7 @@ body {
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   border: 1px solid var(--border) !important;
-  border-radius: 14px !important;
+  border-radius: var(--radius-card) !important;
   box-shadow: var(--shadow-sm) !important;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
@@ -10782,7 +10918,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
   color: #cbd5e1 !important;
   font-family: var(--mono) !important;
-  border-radius: 8px !important;
+  border-radius: var(--radius-sm) !important;
   padding: 4px 10px !important;
   box-shadow: none !important;
 }
@@ -10793,7 +10929,7 @@ body {
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   border: 1px solid var(--border) !important;
-  border-radius: 16px !important;
+  border-radius: var(--radius-card) !important;
   box-shadow: var(--shadow-sm) !important;
   transition: all 0.2s ease !important;
 }
@@ -10808,7 +10944,7 @@ body {
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   border: 1px solid var(--border) !important;
-  border-radius: var(--radius-lg, 22px) !important;
+  border-radius: var(--radius-panel) !important;
   box-shadow: var(--shadow-md) !important;
 }
 
@@ -10823,7 +10959,7 @@ body {
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   border: 1px solid var(--border) !important;
-  border-radius: 16px !important;
+  border-radius: var(--radius-card) !important;
   box-shadow: var(--shadow-md) !important;
 }
 
@@ -10834,7 +10970,7 @@ body {
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   border: 1px solid var(--border) !important;
-  border-radius: 20px !important;
+  border-radius: var(--radius-panel) !important;
   box-shadow: var(--shadow-md) !important;
   transition: all 0.25s ease !important;
 }
@@ -10848,7 +10984,7 @@ body {
 .nickname-input-wrapper {
   background: rgba(255, 255, 255, 0.04) !important;
   border: 1px solid var(--border) !important;
-  border-radius: 12px !important;
+  border-radius: var(--radius-control) !important;
 }
 
 .nickname-input-wrapper:focus-within {
@@ -10865,7 +11001,7 @@ body {
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   border: 1px solid var(--border) !important;
-  border-radius: 16px !important;
+  border-radius: var(--radius-card) !important;
   box-shadow: var(--shadow-sm) !important;
   transition: all 0.2s ease !important;
 }
@@ -10907,7 +11043,7 @@ body {
 .media-input {
   background: rgba(255, 255, 255, 0.04) !important;
   border: 1px solid var(--border) !important;
-  border-radius: 10px !important;
+  border-radius: var(--radius-control) !important;
   color: var(--white) !important;
   transition: all 0.2s ease !important;
 }
@@ -11023,7 +11159,7 @@ body {
 .stats-chart-card {
   background: rgba(18, 18, 21, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
+  border-radius: var(--radius-panel);
   backdrop-filter: blur(16px);
   padding: 24px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -11234,7 +11370,7 @@ body {
   position: relative;
   width: 100%;
   height: 280px;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   overflow: visible;
 }
 
@@ -11297,7 +11433,7 @@ body {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 8px 14px;
   pointer-events: none;
   opacity: 0;
@@ -11371,7 +11507,7 @@ body {
 .stat-detail-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: var(--radius-card);
   padding: 16px 18px;
   display: flex;
   align-items: center;
@@ -11402,7 +11538,7 @@ body {
 .stat-detail-icon {
   width: 42px;
   height: 42px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -11489,7 +11625,7 @@ body {
   margin-top: 36px;
   background: rgba(18, 18, 21, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  border-radius: var(--radius-panel);
   padding: 26px 30px;
   backdrop-filter: blur(16px);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
@@ -11621,7 +11757,7 @@ body {
 .player-card-avatar {
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   image-rendering: pixelated;
   border: 1.5px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
@@ -11704,7 +11840,7 @@ body {
   gap: 12px;
   background: rgba(18, 18, 21, 0.35);
   border: 1px dashed rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
 }
 
 .online-players-empty .empty-icon {
@@ -11774,7 +11910,8 @@ body {
     min-height: 44px !important;
     padding: 10px 16px !important;
     font-size: 1rem !important;
-    border-radius: 12px !important;
+    border-radius: var(--radius-control) !important;
+    corner-shape: var(--corner-shape, squircle) !important;
     margin-bottom: 4px !important;
     text-align: left !important;
     justify-content: flex-start !important;
@@ -11800,7 +11937,7 @@ body {
 
   .stats-chart-card {
     padding: 16px 14px !important;
-    border-radius: 16px !important;
+    border-radius: var(--radius-card) !important;
     margin-bottom: 24px !important;
   }
 
@@ -11818,7 +11955,8 @@ body {
     flex-wrap: wrap !important;
     gap: 4px !important;
     padding: 4px !important;
-    border-radius: 22px !important;
+    border-radius: var(--seg-outer-r) !important;
+    corner-shape: var(--corner-shape, squircle) !important;
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
@@ -11829,7 +11967,8 @@ body {
     min-width: 0 !important;
     padding: 9px 10px !important;
     font-size: 0.82rem !important;
-    border-radius: 999px !important;
+    border-radius: var(--radius-sm) !important;
+    corner-shape: var(--corner-shape, squircle) !important;
     justify-content: center !important;
     text-align: center !important;
     box-sizing: border-box !important;
@@ -11893,14 +12032,14 @@ body {
   .stat-detail-card {
     padding: 14px 12px !important;
     gap: 10px !important;
-    border-radius: 14px !important;
+    border-radius: var(--radius-card) !important;
   }
 
   .stat-detail-icon {
     width: 40px !important;
     height: 40px !important;
     font-size: 1.1rem !important;
-    border-radius: 10px !important;
+    border-radius: var(--radius-control) !important;
   }
 
   .stat-detail-value {
@@ -11965,8 +12104,9 @@ body {
   /* 4. Fix Hero IP Bar & Hero Buttons Overflow on Mobile */
   .hero-ip-bar {
     flex-direction: column !important;
-    border-radius: 22px !important;
-    padding: 10px !important;
+    border-radius: var(--radius-card) !important;
+    corner-shape: var(--corner-shape, squircle) !important;
+    padding: 6px !important;
     gap: 10px !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -11989,7 +12129,8 @@ body {
     justify-content: center !important;
     padding: 10px 16px !important;
     font-size: 0.9rem !important;
-    border-radius: 12px !important;
+    border-radius: var(--radius-control) !important;
+    corner-shape: var(--corner-shape, squircle) !important;
     box-sizing: border-box !important;
   }
 
@@ -12077,7 +12218,8 @@ body {
     left: 0;
     height: 54px;
     box-sizing: border-box;
-    border-radius: 12px;
+    border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape, squircle);
     background: var(--surface2, #18181c);
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
@@ -12106,7 +12248,8 @@ body {
     gap: 3px !important;
     background: transparent !important;
     border: none !important;
-    border-radius: 12px !important;
+    border-radius: var(--radius-control) !important;
+    corner-shape: var(--corner-shape, squircle) !important;
     cursor: pointer !important;
     text-decoration: none !important;
     -webkit-tap-highlight-color: transparent !important;
@@ -12170,7 +12313,7 @@ body {
     z-index: 999998;
     background: var(--surface, #121215);
     border-top: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 20px 20px 0 0;
+    border-radius: var(--radius-panel) var(--radius-panel) 0 0;
     box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 -18px 45px rgba(0, 0, 0, 0.85);
     padding: 10px 16px calc(84px + env(safe-area-inset-bottom, 0px));
     max-height: 82dvh;
@@ -12223,7 +12366,7 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
+    border-radius: var(--radius-control);
     background: var(--surface2, #18181c);
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: #cbd5e1;
@@ -12241,7 +12384,7 @@ body {
     gap: 1px;
     background: var(--border, rgba(255, 255, 255, 0.07));
     border: 1px solid var(--border, rgba(255, 255, 255, 0.07));
-    border-radius: 14px;
+    border-radius: var(--radius-card);
     overflow: hidden;
     box-shadow: var(--shadow-sm);
   }
@@ -12273,7 +12416,7 @@ body {
   .mobile-sheet-icon {
     width: 36px;
     height: 36px;
-    border-radius: 10px;
+    border-radius: var(--radius-control);
     background: var(--bg2, #0f0f13);
     border: 1px solid rgba(255, 255, 255, 0.08);
     display: inline-flex;
@@ -12319,7 +12462,7 @@ body {
     flex: 1 1 auto;
     min-height: 44px;
     padding: 0 12px;
-    border-radius: 10px;
+    border-radius: var(--radius-control);
     background: var(--surface2, #18181c);
     border: 1px solid rgba(255, 255, 255, 0.08);
     color: #94a3b8;
@@ -12474,7 +12617,7 @@ body {
       rgba(255, 255, 255, 0.03) 100%);
   background-size: 200% 100%;
   animation: skeletonShimmer 1.6s infinite linear;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 @keyframes skeletonShimmer {
@@ -12507,7 +12650,7 @@ body {
 .skeleton-canvas {
   width: 100%;
   height: 200px;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
 }
 
 .skeleton-labels {
@@ -12520,7 +12663,7 @@ body {
 .skeleton-label {
   flex: 1;
   height: 14px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 
 @media (max-width: 768px) {
@@ -12549,7 +12692,7 @@ body {
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid rgba(255, 200, 50, 0.28);
-  border-radius: 18px;
+  border-radius: var(--radius-card);
   box-shadow:
     0 8px 40px rgba(0, 0, 0, 0.55),
     0 0 0 1px rgba(255, 200, 50, 0.08),
@@ -12574,7 +12717,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 18px;
+  border-radius: inherit;
   background: linear-gradient(135deg, rgba(255, 195, 0, 0.06) 0%, transparent 60%);
   pointer-events: none;
 }
@@ -12680,7 +12823,7 @@ body {
   color: #1a1000;
   font-weight: 800;
   font-size: 13px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   flex-shrink: 0;
   box-shadow: 0 4px 16px rgba(255, 180, 0, 0.35);
@@ -12726,7 +12869,7 @@ body {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border, rgba(255, 255, 255, 0.07));
-  border-radius: 22px;
+  border-radius: var(--radius-panel);
   padding: 24px;
   box-sizing: border-box;
   margin-top: 24px;
@@ -12750,7 +12893,7 @@ body {
 .smp-dlink-icon-wrap {
   width: 42px;
   height: 42px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: rgba(10, 103, 229, 0.1);
   border: 1px solid rgba(10, 103, 229, 0.24);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
@@ -12834,7 +12977,7 @@ body {
   gap: 10px;
   background: rgba(10, 103, 229, 0.08);
   border: 1px solid rgba(10, 103, 229, 0.22);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 10px 14px;
   font-size: 0.8rem;
   color: #94a3b8;
@@ -12863,7 +13006,7 @@ body {
   gap: 12px;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: var(--radius, 16px);
+  border-radius: var(--radius-card);
   padding: 14px 16px;
   box-sizing: border-box;
   width: 100%;
@@ -12945,7 +13088,7 @@ body {
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   color: #ffffff;
   padding: 4px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -12989,7 +13132,7 @@ body {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border, rgba(255, 255, 255, 0.07));
-  border-radius: 20px;
+  border-radius: var(--radius-panel);
   padding: 24px;
   width: 100%;
   max-width: 560px;
@@ -13067,7 +13210,7 @@ body {
   align-items: center;
   gap: 6px;
   padding: 3px 10px;
-  border-radius: 20px;
+  border-radius: var(--radius-sm);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -13111,7 +13254,7 @@ body {
   padding: 10px 12px;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 
 .smp-guarantee-line {
@@ -13137,7 +13280,7 @@ body {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
   padding: 12px 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
 }
 
 .smp-user-profile {
@@ -13149,7 +13292,7 @@ body {
 .smp-user-profile img {
   width: 32px;
   height: 32px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
@@ -13167,7 +13310,7 @@ body {
   color: #facc15;
   border: 1px solid rgba(234, 179, 8, 0.4);
   padding: 4px 12px;
-  border-radius: 20px;
+  border-radius: var(--radius-sm);
   font-size: 0.85rem;
   font-weight: 700;
   text-shadow: 0 0 10px rgba(234, 179, 8, 0.3);
@@ -13218,7 +13361,7 @@ body {
   color: #f87171;
   border: 1px solid rgba(239, 68, 68, 0.35);
   padding: 12px 20px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
@@ -13254,7 +13397,7 @@ body {
 .smp-modal-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
   padding: 32px 28px;
   max-width: 440px;
   width: 100%;
@@ -13278,7 +13421,7 @@ body {
 .smp-modal-icon {
   width: 52px;
   height: 52px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--surface2);
   color: var(--red);
   display: flex;
@@ -13314,7 +13457,7 @@ body {
   padding: 12px 18px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   color: #ffffff;
   font-weight: 600;
   cursor: pointer;
@@ -13330,7 +13473,7 @@ body {
   padding: 12px 18px;
   background: #ef4444;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   color: #ffffff;
   font-weight: 600;
   cursor: pointer;
@@ -13549,7 +13692,7 @@ body {
   font-size: 0.8rem;
   font-weight: 500;
   padding: 5px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   line-height: 1.3;
 }
@@ -13590,7 +13733,7 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05), 0 4px 16px rgba(0, 0, 0, 0.3);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 12px 14px;
 }
 
@@ -13642,7 +13785,7 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 4px 20px rgba(0, 0, 0, 0.35);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   padding: 32px 36px;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
@@ -13761,7 +13904,7 @@ body {
   background: var(--bg2);
   border: 1px solid var(--border);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   padding: 16px;
 }
 
@@ -13772,7 +13915,7 @@ body {
   padding: 12px 14px;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   min-width: 0;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
@@ -13864,7 +14007,7 @@ body {
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-    border-radius: 14px;
+    border-radius: var(--radius-card);
     padding: 10px 14px;
     margin-bottom: 8px;
     height: auto;
@@ -13932,7 +14075,7 @@ body {
   padding: 12px 14px;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   text-align: left;
   transition: border-color 0.18s ease, background 0.18s ease;
 }
@@ -13983,7 +14126,7 @@ body {
   padding: 10px 14px;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   text-align: left;
   transition: border-color 0.18s ease, background 0.18s ease;
 }
@@ -14012,7 +14155,7 @@ body {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 6px 16px;
-  border-radius: var(--radius-sm, 10px);
+  border-radius: var(--radius-sm);
   font-size: 0.82rem;
   color: #e2e8f0;
   margin-bottom: 22px;
@@ -14161,7 +14304,7 @@ body {
   font-weight: 700;
   font-size: 0.92rem;
   padding: 12px 22px;
-  border-radius: var(--radius, 14px);
+  border-radius: var(--radius-control);
   border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(10, 103, 229, 0.22);
   cursor: pointer;
@@ -14247,18 +14390,13 @@ body {
 }
 
 .gamemode-card {
-  background: var(--surface) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 16px !important;
-  overflow: hidden !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
   display: flex;
   flex-direction: column;
-  background: var(--surface, #121215);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  background: var(--surface, #121215) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-card) !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-sm) !important;
   transition: background-color 220ms var(--ease-spring),
     border-color 220ms var(--ease-spring),
     box-shadow 220ms var(--ease-spring);
@@ -14344,7 +14482,7 @@ body {
   gap: 10px;
   background: rgba(245, 21, 21, 0.08);
   border: 1px solid rgba(245, 21, 21, 0.25);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 10px 14px;
   color: #f87171;
   font-size: 0.82rem;
@@ -14427,7 +14565,7 @@ body {
 .tombstone-relic-frame {
   position: relative;
   margin: 14px 18px 0;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   overflow: hidden;
   height: 145px;
   cursor: pointer;
@@ -14468,7 +14606,7 @@ body {
   -webkit-backdrop-filter: blur(8px);
   border: none;
   padding: 2px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-family: var(--mono);
   font-size: 0.72rem;
   font-weight: 700;
@@ -14553,7 +14691,7 @@ body {
 .tombstone-plaque {
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding: 8px 6px;
   text-align: center;
   display: flex;
@@ -14589,7 +14727,7 @@ body {
   background: rgba(24, 24, 28, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 4px 14px rgba(0, 0, 0, 0.4);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 11px 14px;
   display: flex;
   align-items: center;
@@ -14659,7 +14797,7 @@ body {
   color: #94a3b8;
   background: rgba(0, 0, 0, 0.4);
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -14761,7 +14899,7 @@ body {
 .gm-arch-viewport {
   position: relative;
   margin: 14px 18px 0;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   overflow: hidden;
   height: 145px;
   cursor: pointer;
@@ -14807,7 +14945,7 @@ body {
   -webkit-backdrop-filter: blur(8px);
   border: none;
   padding: 2px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-family: var(--mono);
   font-size: 0.7rem;
   font-weight: 700;
@@ -14902,7 +15040,7 @@ body {
 .gm-tablet {
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding: 8px 6px;
   text-align: center;
   display: flex;
@@ -14937,7 +15075,7 @@ body {
 .gm-spec-tile {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding: 8px 10px;
   display: flex;
   align-items: flex-start;
@@ -14953,7 +15091,7 @@ body {
 .gm-spec-icon-box {
   width: 26px;
   height: 26px;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   background: rgba(10, 103, 229, 0.12);
   border: 1px solid rgba(10, 103, 229, 0.25);
   display: flex;
@@ -15009,7 +15147,7 @@ body {
   justify-content: center;
   gap: 10px;
   padding: 11px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   font-weight: 700;
   font-size: 0.86rem;
   text-decoration: none;
@@ -15107,7 +15245,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #cbd5e1;
   padding: 4px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 0.76rem;
   font-family: var(--font-mono, monospace);
   display: inline-flex;
@@ -15127,7 +15265,7 @@ body {
 .gm-countdown-strip {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 8px 12px;
   margin-bottom: 14px;
   display: flex;
@@ -15172,7 +15310,7 @@ body {
 .gm-card-icon-box {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
@@ -15257,7 +15395,7 @@ body {
   gap: 8px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding: 8px 10px;
   min-height: auto;
   box-sizing: border-box;
@@ -15387,7 +15525,7 @@ body {
 .command-card {
   background: var(--surface) !important;
   border: 1px solid var(--border) !important;
-  border-radius: 16px !important;
+  border-radius: var(--radius-card) !important;
   padding: 18px 18px 14px 18px !important;
   cursor: pointer;
   display: flex;
@@ -15423,7 +15561,7 @@ body {
 .cmd-icon-pill {
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -15474,7 +15612,7 @@ body {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 3px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .cmd-copy-hint {
@@ -15506,7 +15644,7 @@ body {
   letter-spacing: 0.05em;
   background: rgba(255, 255, 255, 0.04);
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 
 /* ========================================================
@@ -15541,8 +15679,8 @@ body {
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 14px 36px rgba(0, 0, 0, 0.45);
-  border-radius: 20px;
-  corner-shape: squircle;
+  border-radius: var(--radius-panel);
+  corner-shape: var(--corner-shape, squircle);
   padding: 18px 24px;
   text-align: center;
 }
@@ -15560,9 +15698,9 @@ body {
   gap: 14px;
   background: rgba(8, 8, 10, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 5px 5px 5px 16px;
-  border-radius: 14px;
-  corner-shape: squircle;
+  padding: 4px 4px 4px 16px;
+  border-radius: var(--seg-outer-r);
+  corner-shape: var(--corner-shape, squircle);
   cursor: pointer;
   width: 100%;
   max-width: 400px;
@@ -15593,8 +15731,8 @@ body {
   font-weight: 600;
   font-size: 0.82rem;
   padding: 8px 14px;
-  border-radius: 10px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -15686,7 +15824,7 @@ body {
   background: var(--surface2);
   border: 1px solid var(--border);
   padding: 5px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -15751,8 +15889,8 @@ body {
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
-  corner-shape: squircle;
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape, squircle);
   padding: 15px 18px;
   text-align: left;
   cursor: pointer;
@@ -15769,7 +15907,7 @@ body {
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  corner-shape: squircle;
+  corner-shape: var(--corner-shape, squircle);
   background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%),
       rgba(56, 189, 248, 0.45),
       rgba(10, 103, 229, 0.25) 45%,
@@ -15819,8 +15957,8 @@ body {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.09);
   padding: 2px 7px;
-  border-radius: 7px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   transition: color 200ms var(--ease-spring), background-color 200ms var(--ease-spring), border-color 200ms var(--ease-spring);
 }
 
@@ -15866,8 +16004,8 @@ body {
   font-size: 0.78rem;
   font-weight: 600;
   padding: 6px 11px;
-  border-radius: 9px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   cursor: pointer;
   transition: background-color 160ms var(--ease-spring), border-color 160ms var(--ease-spring), transform 100ms var(--ease-spring);
 }
@@ -15892,8 +16030,8 @@ body {
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 22px;
-  corner-shape: squircle;
+  border-radius: var(--radius-panel);
+  corner-shape: var(--corner-shape, squircle);
   overflow: hidden;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 18px 46px rgba(0, 0, 0, 0.55);
 }
@@ -15951,7 +16089,7 @@ body {
   width: auto;
   height: auto;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: calc(var(--radius-panel) - var(--r-unit) * 18);
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65);
   transition: opacity 160ms var(--ease-spring), transform 220ms var(--ease-spring);
 }
@@ -15987,8 +16125,8 @@ body {
 .join-nav-step-btn {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   background: #18181c;
   border: 1px solid rgba(255, 255, 255, 0.09);
   color: #cbd5e1;
@@ -16036,7 +16174,7 @@ body {
   align-items: center;
   background: var(--surface, #121215);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  border-radius: var(--radius-panel);
   padding: 22px 26px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
@@ -16122,7 +16260,7 @@ body {
   color: #0a67e5;
   background: rgba(10, 103, 229, 0.1);
   padding: 1px 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-mono, monospace);
   font-size: 0.9em;
 }
@@ -16141,7 +16279,7 @@ body {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 6px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -16196,7 +16334,7 @@ body {
   width: 100%;
   background: #080a12;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   cursor: pointer;
   display: flex;
@@ -16256,7 +16394,7 @@ body {
   height: auto;
   object-fit: contain !important;
   display: block;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
   transition: transform 0.25s ease;
 }
@@ -16274,7 +16412,7 @@ body {
   max-width: 100%;
   height: auto;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
   image-rendering: pixelated;
   image-rendering: -moz-crisp-edges;
@@ -16298,7 +16436,7 @@ body {
 .join-auth-mini-card {
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
@@ -16337,7 +16475,7 @@ body {
   gap: 12px;
   background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(10, 103, 229, 0.35);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 6px 12px;
   margin-top: 6px;
   cursor: pointer;
@@ -16376,7 +16514,7 @@ body {
   gap: 28px;
   background: var(--surface, #121215);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 22px;
+  border-radius: var(--radius-panel);
   padding: 24px 28px;
   margin-top: 8px;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), var(--shadow-md);
@@ -16417,7 +16555,7 @@ body {
   gap: 6px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 10px 14px;
   margin-top: 4px;
 }
@@ -16564,8 +16702,8 @@ body {
   gap: 1px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
-  corner-shape: squircle;
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape, squircle);
   overflow: hidden;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 }
@@ -16643,8 +16781,8 @@ body {
   gap: 1px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
-  corner-shape: squircle;
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape, squircle);
   overflow: hidden;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 }
@@ -16741,8 +16879,8 @@ body {
   padding: 24px;
   background: var(--surface, #121215);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  corner-shape: squircle;
+  border-radius: var(--radius-panel);
+  corner-shape: var(--corner-shape, squircle);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 16px 45px rgba(0, 0, 0, 0.45);
   transition: border-color 180ms var(--ease-spring);
 }
@@ -16766,7 +16904,7 @@ body {
   gap: 32px;
   background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(10, 103, 229, 0.06) 100%), var(--surface, #121215);
   border: 1px solid rgba(168, 85, 247, 0.25);
-  border-radius: 18px;
+  border-radius: var(--radius-panel);
   padding: 28px 32px;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 16px 40px rgba(0, 0, 0, 0.4);
   margin-top: 36px;
@@ -16834,7 +16972,7 @@ body {
   font-size: 0.95rem;
   font-weight: 700;
   white-space: nowrap;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   background: var(--blue, #0a67e5);
   color: #ffffff;
@@ -16941,7 +17079,7 @@ body {
 .modtest-phase-step {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 12px 14px;
   text-align: left;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -16989,7 +17127,7 @@ body {
 .modtest-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
   padding: 36px;
   box-shadow: var(--shadow-lg);
   transform-style: preserve-3d;
@@ -17110,7 +17248,7 @@ body {
   gap: 16px;
   background: rgba(255, 255, 255, 0.04);
   border: 1.5px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   padding: 16px 20px;
   text-align: left;
   cursor: pointer;
@@ -17205,7 +17343,7 @@ body {
 .modtest-feedback {
   margin-top: 20px;
   padding: 18px 22px;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   font-size: 0.95rem;
   line-height: 1.55;
   display: none;
@@ -17251,7 +17389,7 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 5px 14px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
   margin-bottom: 10px;
 }
@@ -17279,7 +17417,7 @@ body {
 .modtest-form-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
   padding: 40px;
   box-shadow: var(--shadow-lg);
   text-align: center;
@@ -17327,7 +17465,7 @@ body {
 .modtest-certificate-card {
   background: var(--surface);
   border: 1px solid rgba(33, 222, 0, 0.35);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
   padding: 48px 36px;
   text-align: center;
   box-shadow: var(--shadow-lg);
@@ -17385,7 +17523,7 @@ body {
 .modtest-stat-box {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   padding: 16px 12px;
 }
 
@@ -17406,7 +17544,7 @@ body {
 .modtest-copy-box {
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 12px 16px;
   font-family: var(--font-mono, monospace);
   font-size: 0.82rem;
@@ -17491,7 +17629,7 @@ body {
 .archive-modal-dialog {
   background: #121215;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
+  border-radius: var(--radius-panel);
   max-width: 680px;
   width: 100%;
   max-height: 90vh;
@@ -17562,7 +17700,7 @@ body {
 .archive-guide-card {
   background: #18181c;
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   padding: 16px;
   margin-bottom: 14px;
 }
@@ -17581,7 +17719,7 @@ body {
   background: rgba(33, 222, 0, 0.15);
   color: #21DE00;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -17628,7 +17766,7 @@ body {
   border: 1px solid rgba(33, 222, 0, 0.3);
   color: #4ade80;
   padding: 4px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
@@ -17655,7 +17793,7 @@ body {
 .archive-code-snippet {
   background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   padding: 10px 14px;
   margin: 8px 0 0 0;
   overflow-x: auto;
@@ -17830,8 +17968,8 @@ body {
   backdrop-filter: blur(22px) saturate(1.24);
   -webkit-backdrop-filter: blur(22px) saturate(1.24);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 26px;
-  corner-shape: squircle;
+  border-radius: var(--radius-panel);
+  corner-shape: var(--corner-shape, squircle);
   padding: 28px;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.13), 0 22px 60px rgba(0, 0, 0, 0.56);
   text-align: left;
@@ -17844,7 +17982,7 @@ body {
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  corner-shape: squircle;
+  corner-shape: var(--corner-shape, squircle);
   background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%),
       rgba(56, 189, 248, 0.42),
       rgba(10, 103, 229, 0.24) 36%,
@@ -18061,8 +18199,8 @@ body {
   font-size: 0.95rem;
   font-weight: 600;
   padding: 12px 22px;
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape, squircle);
   text-decoration: none;
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 4px 16px rgba(10, 103, 229, 0.28);
@@ -18118,8 +18256,8 @@ body {
   font-size: 0.9rem;
   font-weight: 600;
   padding: 11px 18px;
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape, squircle);
   text-decoration: none;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
   transition: background-color 180ms var(--ease-spring),
@@ -18161,8 +18299,8 @@ body {
   position: relative;
   background: rgba(12, 12, 16, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
-  corner-shape: squircle;
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape, squircle);
   padding: 16px 20px;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
   transition: border-color 220ms var(--ease-spring);
@@ -18174,7 +18312,7 @@ body {
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  corner-shape: squircle;
+  corner-shape: var(--corner-shape, squircle);
   background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%),
       rgba(56, 189, 248, 0.28),
       transparent 70%);
@@ -18257,8 +18395,8 @@ body {
   gap: 16px;
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 14px;
-  padding: 6px 6px 6px 14px;
+  border-radius: var(--seg-outer-r);
+  padding: 4px 4px 4px 14px;
 }
 
 .term-code-text {
@@ -18281,8 +18419,8 @@ body {
   font-size: 0.82rem;
   font-weight: 600;
   padding: 6px 12px;
-  border-radius: 9px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   cursor: pointer;
   white-space: nowrap;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
@@ -18339,7 +18477,7 @@ body {
   margin-top: 18px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   padding: 20px 22px;
   box-shadow: var(--shadow-sm);
   text-align: left;
@@ -18416,8 +18554,8 @@ body {
   overflow: hidden;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 14px;
-  corner-shape: squircle;
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape, squircle);
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
@@ -18504,8 +18642,8 @@ body {
   overflow: hidden;
   background: rgba(18, 18, 21, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 18px;
-  corner-shape: squircle;
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape, squircle);
   padding: 24px;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.45);
   transition: background-color 220ms var(--ease-spring), border-color 220ms var(--ease-spring), box-shadow 220ms var(--ease-spring);
@@ -18530,7 +18668,7 @@ body {
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  corner-shape: squircle;
+  corner-shape: var(--corner-shape, squircle);
   background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%),
       rgba(56, 189, 248, 0.48),
       rgba(10, 103, 229, 0.25) 45%,
@@ -18554,8 +18692,8 @@ body {
   z-index: 1;
   width: 38px;
   height: 38px;
-  border-radius: 10px;
-  corner-shape: squircle;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape, squircle);
   background: #141418;
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
@@ -18875,13 +19013,15 @@ body {
 
 @media (max-width: 1120px) {
   .rules-filter-bar {
-    border-radius: 22px;
+    border-radius: var(--radius-card);
+    corner-shape: var(--corner-shape, squircle);
   }
 }
 
 @media (max-width: 768px) {
   .bug-category-chips {
-    border-radius: 22px;
+    border-radius: var(--radius-card);
+    corner-shape: var(--corner-shape, squircle);
   }
 }
 
@@ -18945,7 +19085,7 @@ body {
   grid-template-columns: 1.25fr 0.75fr;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   margin-bottom: 24px;
@@ -18998,7 +19138,7 @@ body {
   color: var(--blue-light);
   background: rgba(10, 103, 229, 0.12);
   padding: 2px 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 
 .media-copy-inline-group {
@@ -19059,7 +19199,7 @@ body {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-panel);
   box-shadow: var(--shadow-md);
   overflow: hidden;
 }
@@ -19303,18 +19443,18 @@ body {
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    padding: 8px;
-    gap: 8px;
+    padding: 6px;
+    gap: 6px;
     margin: 8px auto 16px auto;
-    border-radius: 20px;
-    corner-shape: squircle;
+    border-radius: var(--radius-card);
+    corner-shape: var(--corner-shape, squircle);
     width: 100%;
     max-width: 100%;
   }
 
   .ideas-user-bar.ideas-user-bar-guest {
     text-align: center;
-    padding: 12px 8px 8px 8px;
+    padding: 12px 6px 6px 6px;
   }
 
   .ideas-user-bar-guest .btn-discord {
@@ -19332,8 +19472,8 @@ body {
     gap: 8px;
     justify-content: flex-start;
     padding: 4px;
-    border-radius: 12px;
-    corner-shape: squircle;
+    border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape, squircle);
   }
 
   .ideas-user-avatar-sm {
@@ -19362,8 +19502,8 @@ body {
     height: 50px;
     flex: 0 0 auto;
     padding: 4px 4px 4px 12px;
-    border-radius: 12px;
-    corner-shape: squircle;
+    border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape, squircle);
   }
 
   .ideas-inline-input {
@@ -19507,7 +19647,7 @@ body {
 }
 
 .vote-portals-shell {
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   border: 1px solid var(--border);
   background: var(--border);
   overflow: hidden;
@@ -19668,7 +19808,7 @@ body {
 
 .vote-top-shell {
   margin-top: 16px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   border: 1px solid var(--border);
   background: var(--border);
   overflow: hidden;
@@ -19762,7 +19902,7 @@ body {
 .vote-top-avatar {
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: var(--bg2);
   object-fit: cover;
@@ -19822,7 +19962,7 @@ body {
 .vote-top-avatar-skeleton {
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.06);
   flex-shrink: 0;
 }
@@ -19859,8 +19999,8 @@ body {
 }
 
 .home-faq-shell {
-  border-radius: 16px;
-  corner-shape: squircle;
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape, squircle);
   border: 1px solid var(--border);
   background: var(--surface);
   overflow: hidden;
@@ -19933,8 +20073,8 @@ body {
   width: 30px;
   height: 30px;
   flex-shrink: 0;
-  border-radius: 10px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.07);
   color: var(--text-muted);
@@ -20104,7 +20244,7 @@ body {
 
 /* Hairline Comparison Matrix (POVOLENO vs ZAKÁZÁNO) */
 .rules-matrix-shell {
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   border: 1px solid var(--border);
   background: var(--border);
   overflow: hidden;
@@ -20256,7 +20396,7 @@ body {
   gap: 1px;
   background: var(--border);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
   margin-bottom: 48px;
@@ -20340,7 +20480,7 @@ body {
   overflow-x: auto;
   margin-top: 12px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--bg2);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
 }
@@ -20400,7 +20540,7 @@ body {
   gap: 1px;
   background: var(--border, rgba(255, 255, 255, 0.08));
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
   margin: 24px 0 20px;
@@ -20692,7 +20832,7 @@ body.has-legacy-domain-banner .tab-section {
   flex-shrink: 0;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   color: #94a3b8;
   cursor: pointer;
   transition: background-color 140ms var(--ease-spring),
@@ -20813,8 +20953,8 @@ body.has-legacy-domain-banner .tab-section {
   margin: 0 auto;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
-  corner-shape: squircle;
+  border-radius: var(--radius-panel);
+  corner-shape: var(--corner-shape, squircle);
   box-shadow: var(--shadow-md);
   overflow: hidden;
   transition: border-color 180ms var(--ease-spring);
@@ -20833,17 +20973,17 @@ body.has-legacy-domain-banner .tab-section {
   z-index: 4;
 }
 
-/* Concentric outer padding: 20px card - 8px pad = 12px inner frost window */
+/* Concentric outer padding: R_panel - 6px pad = R_card inner frost window */
 .frost-promo-stage-wrap {
-  padding: 8px 8px 0;
+  padding: 6px 6px 0;
 }
 
 .frost-promo-stage {
   position: relative;
   width: 100%;
   height: 156px;
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape, squircle);
   overflow: hidden;
   background: var(--bg);
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -20921,7 +21061,7 @@ body.has-legacy-domain-banner .tab-section {
   height: 100%;
   display: block;
   border-radius: inherit;
-  corner-shape: squircle;
+  corner-shape: var(--corner-shape, squircle);
   cursor: grab;
   touch-action: none;
   opacity: 1;
@@ -20992,8 +21132,8 @@ body.has-legacy-domain-banner .tab-section {
   justify-content: center;
   gap: 6px;
   height: 36px;
-  border-radius: 8px;
-  corner-shape: squircle;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape, squircle);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -21109,11 +21249,11 @@ body.has-legacy-domain-banner .tab-section {
   gap: 16px;
   max-width: 720px;
   margin: 0 auto 24px;
-  padding: 12px 16px;
+  padding: 12px 12px 12px 16px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  corner-shape: squircle;
+  border-radius: var(--radius-panel);
+  corner-shape: var(--corner-shape, squircle);
   box-shadow: var(--shadow-sm);
 }
 
@@ -21124,16 +21264,16 @@ body.has-legacy-domain-banner .tab-section {
   padding: 4px;
   background: var(--bg2);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--seg-outer-r);
+  corner-shape: var(--corner-shape, squircle);
 }
 
 .frost-promo-mini-slot {
   position: relative;
   width: 160px;
   height: 36px;
-  border-radius: 8px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   overflow: hidden;
   background: var(--bg);
 }
@@ -21295,8 +21435,8 @@ body.has-legacy-domain-banner .tab-section {
   padding: 12px 14px;
   background: #121215;
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape, squircle);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 14px 34px rgba(0, 0, 0, 0.65);
   color: #e2e8f0;
   text-align: left;
@@ -21371,11 +21511,11 @@ body.has-legacy-domain-banner .tab-section {
 
 .launcher-bench-block {
   margin-top: 48px;
-  padding: 28px;
+  padding: 24px;
   background: var(--surface, #121215);
   border: 1px solid var(--border, rgba(255, 255, 255, 0.07));
-  border-radius: 16px;
-  corner-shape: squircle;
+  border-radius: var(--radius-panel);
+  corner-shape: var(--corner-shape, squircle);
   box-shadow: var(--shadow-sm, inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.35));
 }
 
@@ -21445,7 +21585,7 @@ body.has-legacy-domain-banner .tab-section {
   width: 10px;
   height: 10px;
   border-radius: 3px;
-  corner-shape: squircle;
+  corner-shape: var(--corner-shape, squircle);
 }
 
 .bench-legend-swatch--smp {
@@ -21465,8 +21605,8 @@ body.has-legacy-domain-banner .tab-section {
   margin-top: 20px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
-  corner-shape: squircle;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape, squircle);
   overflow: hidden;
 }
 
@@ -21560,8 +21700,8 @@ body.has-legacy-domain-banner .tab-section {
   gap: 12px;
   padding: 2px 6px;
   margin: 0 -6px;
-  border-radius: 6px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   cursor: pointer;
   transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
     background 180ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -21642,8 +21782,8 @@ body.has-legacy-domain-banner .tab-section {
   margin-top: 12px;
   min-height: 36px;
   padding: 7px 14px;
-  border-radius: 9px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   background: #0f0f13;
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
@@ -21710,7 +21850,7 @@ body.has-legacy-domain-banner .tab-section {
   height: 8px;
   background: rgba(255, 255, 255, 0.05);
   border-radius: 4px;
-  corner-shape: squircle;
+  corner-shape: round;
   overflow: hidden;
 }
 
@@ -21718,7 +21858,7 @@ body.has-legacy-domain-banner .tab-section {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  corner-shape: squircle;
+  corner-shape: round;
   transform-origin: left center;
   transform: scaleX(var(--bar-scale, 0));
   transition: transform 680ms cubic-bezier(0.05, 1, 1, 0.55);
@@ -21852,8 +21992,8 @@ body.has-legacy-domain-banner .tab-section {
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  corner-shape: squircle;
+  border-radius: var(--seg-outer-r);
+  corner-shape: var(--corner-shape, squircle);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
@@ -21864,8 +22004,8 @@ body.has-legacy-domain-banner .tab-section {
   border: 0;
   box-sizing: border-box;
   background: #1a1a20;
-  border-radius: 11px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
     0 4px 12px rgba(0, 0, 0, 0.35);
@@ -21890,8 +22030,8 @@ body.has-legacy-domain-banner .tab-section {
   border: 0;
   box-sizing: border-box;
   background: transparent;
-  border-radius: 11px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   color: #94a3b8;
   font-size: 0.875rem;
   font-weight: 600;
@@ -21950,7 +22090,7 @@ body.has-legacy-domain-banner .tab-section {
 }
 
 /* Pixel-Exact Concentric Level Switcher:
-   Outer 10px - 1px border - 3px padding = 6px exact inner radius */
+   Outer = R_sm + 1px border + 3px padding (4px) */
 .enchant-level-switch {
   position: relative;
   display: inline-flex;
@@ -21960,8 +22100,8 @@ body.has-legacy-domain-banner .tab-section {
   box-sizing: border-box;
   background: #0f0f13;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  corner-shape: squircle;
+  border-radius: calc(var(--radius-sm) + var(--r-unit) * 4);
+  corner-shape: var(--corner-shape, squircle);
 }
 
 .enchant-level-switch[hidden] {
@@ -21976,8 +22116,8 @@ body.has-legacy-domain-banner .tab-section {
   border: 0;
   box-sizing: border-box;
   background: #0a67e5;
-  border-radius: 6px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
   pointer-events: none;
   z-index: 1;
@@ -21995,8 +22135,8 @@ body.has-legacy-domain-banner .tab-section {
   border: 0;
   box-sizing: border-box;
   background: transparent;
-  border-radius: 6px;
-  corner-shape: squircle;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape, squircle);
   color: #94a3b8;
   font-family: var(--mono);
   font-size: 0.78rem;
@@ -22150,8 +22290,8 @@ body.has-legacy-domain-banner .tab-section {
   justify-content: center;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  corner-shape: squircle;
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape, squircle);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   overflow: hidden;
 }
@@ -22325,8 +22465,8 @@ body.has-legacy-domain-banner .tab-section {
     gap: 0;
     background: #121215;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 20px;
-    corner-shape: squircle;
+    border-radius: var(--radius-panel);
+    corner-shape: var(--corner-shape, squircle);
     overflow: hidden;
     box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 18px 45px rgba(0, 0, 0, 0.55);
   }

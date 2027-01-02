@@ -821,7 +821,7 @@
     document.body.appendChild(fxCanvas);
 
     const hitbox = document.createElement('div');
-    hitbox.style.cssText = 'position:fixed;z-index:10000;cursor:pointer;border-radius:16px;';
+    hitbox.style.cssText = 'position:fixed;z-index:10000;cursor:pointer;border-radius:var(--radius-control);corner-shape:var(--corner-shape,squircle);';
     hitbox.title = isVip ? `${nick} (SMP+) — klikni pro extra úder a rachejtli!` : `${nick} — klikni pro extra úder mečem!`;
     document.body.appendChild(hitbox);
 
